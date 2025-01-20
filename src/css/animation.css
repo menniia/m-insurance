@@ -1,0 +1,54 @@
+.animation {
+    align-items: center;
+    border-radius: 12px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px;
+    position: relative;
+}
+
+.animation .div {
+    font-family: "Plus Jakarta Sans-SemiBold", Helvetica;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 10.8px;
+    letter-spacing: -0.18px;
+    margin-top: -2.00px;
+    position: relative;
+    text-align: center;
+    white-space: nowrap;
+    width: fit-content;
+}
+
+.animation .instance-node {
+    height: 64px !important;
+    margin-top: -4px !important;
+    position:  relative !important;
+    width: 64px !important;
+}
+
+.animation.MOTOR {
+    background-color: #69e07a1a;
+}
+
+.animation.MARINE {
+    background-color: #ef8f531a;
+}
+
+.animation.TRAVEL {
+    background-color: #4500ff1a;
+}
+
+.animation.MOTOR .div{
+    color: #20420a;
+}
+
+.animation.MARINE .div {
+    color: #1b0066;
+}
+
+.animation.TRAVEL .div{
+    color: #1b0066;
+}
+
