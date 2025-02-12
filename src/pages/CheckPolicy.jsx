@@ -1,0 +1,286 @@
+import { useState } from "react";
+import folder from "../assets/images/Folder.svg";
+
+
+const CheckPolicy = () => {
+    const [insuranceCompany, setInsuranceCompany] = useState("");
+    const [product, setProduct] = useState("");
+    const [searchOption, setSearchOption] = useState("");
+    const [searchValue, setSearchValue] = useState("");
+    const [searchResults, setSearchResults] = useState([]);
+    const [hasSearched, setHasSearched] = useState(false);
+
+    const completeForm =
+        insuranceCompany && product && searchOption && searchValue;
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setHasSearched(true);
+
+        if (completeForm) {
+            setSearchResults([
+                {
+                    insuranceCompany: "Hollard Insurance",
+                    policyNumber: "ABC123",
+                    name: "Donatus Mennia-Quansah",
+                    renewalPremium: 483,
+                    vehicleModel: "Kia Spectra",
+                    expiryDate: "12/12/2023",
+                },
+            ]);
+        }
+    };
+
+    const handleReset = () => {
+        setInsuranceCompany("");
+        setProduct("");
+        setSearchOption("");
+        setSearchValue("");
+        setSearchResults([]);
+        setHasSearched(false);
+    };
+    return (
+        <div className="min-h-screen flex flex-col bg-white ">
+            {/* Navbar */}
+            <nav className="bg-gray-800 py-3">
+                <div className="container mx-auto px-4 flex justify-between items-center">
+                    <div className="text-[#94A3B8] text-[18px] font-medium">
+                        Insurance Logo
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <div className="text-white text-[24px] font-bold leading-[28.8px]">
+                            Check Policy Status
+                        </div>
+                        <div className="text-[12px] font-medium text-gray-100 leading-[16.8px]">
+                            Search for your policy
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            {/* Content */}
+            <div className="p-10 rounded-lg shadow-md flex-grow">
+                <div className="container mx-auto">
+                    {/* Search Criteria */}
+                    <div className="bg-white rounded-lg shadow-md p-6 relative">
+                        <div className="absolute p-3 -top-3 left-4 bg-[#FAFAFA] text-[#94A3B8] px-3 py-1 text-[12px] leading-[12px]">
+                            Search Criteria
+                        </div>
+                        <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div className="space-y-4">
+                                <div>
+                                    <label
+                                        htmlFor="insurance"
+                                        className="block text-sm font-medium text-[#212121]"
+                                    >
+                                        {" "}
+                                        Insurance Company{" "}
+                                        <span className="text-[#F04438]"> *</span>{" "}
+                                    </label>
+                                    <select
+                                        name="insurance"
+                                        id="insurance"
+                                        value={insuranceCompany}
+                                        onChange={(e) => setInsuranceCompany(e.target.value)}
+                                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 py-3 px-[14px] text-[#E2E8F0]"
+                                    >
+                                        <option value="">Select</option>
+                                        <option value="company1">Star Insurance</option>
+                                        <option value="company2">Enterprise Insurance</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        htmlFor="product"
+                                        className="block text-sm font-medium text-[#212121]"
+                                    >
+                                        Product{" "}
+                                        <span className="text-[#F04438]"> *</span>{" "}
+                                    </label>
+                                    <select
+                                        name="product"
+                                        id="product"
+                                        value={product}
+                                        onChange={(e) => setProduct(e.target.value)}
+                                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 py-3 px-[14px] text-[#E2E8F0]"
+                                    >
+                                        <option value="">Select</option>
+                                        <option value="product1">Motor</option>
+                                        <option value="product2">Life</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div className="space-x-4">
+                                <label
+                                    htmlFor="searchOptions"
+                                    className="block text-sm font-medium text-[#212121]"
+                                >
+                                    Select Option{" "}
+                                    <span className="text-[#F04438]">*</span>{" "}
+                                </label>
+                                <div className="space-x-2">
+                                    <div className="flex items-center mb-5">
+                                        <input
+                                            type="radio"
+                                            name="searchOptions"
+                                            id="vehicleRegistrationNumber"
+                                            value="vehicle"
+                                            checked={searchOption === "vehicle"}
+                                            onChange={(e) => setSearchOption(e.target.value)}
+                                            className="h-4 w-4 text-[#212121] focus:ring-[#212121]"
+                                        />
+                                        <label
+                                            htmlFor="searchOption"
+                                            className="ml-2 text-sm text-[#212121]"
+                                        >
+                                            Vehicle Registration Number
+                                        </label>
+                                    </div>
+                                    <div className="flex items-center">
+                                        <input
+                                            type="radio"
+                                            name="searchOptions"
+                                            id="policyNumber"
+                                            value="policy"
+                                            checked={searchOption === "policy"}
+                                            onChange={(e) => setSearchOption(e.target.value)}
+                                            className="h-4 w-4 text-[#212121] focus:ring-[#212121]"
+                                        />
+                                        <label
+                                            htmlFor="searchOption"
+                                            className="ml-2 text-sm text-[#212121]"
+                                        >
+                                            Policy Number
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="space-y-4">
+                                <button
+                                    type="button"
+                                    onClick={handleReset}
+                                    className="text-sm text-[#212121] hover:text-[#5C20FF] float-right"
+                                >
+                                    Reset
+                                </button>
+                                {searchOption && (
+                                    <div className="space-y-2">
+                                        <label
+                                            htmlFor="search"
+                                            className="block text-sm font-medium text-[#190F03]"
+                                        >
+                                            {searchOption === "vehicle"
+                                                ? "Vehicle Registration Number"
+                                                : "Policy Number"}{" "}
+                                            <span className="text-[#F04438]">*</span>
+                                        </label>
+                                        <div className="mt-1 relative rounded-md shadow-sm">
+                                            <input
+                                                type="text"
+                                                name="search"
+                                                id="search"
+                                                value={searchValue}
+                                                onChange={(e) => setSearchValue(e.target.value)}
+                                                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 py-3 px-3 pl-15 text-[#212121]"
+                                                placeholder={
+                                                    searchOption === "vehicle" ? "GX-1923-24" : "Enter Number"
+                                                }
+                                            />
+                                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                {searchOption === "vehicle" ? (
+                                                    <img
+                                                        src="./images/Car.svg"
+                                                        alt="car-image"
+                                                        className="py-3 px-3"
+                                                    />
+                                                ) : (
+                                                    <img
+                                                        src="./images/Files.svg"
+                                                        alt="file-image"
+                                                        className="py-3 px-3"
+                                                    />
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                <button
+                                    type="submit"
+                                    disabled={!completeForm}
+                                    className="mt-4 w-full sm:w-40 bg-[#212121] text-[#FFFFFF] py-2 px-4 rounded-full disabled:bg-[#E2E8F0] disabled:text-[#A7B4C6] disabled:cursor-not-allowed"
+                                >
+                                    Search
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+
+                    {/* Search Results */}
+                    <div className="mt-8">
+                        <h2 className="text-lg font-extrabold mb-6">Search Results</h2>
+                        {hasSearched ? (
+                            searchResults.length > 0 ? (
+                                <div className="bg-white rounded-lg shadow-md overflow-x-auto">
+                                    <table className="min-w-full divide-y divide-gray-200">
+                                        <thead className="bg-gray-50">
+                                            <tr>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider">Motor - Third Party</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider">Policy Number</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider">Name</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider">Renewal Premium</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider">Vehicle Model</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider">Expiry Date</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-200 uppercase tracking-wider">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="bg-white divide-y divide-gray-50">
+                                            {searchResults.map((result, index) => (
+                                                <tr key={index}>
+                                                    <td className="px-6 py-4 whitespace-nowrap">{result.insuranceCompany}</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap">{result.policyNumber}</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap">{result.name}</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap">GHS {result.renewalPremium}</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap">{result.vehicleModel}</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap">{result.expiryDate}</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap">
+                                                        <button className="bg-[#212121] text-[#FFFFFF] py-1 px-4">RENEW</button>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            ) : (
+                                <div className="bg-[#E2E8F0] border-t-4 border-[#212121] rounded-sm p-12 flex flex-col items-center justify-center">
+                                    <img src={folder} alt="" className="w-32 h-32 text-[#E2E8F0]" />
+                                </div>
+                            )
+                        ) : (
+                            <div className="bg-[#F7F7F7] border-t-4 border-[#212121] rounded-lg shadow-md p-12 flex flex-col items-center justify-center h-94">
+                                <img src={folder} alt="" className="w-32 h-32 text-[#E2E8F0]" />
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            <div className="flex items-center justify-center py-7 bg-white">
+                <div className="text-[#94A3B8] text-sm font-medium leading-[14px]">
+                    <p>
+                        Powered by
+                        &copy; {new Date().getFullYear()}{" "}
+                        Cross-Switch Ghana
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    );
+};
+
+export default CheckPolicy;
