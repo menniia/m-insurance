@@ -1,5 +1,6 @@
 import { useState } from "react";
 import folder from "../assets/images/Folder.svg";
+import { useNavigate } from "react-router-dom";
 
 
 const CheckPolicy = () => {
@@ -9,6 +10,10 @@ const CheckPolicy = () => {
     const [searchValue, setSearchValue] = useState("");
     const [searchResults, setSearchResults] = useState([]);
     const [hasSearched, setHasSearched] = useState(false);
+    const navigate = useNavigate();
+    const handlepaymentformsRedirect = () => {
+        navigate("/momo-payment");
+      };
 
     const completeForm =
         insuranceCompany && product && searchOption && searchValue;
@@ -248,7 +253,7 @@ const CheckPolicy = () => {
                                                     <td className="px-6 py-4 whitespace-nowrap">{result.vehicleModel}</td>
                                                     <td className="px-6 py-4 whitespace-nowrap">{result.expiryDate}</td>
                                                     <td className="px-6 py-4 whitespace-nowrap">
-                                                        <button className="bg-[#212121] text-[#FFFFFF] py-1 px-4">RENEW</button>
+                                                        <button onClick={handlepaymentformsRedirect} className="bg-[#212121] text-[#FFFFFF] py-1 px-4">RENEW</button>
                                                     </td>
                                                 </tr>
                                             ))}

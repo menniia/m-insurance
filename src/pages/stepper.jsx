@@ -4,11 +4,13 @@ import { IoInformationCircleOutline } from "react-icons/io5";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import logo from "../assets/images/mojoLogo.png";
 import image14 from "../assets/images/image14.png";
+import { useNavigate } from "react-router-dom";
 
 import Step1 from "./stepper1";
 import Step2 from "./stepper2";
 
 const Stepper = () => {
+     const navigate = useNavigate();
   
   const [step, setStep] = useState(1); // Track current step
 
@@ -20,6 +22,10 @@ const Stepper = () => {
   // Move to the previous step
   const prevStep = () => {
     if (step > 1) setStep(step - 1);
+  };
+
+  const handleQuoteRedirect = () => {
+    navigate("/process-quote");
   };
 
  
@@ -116,7 +122,7 @@ const Stepper = () => {
                     Continue
                   </button>
                 ) : (
-                  <button className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative flex-1 grow bg-gray-900 rounded-3xl  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-100 text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap">
+                  <button onClick={handleQuoteRedirect} className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative flex-1 grow bg-gray-900 rounded-3xl  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-100 text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap">
                     Submit to Quote
                   </button>
                 )}

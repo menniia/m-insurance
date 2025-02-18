@@ -7,6 +7,11 @@ import Getquote from './pages/getaquotePage'
 import Forgot from './pages/forgetpasswordPage';
 import ChangePass from './pages/changepassword';
 import CheckPolicy from './pages/CheckPolicy';
+import ProcessQuote from './pages/processquotePage';
+import MomoPaymentForm from './pages/momoPayment/MomoPaymentForm';
+import OTPConfirmation from './pages/momoPayment/OtpConfirmation';
+import PaymentCheckOut from './pages/momoPayment/PaymentCheckOut';
+import PaymentMessage from './pages/momoPayment/PaymentMessage';
 
 function App() {
   return (
@@ -20,6 +25,11 @@ function App() {
         <Route path="/forgetpass" element={<Forgot/>}/>
         <Route path="/changepass" element={<ChangePass/>} />
         <Route path='/check-policy' element={<CheckPolicy />} />
+        <Route path='/process-quote' element={<ProcessQuote />} />
+        <Route path='/momo-payment' element={<MomoPaymentForm />} />
+        <Route path='/otp-confirmation' element={<OTPConfirmation />} />
+        <Route path='/payment-checkout' element={<PaymentCheckOut />} />
+        <Route path='/payment-message' element={<PaymentMessage />} />
       </Routes>
     </Router>
   );
