@@ -51,12 +51,12 @@ const InsurancePage = () => {
                 <div className="flex flex-col items-center text-center mb-16">
                     <Link
                         to="/compare-price"
-                        className="bg-[#FFFDFA] border border-[#F1F5F9] px-4 md:px-[14px] py-[8px] hover:bg-[#F1F5F9] hover:shadow-lg transition-all mb-6 text-sm md:text-base rounded-full duration-300 transform text-[12px] text-[#4500FF] leading-[18px]"
+                        className="font-semibold bg-[#FFFDFA] rounded-3xl border-solid border border-gray-100 px-4 md:px-[14px] py-[8px] hover:bg-[#F1F5F9] hover:shadow-lg transition-all mb-6 md:text-base duration-300 transform text-xs text-[#4500FF] leading-[18px]"
                     >
                         COMPARE AND BUY AT THE BEST RATES
                     </Link>
 
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center mt-3">
                         {" "}
                         <h1 className="text-3xl text-[#212121] md:text-4xl font-bold mb-6 text-center max-w-3xl">
                             {" "}
@@ -69,14 +69,14 @@ const InsurancePage = () => {
                             insurance in minutes
                         </h1>
                     </div>
-                    <p className="text-[16px] md:text-xl font-medium leading-[22.4px] text-[#212121] mb-6 max-w-2xl">
+                    <p className="mt-3 text-[16px] md:text-xl font-medium leading-[22.4px] tracking-[-0.24px] text-[#212121] text-base mb-6 max-w-2xl">
                         Take Control of Your Well-Being. Secure your Peace of
                         Mind with the Right Insurance Coverage
                     </p>
-                    <div className="flex flex-col md:flex-row gap-4 mb-8 w-full md:w-auto">
+                    <div className="mt-3 flex flex-col md:flex-row gap-4 mb-8 w-full md:w-auto">
                         <Link
                             to="/signup"
-                            className="px-8 py-5 bg-white border border-gray-300 font-bold text-[#212121] hover:bg-[#F1F5F9] shadow-lg transition-all duration-300 rounded-3xl"
+                            className="px-8 py-3 bg-white border border-gray-300 font-bold text-[#212121] hover:bg-[#F1F5F9] shadow-lg transition-all duration-300 rounded-3xl"
                         >
                             Sign Up
                         </Link>
@@ -169,10 +169,11 @@ const InsurancePage = () => {
                                 buttonText: "Check your policy",
                                 icon: <Book className="h-5 w-5" />,
                                 image: "./images/portalImage2.png",
+                                onClick: () => window.location.href = "/check-policy", // Redirect on click
                             },
                             {
                                 title: "Are you an insurance broker/agent?",
-                                buttonText: "Become an agent",
+                                buttonText: "Get a Quote",
                                 image: "./images/portalImage1.png",
                             },
                         ].map((card, i) => (
@@ -186,6 +187,7 @@ const InsurancePage = () => {
                                     alt={card.title}
                                     className="absolute inset-0 w-full h-full object-cover"
                                 />
+                                
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20 p-6 flex flex-col justify-center items-center">
                                     <h3 className="text-[32px] font-bold text-white mb-4 text-center w-[80%] sm:mb-4">
                                         {card.title}

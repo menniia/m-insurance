@@ -1,5 +1,7 @@
 import { FaLinkedinIn, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import logo from "../assets/images/logo2.svg";
+
 
 const Footer = () => {
     return (
@@ -11,10 +13,10 @@ const Footer = () => {
                         <hr className="border-t border-gray-500 mt-3 pt-3 text-sm" />
                         <ul>
                             <li className="mb-4">
-                                <a href="#get-a-quote">GET A QUOTE</a>
+                                <a href="/getquote">GET A QUOTE</a>
                             </li>
                             <li className="mb-4">
-                                <a href="#check-your-policy">
+                                <a href="/check-policy">
                                     CHECK YOUR POLICY
                                 </a>
                             </li>
@@ -28,11 +30,11 @@ const Footer = () => {
                         <div>
                             <a href="#" className="flex flex-wrap">
                                 <img
-                                    src="./images/mojoLogo.png"
+                                    src={logo}
                                     alt="mojo-logo"
-                                    className="w-20 h-auto"
+                                    className="w-20 h-auto mr-2"
                                 />
-                                <span className="text-gray-400 text-[16px] mt-2">
+                                <span className="text-gray-200 text-[16px] mt-2">
                                     Insurance
                                 </span>
                             </a>

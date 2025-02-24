@@ -1,5 +1,5 @@
 import { useState } from "react";
-import logo from "../assets/images/mojoLogo.png";
+import logo from "../assets/images/logo.svg";
 import { Link } from "react-router";
 import { Menu, X } from "lucide-react";
 
@@ -7,7 +7,7 @@ const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <nav className="py-8 px-4 md:px-[150px] bg-white shadow-sm relative">
+        <nav className="py-4 px-4 md:px-[150px] bg-white shadow-sm relative">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <div>
@@ -15,9 +15,9 @@ const Navbar = () => {
                             <img
                                 src={logo}
                                 alt="mojo-logo"
-                                className="w-20 h-auto"
+                                className=" w-[150px] h-[25px]"
                             />
-                            <span className="text-[#94A3B8] text-[16px]">
+                            <span className="text-[#69e07a] font-bold text-lg tracking-[0.18px] leading-[16.2px] whitespace-nowrap">
                                 Insurance
                             </span>
                         </Link>
@@ -46,7 +46,7 @@ const Navbar = () => {
                     </Link>
                     <Link
                         to="/signup"
-                        className="px-8 py-5 bg-white border border-gray-300 font-bold text-[#212121] hover:bg-[#F1F5F9] shadow-lg transition-all duration-300 rounded-3xl"
+                        className="px-8 py-3 bg-white border border-gray-300 font-bold text-[#212121] hover:bg-[#F1F5F9] shadow-lg transition-all duration-300 rounded-3xl"
                     >
                         Sign Up
                     </Link>
@@ -58,14 +58,14 @@ const Navbar = () => {
                 <div className="absolute top-full left-0 right-0 bg-white shadow-lg py-4 px-4 md:hidden flex flex-col gap-2 z-50">
                     <Link
                         to="/login"
-                        className="px-4 py-2 text-[#4500FF] hover:text-gray-900 w-full text-left"
+                        className="px-4 py-2 text-[#4500FF] font-bold hover:text-gray-900 w-full text-center"
                     >
                         Login
                     </Link>
 
                     <Link
                         to="/signup"
-                        className="px-8 py-5 bg-[#FFFFFF] border border-gray-300 text-[#212121] rounded-3xl shadow-lg w-full text-left"
+                        className="px-8 py-3 bg-[#FFFFFF] border font-bold border-gray-300 text-[#212121] rounded-3xl shadow-lg w-full text-center"
                     >
                         Sign Up
                     </Link>
