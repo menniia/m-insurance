@@ -174,43 +174,47 @@ const InsurancePage = () => {
 
           {/* Action Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {[
-              {
-                title: "Explore a range of tools for your insurance needs",
-                buttonText: "Check your policy",
-                icon: <Book className="h-5 w-5" />,
-                image: "./images/portalImage2.png",
-                link: "/check-policy",
-              },
-              {
-                title: "Looking for a quote to make that insurance purchase",
-                buttonText: "Get a Quote",
-                image: "./images/portalImage1.png",
-                link: "/getquote",
-              },
-            ].map((card, i) => (
-              <div
-                key={i}
-                className="relative block rounded-lg overflow-hidden h-[300px] justify-center items-center"
-              >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
+  {[
+    {
+      title: "Explore a range of tools for your insurance needs",
+      buttonText: "Check your policy",
+      icon: <Book className="h-5 w-5" />,
+      image: "./images/portalImage2.png",
+      link: "/check-policy",
+    },
+    {
+      title: "Looking for a quote to make that insurance purchase",
+      buttonText: "Get a Quote",
+      image: "./images/portalImage1.png",
+      link: "/getquote",
+    },
+  ].map((card, i) => (
+    <div
+      key={i}
+      className="relative block rounded-lg overflow-hidden h-[300px] flex items-end"
+    >
+      <img
+        src={card.image}
+        alt={card.title}
+        className="absolute inset-0 w-full h-full object-cover"
+      />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20 p-6 flex flex-col justify-center items-center">
-                  <h3 className="text-[32px] font-bold text-white mb-4 text-center w-[80%] sm:mb-4">
-                    {card.title}
-                  </h3>
-                  <button onClick={() => navigate(card.link)} className="flex items-center gap-2 px-6 py-3 bg-[#F1F5F9] text-[#4500FF] rounded-md hover:bg-[#F1F5F9] w-fit hover:cursor-pointer">
-                    {card.buttonText}
-                    {card.icon}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20 p-6 flex flex-col justify-center items-center">
+        <h3 className="text-[32px] font-bold text-white mb-4 text-left w-full">
+          {card.title}
+        </h3>
+        <button
+          onClick={() => navigate(card.link)}
+          className="flex items-center gap-2 px-20 py-3 bg-[#F1F5F9] text-[#4500FF] rounded-md hover:bg-[#F1F5F9] w-fit hover:cursor-pointer"
+        >
+          {card.icon}
+          {card.buttonText}
+        </button>
+      </div>
+    </div>
+  ))}
+</div>
+
         </div>
       </div>
       <Footer />

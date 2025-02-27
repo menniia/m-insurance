@@ -22,6 +22,9 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
       const handlesForgetRedirect = () => {
         navigate("/forgetpass");
       };
+      const handleGetPolicyRedirect = () => {
+        navigate("/check-policy");
+      };
     return (
         <div className="relative w-full min-h-screen bg-[#f7f7f7] flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
   
@@ -33,7 +36,7 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
   </div>
 
   {/* Login Form Section */}
-  <div className="w-full max-w-md bg-white rounded-xl border border-gray-200 shadow-md p-6 mt-6">
+  <div className="w-full max-w-md bg-white rounded-xl border border-gray-200 p-6 mt-6">
     <div className="text-lg font-medium text-mojoprimarydark-text text-center">
       Login
     </div>
@@ -106,10 +109,10 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
   </div>
   <div className="flex items-center gap-2 bg-white p-4 rounded shadow-md">
     <PiBookOpenTextBold className="text-gray-500 w-4 h-4" />
-    <span className="text-gray-700 font-semibold hover:cursor-pointer">Check your policy</span>
+    <span onClick={handleGetPolicyRedirect} className="text-gray-700 font-semibold hover:cursor-pointer">Check your policy</span>
   </div>
 </div>
-    <p className="text-xs text-gray-400 mt-4">© 2024 Cross-Switch Ghana.</p>
+    <p className="text-xs text-gray-400 mt-4">&copy; {new Date().getFullYear()} Mojo Payment Limited</p>
   </div>
 
 </div>
