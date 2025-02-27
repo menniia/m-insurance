@@ -153,22 +153,12 @@ const InsurancePage = () => {
                 image: "./images/blogImage.png",
               },
             ].map((blog, i) => (
-              <a
-                key={i}
-                href="/blog-page"
-                className="group block bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow"
-              >
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  className="w-full h-48 object-cover"
-                />
+                <Link to="/blog-page" className="group block bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
+                <img src={blog.image} alt={blog.title} className="w-full h-48 object-cover" />
                 <div className="p-6">
-                  <h3 className="text-lg font-semibold group-hover:text-blue-600">
-                    {blog.title}
-                  </h3>
+                  <h3 className="text-lg font-semibold group-hover:text-blue-600">{blog.title}</h3>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
 
