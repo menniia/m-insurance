@@ -50,7 +50,7 @@ const Footer = () => {
                                 <div className="mt-3 text-gray-400 text-sm">
                                     <p>
                                         &copy; {new Date().getFullYear()}{" "}
-                                        Cross-Switch Ghana
+                                        Mojo Payment Limited
                                     </p>
                                 </div>
                             </div>
