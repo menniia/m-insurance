@@ -19,7 +19,7 @@ const Forgot = () => {
   </div>
 
   {/* Login Form Section */}
-  <div className="w-full max-w-md bg-white rounded-xl border border-gray-200 shadow-md p-6 mt-6">
+  <div className="w-full max-w-md bg-white rounded-xl border border-gray-200  p-6 mt-6">
     <div className="text-lg font-medium text-mojoprimarydark-text text-center">
       Forgot Password
     </div>
@@ -54,7 +54,7 @@ const Forgot = () => {
   {/* Footer Section */}
   <div className="flex flex-col items-center mt-6 space-y-4 text-center">
   
-    <p className="text-xs text-gray-400 mt-4">© 2024 Cross-Switch Ghana.</p>
+    <p className="text-xs text-gray-400 mt-4">&copy; {new Date().getFullYear()} Mojo Payment Limited</p>
   </div>
 
 </div>
