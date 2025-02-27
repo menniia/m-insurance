@@ -1,10 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Book } from "lucide-react";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 
 const InsurancePage = () => {
+    const navigate = useNavigate(); // ✅ Initialize useNavigate()
   const [currentImage, setCurrentImage] = useState("./images/carImage.png");
   const [currentAnimation, setCurrentAnimation] = useState(
     "./images/insurance=MOTOR.jpg"
@@ -153,10 +154,19 @@ const InsurancePage = () => {
                 image: "./images/blogImage.png",
               },
             ].map((blog, i) => (
-                <Link to="/blog-page" className="group block bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow">
-                <img src={blog.image} alt={blog.title} className="w-full h-48 object-cover" />
+              <Link
+                to="/blog-page"
+                className="group block bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow"
+              >
+                <img
+                  src={blog.image}
+                  alt={blog.title}
+                  className="w-full h-48 object-cover"
+                />
                 <div className="p-6">
-                  <h3 className="text-lg font-semibold group-hover:text-blue-600">{blog.title}</h3>
+                  <h3 className="text-lg font-semibold group-hover:text-blue-600">
+                    {blog.title}
+                  </h3>
                 </div>
               </Link>
             ))}
@@ -170,17 +180,17 @@ const InsurancePage = () => {
                 buttonText: "Check your policy",
                 icon: <Book className="h-5 w-5" />,
                 image: "./images/portalImage2.png",
-                onClick: () => (window.location.href = "/check-policy"), // Redirect on click
+                link: "/check-policy",
               },
               {
-                title: "Are you an insurance broker/agent?",
+                title: "Looking for a quote to make that insurance purchase",
                 buttonText: "Get a Quote",
                 image: "./images/portalImage1.png",
+                link: "/getquote",
               },
             ].map((card, i) => (
-              <a
+              <div
                 key={i}
-                href="/check-policy"
                 className="relative block rounded-lg overflow-hidden h-[300px] justify-center items-center"
               >
                 <img
@@ -193,12 +203,12 @@ const InsurancePage = () => {
                   <h3 className="text-[32px] font-bold text-white mb-4 text-center w-[80%] sm:mb-4">
                     {card.title}
                   </h3>
-                  <button className="flex items-center gap-2 px-6 py-3 bg-[#F1F5F9] text-[#4500FF] rounded-md hover:bg-[#F1F5F9] w-fit">
+                  <button onClick={() => navigate(card.link)} className="flex items-center gap-2 px-6 py-3 bg-[#F1F5F9] text-[#4500FF] rounded-md hover:bg-[#F1F5F9] w-fit hover:cursor-pointer">
                     {card.buttonText}
                     {card.icon}
                   </button>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </div>
