@@ -1,6 +1,8 @@
 import { useState } from "react";
 import folder from "../assets/images/Folder.svg";
 import { useNavigate } from "react-router-dom";
+import logo from "../assets/images/logoblack.svg";
+
 
 
 const CheckPolicy = () => {
@@ -49,9 +51,9 @@ const CheckPolicy = () => {
             {/* Navbar */}
             <nav className="bg-gray-800 py-3">
                 <div className="container mx-auto px-4 flex justify-between items-center">
-                    <div className="text-[#94A3B8] text-[18px] font-medium">
-                        Insurance Logo
-                    </div>
+                     <img className="relative w-[150px] h-8" alt="Original on" src={logo} />
+                       
+                                
                     <div className="flex flex-col gap-1">
                         <div className="text-white text-[24px] font-bold leading-[28.8px]">
                             Check Policy Status
@@ -215,7 +217,7 @@ const CheckPolicy = () => {
                                 <button
                                     type="submit"
                                     disabled={!completeForm}
-                                    className="mt-4 w-full sm:w-40 bg-[#212121] text-[#FFFFFF] py-2 px-4 rounded-full disabled:bg-[#E2E8F0] disabled:text-[#A7B4C6] disabled:cursor-not-allowed"
+                                    className="mt-4 w-full sm:w-40 bg-[#4500ff] text-[#FFFFFF] py-2 px-4 rounded-full disabled:bg-[#E2E8F0] disabled:text-[#A7B4C6] disabled:cursor-not-allowed"
                                 >
                                     Search
                                 </button>

@@ -7,7 +7,7 @@ const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <nav className="py-4 px-4 md:px-[150px] bg-white shadow-sm relative">
+        <nav className="py-4 px-4 md:px-[150px] bg-white relative">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <div>
@@ -46,7 +46,7 @@ const Navbar = () => {
                     </Link>
                     <Link
                         to="/signup"
-                        className="px-8 py-3 bg-white border border-gray-300 font-bold text-[#212121] hover:bg-[#F1F5F9] shadow-lg transition-all duration-300 rounded-3xl"
+                        className="px-8 py-3 bg-[#4500ff] border border-gray-300 font-bold text-[#ffffff] hover:bg-[#F1F5F9] hover:text-[#000000] shadow-lg transition-all duration-300 rounded-3xl"
                     >
                         Sign Up
                     </Link>

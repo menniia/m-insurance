@@ -4,6 +4,8 @@ import { MdLockOutline } from "react-icons/md";
 import { PiBookOpenTextBold } from "react-icons/pi";
 import { useNavigate } from "react-router-dom";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
+import logo from "../assets/images/logo.svg";
+
 
  const Login = () => {
     const navigate = useNavigate();
@@ -30,9 +32,15 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
   
   {/* Logo Section */}
   <div className="inline-flex items-center gap-2 mt-10">
-    <div className="text-gray-400 text-lg font-medium">
-      Insurance Company Logo
-    </div>
+    <img className="relative w-[150px] h-8" alt="Original on" src={logo} />
+   
+           <div className="gap-10 inline-flex items-center relative flex-[0_0_auto]">
+             <div className="inline-flex items-center gap-2 relative flex-[0_0_auto]">
+               <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-[#69e07a] text-lg tracking-[0.18px] leading-[16.2px] whitespace-nowrap">
+                 Insurance
+               </div>
+             </div>
+           </div>
   </div>
 
   {/* Login Form Section */}
@@ -94,7 +102,7 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
       </div>
 
       {/* Login Button */}
-      <button className="w-full bg-gray-200 text-gray-600 font-semibold py-3 rounded-3xl hover:bg-[#212121] text-gray-100 cursor-pointer">
+      <button className="w-full bg-gray-200 text-gray-100 font-semibold py-3 rounded-3xl hover:bg-[#4500ff] text-gray-100 cursor-pointer">
         Login
       </button>
     </div>

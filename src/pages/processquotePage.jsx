@@ -11,8 +11,12 @@ import vangurd from "../assets/images/vangurd.png";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/images/mojoLogo.png";
 import { Mail, Phone } from "lucide-react";
+import { getCurrency, getUsage } from "../apis/apiservice";
+import { FaRegQuestionCircle } from "react-icons/fa";
+import { IoInformationCircleOutline } from "react-icons/io5";
+import Select from "react-select";
 
-const ProcessQuote = () => {
+const ProcessQuote = ({ active, disabled, mixed, size }) => {
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formData, setFormData] = useState({
@@ -21,8 +25,16 @@ const ProcessQuote = () => {
     amount: "",
   });
 
+  const [usageOptions, setUsageOptions] = useState([]); // Options for dropdown
+  const [selectedUsage, setSelectedUsage] = useState(null);
+  const [currency, setCurrency] = useState([]); // To store the fetched currency data
+    const [selectedOption, setSelectedOption] = useState(""); // To store selected option value
+    const [inputValue, setInputValue] = useState(""); // For the input field
+    const [error, setError] = useState("");
+
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+  const [activeTab, setActiveTab] = useState("personal");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -35,6 +47,53 @@ const ProcessQuote = () => {
   };
   const handlepaymentformsRedirect = () => {
     navigate("/momo-payment");
+  };
+
+  useEffect(() => {
+    // fetch currency
+    const fetchCurrency = async () => {
+      try {
+        const currencyData = await getCurrency();
+        setCurrency(currencyData); // Set fetched data to state
+        console.log("currency Data:", currencyData); // Log the data for debugging
+      } catch (err) {
+        setError("Failed to fetch currency data");
+        console.error("Error fetching Currency:", err); // Log error if request fails
+      }
+    };
+
+    // Fetch usage for dropdown
+    const fetchUsage = async () => {
+      try {
+        const usageData = await getUsage();
+        const formattedOptions = usageData.map((item) => ({
+          value: item.Code,
+          label: `${item.Code}, ${item.Description}`,
+        }));
+        setUsageOptions(formattedOptions);
+        console.log("Vehicle Usage Data:", usageData);
+      } catch (err) {
+        setError(err);
+        console.error("Error fetching Vehicle Usage:", err);
+      }
+    };
+
+    fetchCurrency();
+    fetchUsage();
+  }, []);
+
+  // Handle dropdown change
+  const handleUsageChange = (selected) => {
+    setSelectedUsage(selected);
+    console.log("Selected Vehicle Usage:", selected);
+  };
+
+  const handleCurrencyChange = (e) => {
+    setSelectedOption(e.target.value); // Update selected currency option
+    console.log("Selected Currency:", e.target.value);
+  };
+  const handleInputChange = (e) => {
+    setInputValue(e.target.value); // Update the input field value
   };
 
   return (
@@ -898,141 +957,468 @@ const ProcessQuote = () => {
                 Motor Insurance Quote
               </div>
               <div className="flex items-start gap-3 pz-3 py-2 relative self-stretch w-full flex-[0_0_auto]">
-                <div className="bg-gray-100 flex items-start gap-3 px-3 py-3.5 relative flex-1 grow rounder-x1">
-                  <div className="relative w-fit mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-Mediun', helvetica] font-medium text-[#000000] text-sm text-center tracking-[-0.14px] leading-[14px] whitespace-nowrap">
+                <div
+                  className={`cursor-pointer flex items-start gap-3 px-3 py-3.5 flex-1 grow rounded-x1 ${
+                    activeTab === "personal" ? "bg-gray-100" : ""
+                  }`}
+                  onClick={() => setActiveTab("personal")}
+                >
+                  <div className="text-sm font-medium text-[#000000] text-center">
                     Personal Details
                   </div>
                 </div>
-                <div className=" flex items-start gap-3 px-3 py-3.5 relative flex-1 grow rounder-x1">
-                  <div className="relative w-fit mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-Mediun', helvetica] font-medium text-[#000000] text-sm text-center tracking-[-0.14px] leading-[14px] whitespace-nowrap">
+                <div
+                  className={`cursor-pointer flex items-start gap-3 px-3 py-3.5 flex-1 grow rounded-x1 ${
+                    activeTab === "vehicle" ? "bg-gray-100" : ""
+                  }`}
+                  onClick={() => setActiveTab("vehicle")}
+                >
+                  <div className="text-sm font-medium text-[#000000] text-center">
                     Vehicle Details
                   </div>
                 </div>
-                <div className=" flex items-start gap-3 px-3 py-3.5 relative flex-1 grow rounder-x1">
-                  <div className="relative w-fit mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-Mediun', helvetica] font-medium text-[#000000] text-sm text-center tracking-[-0.14px] leading-[14px] whitespace-nowrap">
+                <div
+                  className={`cursor-pointer flex items-start gap-3 px-3 py-3.5 flex-1 grow rounded-x1 ${
+                    activeTab === "coverage" ? "bg-gray-100" : ""
+                  }`}
+                  onClick={() => setActiveTab("coverage")}
+                >
+                  <div className="text-sm font-medium text-[#000000] text-center">
                     Coverage
                   </div>
                 </div>
               </div>
             </header>
-            <div className="items-start gap-6 p-4 border border-solid border-[#f4f4f4] flex flex-col justify-center relative self-stretch w--full flex-[0_0_auto] rounded-r-md">
-              <div className="inline-lex flex-col items-center justify-center gap-6 px-3 py-4 relative flex-[0_0_auto] bg-[#f9f9f9] rounded">
-                <div className="relative w-fit mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-Regular', helvetica] font-normal text-gray-400 text-sm tracking-[0.21px] leading-[14px] whitespace-nowrap ">
-                  Personal Details
+            {activeTab === "personal" && (
+              <div className="items-start gap-6 p-4 border border-solid border-[#f4f4f4] flex flex-col justify-center relative self-stretch w--full flex-[0_0_auto] rounded-r-md">
+                <div className="inline-lex flex-col items-center justify-center gap-6 px-3 py-4 relative flex-[0_0_auto] bg-[#f9f9f9] rounded">
+                  <div className="relative w-fit mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-Regular', helvetica] font-normal text-gray-400 text-sm tracking-[0.21px] leading-[14px] whitespace-nowrap ">
+                    Personal Details
+                  </div>
                 </div>
-              </div>
-              <div className="item-end gap-4 p-3 flex flex-col justify-center relative self-stretch w-full flex-[0_0_auto] rounded-md">
-                <div className="flex items-start gap-4 relative w-full flex-wrap">
-                  {/* First Column: Value of vehicle */}
-                  <div className="flex-col flex-1 grow flex relative">
-                    <div className="flex flex-col items-start gap-1.5 w-full">
+                <div className="item-end gap-4 p-3 flex flex-col justify-center relative self-stretch w-full flex-[0_0_auto] rounded-md">
+                  <div className="flex items-start gap-4 relative w-full flex-wrap">
+                    {/* First Column: Value of vehicle */}
+                    <div className="flex-col flex-1 grow flex relative">
+                      <div className="flex flex-col items-start gap-1.5 w-full">
+                        <div className="flex items-center gap-2 w-full">
+                          <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
+                            <span className="text-[#212121]">First Name</span>
+                            <span className="text-[#f04437]">*</span>
+                          </p>
+                        </div>
+
+                        <div className="flex items-center rounded-lg w-full">
+                          <input
+                            type="text"
+                            placeholder="First Name"
+                            className="w-full pl-10 pr-4 py-2 text-base text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none "
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Second Column: Cubic Capacity (CC) */}
+                    <div className="flex-col flex-1 grow flex relative">
                       <div className="flex items-center gap-2 w-full">
                         <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
-                          <span className="text-[#212121]">First Name</span>
+                          <span className="text-[#212121]">Last Name</span>
                           <span className="text-[#f04437]">*</span>
                         </p>
                       </div>
 
-                      <div className="flex items-center rounded-lg w-full">
-                        <input
-                          type="text"
-                          placeholder="First Name"
-                          className="w-full pl-10 pr-4 py-2 text-base text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none "
-                        />
+                      <div className="mt-1">
+                        <div className="relative">
+                          <input
+                            type="text"
+                            placeholder="Last Name"
+                            className="w-full pl-10 pr-4 py-2 text-base text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none "
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
+                  <div className="self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
+                    <div className="gap-1.5 self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
+                      <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                          <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
+                            <span className="text-[#212121]">Phone Number</span>
 
-                  {/* Second Column: Cubic Capacity (CC) */}
-                  <div className="flex-col flex-1 grow flex relative">
-                    <div className="flex items-center gap-2 w-full">
-                      <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
-                        <span className="text-[#212121]">Last Name</span>
-                        <span className="text-[#f04437]">*</span>
-                      </p>
-                    </div>
+                            <span className="text-[#f04437]">*</span>
+                          </p>
+                        </div>
 
-                    <div className="mt-1">
-                      <div className="relative">
-                        <input
-                          type="text"
-                          placeholder="Last Name"
-                          className="w-full pl-10 pr-4 py-2 text-base text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none "
-                        />
+                        <div className="relative w-full">
+                          <Phone
+                            className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                            size={20}
+                          />
+                          <input
+                            type="text"
+                            placeholder="+233xxxxxxxx"
+                            className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                <div className="self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
-                  <div className="gap-1.5 self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
-                    <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-                      <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
-                        <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
-                          <span className="text-[#212121]">Phone Number</span>
+                  <div className="self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
+                    <div className="gap-1.5 self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
+                      <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                          <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
+                            <span className="text-[#212121]">
+                              Email Address
+                            </span>
 
-                          <span className="text-[#f04437]">*</span>
-                        </p>
-                      </div>
+                            <span className="text-[#f04437]">*</span>
+                          </p>
+                        </div>
 
-                      <div className="relative w-full">
-                        <Phone
-                          className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                          size={20}
-                        />
-                        <input
-                          type="text"
-                          placeholder="+233xxxxxxxx"
-                          className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
-                  <div className="gap-1.5 self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
-                    <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-                      <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
-                        <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
-                          <span className="text-[#212121]">Email Address</span>
-
-                          <span className="text-[#f04437]">*</span>
-                        </p>
-                      </div>
-
-                      <div className="relative w-full">
-                        <Mail
-                          className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                          size={20}
-                        />
-                        <input
-                          type="text"
-                          placeholder="Enter your email"
-                          className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:border-gray-300 focus:outline-none"
-                        />
+                        <div className="relative w-full">
+                          <Mail
+                            className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                            size={20}
+                          />
+                          <input
+                            type="text"
+                            placeholder="Enter your email"
+                            className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:border-gray-300 focus:outline-none"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              
-            </div>
-            <button className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative bg-gray-950 rounded-3xl shadow-elevated w-full mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-SemiBold', helvetica] font-semibold text-gray-100 text-lg text-center tracking-[0.18px] leading-[18px] whitespace-nowrap">
-                
-                    Save
-                
+            )}
+            {activeTab === "vehicle" && (
+              <div className="items-start gap-6 p-4 border border-solid border-[#f4f4f4] flex flex-col justify-center relative self-stretch w--full flex-[0_0_auto] rounded-r-md">
+                <div className="inline-lex flex-col items-center justify-center gap-6 px-3 py-4 relative flex-[0_0_auto] bg-[#f9f9f9] rounded">
+                  <div className="relative w-fit mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-Regular', helvetica] font-normal text-gray-400 text-sm tracking-[0.21px] leading-[14px] whitespace-nowrap ">
+                    Vehicle Details
+                  </div>
+                </div>
+                <div className="item-end gap-4 p-3 flex flex-col justify-center relative self-stretch w-full flex-[0_0_auto] rounded-md">
+                    {/* First Column: Value of vehicle */}
+                    <div className="self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
+          <div className="gap-1.5 self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
+            <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+              <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                  <span className="text-[#212121]">Usage</span>
 
+                  <span className="text-[#f04437]">*</span>
+                </p>
+
+                <FaRegQuestionCircle
+                  className="!relative !w-4 !h-4"
+                  color="#94A3B8"
+                />
+              </div>
+
+              <div className="mt-2 w-full">
+                <Select
+                  options={usageOptions}
+                  value={selectedUsage}
+                  onChange={handleUsageChange}
+                  placeholder="Select a Usage..."
+                  isSearchable={true}
+                  className="w-full"
+                  styles={{
+                    control: (provided) => ({
+                      ...provided,
+                      height: "50px", // Increased height
+                      borderRadius: "8px",
+                      borderColor: "#D1D5DB",
+                      fontSize: "16px",
+                      boxShadow: "none",
+                    }),
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+                    <div className="flex items-start gap-4 relative w-full flex-wrap">
+                            {/* First Column: Value of vehicle */}
+                            <div className="flex-col flex-1 grow flex relative">
+                              <div className="flex flex-col items-start gap-1.5 w-full">
+                                <div className="flex items-center gap-2 w-full">
+                                  <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
+                                    <span className="text-[#212121]">Value of vehicle</span>
+                                    <span className="text-[#f04437]">*</span>
+                                  </p>
+                                </div>
+                  
+                                <div className="flex items-center border border-gray-300 rounded-lg w-full">
+                                  <select
+                                    value={selectedOption}
+                                    onChange={handleCurrencyChange}
+                                    className="px-4 py-3 text-sm bg-gray-50 border-r border-gray-300 rounded-l-lg focus:outline-none "
+                                  >
+                                    {currency.map((currencyItem, index) => (
+                                      <option key={index} value={currencyItem.Code}>
+                                        {currencyItem.Description}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  <input
+                                    type="text"
+                                    value={inputValue}
+                                    onChange={handleInputChange}
+                                    className="flex-1 px-4 py-3 text-sm bg-white rounded-l-lg focus:outline-none "
+                                    placeholder="Enter Value"
+                                  />
+                                </div>
+                                {error && <p className="text-red-500 mt-2">{error}</p>}
+                              </div>
+                            </div>
+                  
+                            {/* Second Column: Cubic Capacity (CC) */}
+                            <div className="flex-col flex-1 grow flex relative">
+                              <div className="flex items-center gap-2 w-full">
+                                <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
+                                  <span className="text-[#212121]">Cubic Capacity (CC)</span>
+                                  <span className="text-[#f04437]">*</span>
+                                </p>
+                              </div>
+                  
+                              <div className="mt-1">
+                                <div className="relative">
+                                  <input
+                                    type="text"
+                                    value={inputValue}
+                                    onChange={handleInputChange}
+                                    placeholder="Should not be less than 110"
+                                    className="w-full pl-3 pr-10 py-3 text-base text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none "
+                                  />
+                                  <IoInformationCircleOutline
+                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                                    size={20}
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-4 relative self-stretch w-full flex-[0_0_auto]">
+          <div className="w-[295px] self-stretch flex flex-col items-start relative">
+            <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+              <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                  <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                    <span className="text-[#212121]">Registration number</span>
+
+                    <span className="text-[#f04437]">*</span>
+                  </p>
+                </div>
+
+                <div className="flex items-center border border-gray-300 rounded-lg w-full">
+                  <select
+                    value={selectedOption}
+                    onChange={handleCurrencyChange}
+                    className="px-4 py-3 text-sm bg-gray-50 border-r border-gray-300 rounded-l-lg focus:outline-none "
+                  >
+                    {currency.map((currencyItem, index) => (
+                      <option key={index} value={currencyItem.Code}>
+                        {currencyItem.Description}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="text"
+                    value={inputValue}
+                    onChange={handleInputChange}
+                    className="flex-1 px-4 py-3 text-sm bg-white rounded-l-lg focus:outline-none "
+                    placeholder="Enter text"
+                  />
+                </div>
+                {error && <p className="text-red-500 mt-2">{error}</p>}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex-col items-start flex-1 grow flex relative self-stretch">
+            <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+              <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                  <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                    <span className="text-[#212121]">Year of Manufacture</span>
+
+                    <span className="text-[#f04437]">*</span>
+                  </p>
+                </div>
+
+                <input
+                  id="first-name"
+                  name="first-name"
+                  type="text"
+                  placeholder="2024"
+                  autoComplete="given-name"
+                  className="block w-full rounded-md bg-white px-3 py-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2  sm:text-sm/6"
+                />
+              </div>
+            </div>
+          </div>
+          <div className="flex-1 grow flex flex-col items-start relative">
+            <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+              <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                  <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                    <span className="text-[#212121]">Number of Seats</span>
+
+                    <span className="text-[#f04437]">*</span>
+                  </p>
+                </div>
+
+                <input
+                  id="first-name"
+                  name="first-name"
+                  type="number"
+                  placeholder="0"
+                  autoComplete="given-name"
+                  className="block w-full rounded-md bg-white px-3 py-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2  sm:text-sm/6"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+                </div>
+              </div>
+            )}
+            {activeTab === "coverage" && (
+              <div className="items-start gap-6 p-4 border border-solid border-[#f4f4f4] flex flex-col justify-center relative self-stretch w--full flex-[0_0_auto] rounded-r-md">
+                <div className="inline-lex flex-col items-center justify-center gap-6 px-3 py-4 relative flex-[0_0_auto] bg-[#f9f9f9] rounded">
+                  <div className="relative w-fit mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-Regular', helvetica] font-normal text-gray-400 text-sm tracking-[0.21px] leading-[14px] whitespace-nowrap ">
+                    Coverage
+                  </div>
+                </div>
+                <div className="item-end gap-4 p-3 flex flex-col justify-center relative self-stretch w-full flex-[0_0_auto] rounded-md">
+                  <div className="flex items-start gap-4 relative self-stretch w-full flex-[0_0_auto]">
+                    <div className="flex-1 grow flex flex-col items-start relative">
+                      <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                          <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                            <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                              <span className="text-[#212121]">
+                                Cover Period
+                              </span>
+
+                              <span className="text-[#f04437]">*</span>
+                            </p>
+                          </div>
+
+                          <div className=" w-full">
+                            <Select
+                              options={usageOptions}
+                              value={selectedUsage}
+                              onChange={handleUsageChange}
+                              placeholder="Select a Cover Period"
+                              isSearchable={true}
+                              className="w-full"
+                              styles={{
+                                control: (provided) => ({
+                                  ...provided,
+                                  height: "50px", // Increased height
+                                  borderRadius: "8px",
+                                  borderColor: "#D1D5DB",
+                                  fontSize: "16px",
+                                  boxShadow: "none",
+                                }),
+                              }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex-col items-start flex-1 grow flex relative self-stretch">
+                      <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                          <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                            <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                              <span className="text-[#212121]">
+                                Years of No Claim Discount (NCD)
+                              </span>
+
+                              <span className="text-[#f04437]">*</span>
+                            </p>
+                          </div>
+
+                          <input
+                            id="first-name"
+                            name="first-name"
+                            type="number"
+                            placeholder="Not Qualified for NCD"
+                            autoComplete="given-name"
+                            className="block w-full rounded-md bg-white px-3 py-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2  sm:text-sm/6"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                    <div className="inline-flex items-center justify-center gap-2.5 relative flex-[0_0_auto]">
+                      <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base tracking-[0.24px] leading-4 whitespace-nowrap">
+                        TPPDL Info
+                      </div>
+
+                      <FaRegQuestionCircle
+                        className="!relative !w-4 !h-4"
+                        color="#94A3B8"
+                      />
+                    </div>
+
+                    <div className="flex flex-col items-start gap-3 pt-0 pb-3 px-0 relative self-stretch w-full flex-[0_0_auto] bg-[#f9f9f9]">
+                      <div className="flex items-center relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="w-[389px] flex items-center gap-2 p-6 relative bg-[#f9f9f9]">
+                          <div className="gap-2 inline-flex items-center relative flex-[0_0_auto]">
+                            <input
+                              type="checkbox"
+                              checked={active}
+                              disabled={disabled}
+                              className={`checkbox ${size}`}
+                            />
+                            <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-sm tracking-[0.21px] leading-[14px] whitespace-nowrap">
+                              {" "}
+                              Increase Third Party Property Damage Limit?
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex-1 grow flex items-center gap-2 p-6 relative bg-[#f9f9f9]">
+                          <div className="inline-flex items-center gap-2 relative flex-[0_0_auto]">
+                            <input
+                              type="checkbox"
+                              checked={active}
+                              disabled={disabled}
+                              className={`checkbox ${size}`}
+                            />
+                            <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-sm tracking-[0.21px] leading-[14px] whitespace-nowrap">
+                              Buy Back Excess
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            <button className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative bg-gray-950 rounded-3xl shadow-elevated w-full mt-[-1.00px] [font-family: 'Plus_Jakarta_Sans-SemiBold', helvetica] font-semibold text-gray-100 text-lg text-center tracking-[0.18px] leading-[18px] whitespace-nowrap">
+              Save
             </button>
             <button
-                    onClick={closeModal}
-                    className="items-center justify-center gap-2 px-6 py-5 flex-1 grow bg-mojoprimarywhite-sand rounded-3xl border border-solid border-gray-100 flex relative  w-full mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-mojoprimarydark-text text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap" 
-                  >
-                    Cancel
-                  </button>
+              onClick={closeModal}
+              className="items-center justify-center gap-2 px-6 py-5 flex-1 grow bg-mojoprimarywhite-sand rounded-3xl border border-solid border-gray-100 flex relative  w-full mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-mojoprimarydark-text text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap"
+            >
+              Cancel
+            </button>
 
             {/* Form inside modal */}
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Actions */}
-             
             </form>
           </div>
         </div>

@@ -12,6 +12,7 @@ import MomoPaymentForm from './pages/momoPayment/MomoPaymentForm';
 import OTPConfirmation from './pages/momoPayment/OtpConfirmation';
 import PaymentCheckOut from './pages/momoPayment/PaymentCheckOut';
 import PaymentMessage from './pages/momoPayment/PaymentMessage';
+import Error from './pages/404';
 
 function App() {
   return (
@@ -30,6 +31,10 @@ function App() {
         <Route path='/otp-confirmation' element={<OTPConfirmation />} />
         <Route path='/payment-checkout' element={<PaymentCheckOut />} />
         <Route path='/payment-message' element={<PaymentMessage />} />
+        <Route path='/404' element={<Error />} />
+
+          {/* 404 Page for undefined routes */}
+          <Route path="*" element={<Error />} />
       </Routes>
     </Router>
   );

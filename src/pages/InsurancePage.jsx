@@ -77,7 +77,7 @@ const InsurancePage = () => {
           <div className="mt-3 flex flex-col md:flex-row gap-4 mb-8 w-full md:w-auto">
             <Link
               to="/signup"
-              className="px-8 py-4 bg-white border border-gray-300 font-bold text-[#212121] hover:bg-[#F1F5F9] shadow-lg transition-all duration-300 rounded-3xl"
+              className="px-8 py-4 bg-[#4500ff] border border-gray-300 font-bold text-[#ffffff] hover:bg-[#F1F5F9] hover:text-[#000000] shadow-lg transition-all duration-300 rounded-3xl"
             >
               Sign Up
             </Link>

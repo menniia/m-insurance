@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FaRegQuestionCircle } from "react-icons/fa";
 import { IoInformationCircleOutline } from "react-icons/io5";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import logo from "../assets/images/mojoLogo.png";
+import logo from "../assets/images/logo.svg";
 import image14 from "../assets/images/image14.png";
 import { useNavigate } from "react-router-dom";
 
@@ -35,14 +35,14 @@ const Stepper = () => {
         <div className="bg-[#fbfdfe] w-[1440px] h-[1180px] relative">
           <div className="inline-flex items-center gap-2 absolute top-10 left-[150px]">
             <img
-              className="relative w-[71px] h-8"
+              className="relative w-[150px] h-8"
               alt="Original on"
               src={logo}
             />
 
             <div className="gap-10 inline-flex items-center relative flex-[0_0_auto]">
               <div className="inline-flex items-center gap-2 relative flex-[0_0_auto]">
-                <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-gray-400 text-lg tracking-[0.18px] leading-[16.2px] whitespace-nowrap">
+                <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-[#69e07a] text-lg tracking-[0.18px] leading-[16.2px] whitespace-nowrap">
                   Insurance
                 </div>
               </div>
@@ -122,7 +122,7 @@ const Stepper = () => {
                     Continue
                   </button>
                 ) : (
-                  <button onClick={handleQuoteRedirect} className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative flex-1 grow bg-gray-900 rounded-3xl  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-100 text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap">
+                  <button onClick={handleQuoteRedirect} className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative flex-1 grow bg-[#4500ff] rounded-3xl  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-100 text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap">
                     Submit to Quote
                   </button>
                 )}
