@@ -1,6 +1,6 @@
 import { FaLinkedinIn, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import logo from "../assets/images/logo2.svg";
+import logo from "../assets/images/logoblack.svg";
 import { Link } from "react-router";
 
 const Footer = () => {
@@ -25,7 +25,7 @@ const Footer = () => {
 
             <div>
               <a href="#" className="flex flex-wrap">
-                <img src={logo} alt="mojo-logo" className="w-20 h-auto mr-2" />
+                <img src={logo} alt="mojo-logo" className="w-45 h-auto mr-2" />
                 <span className="text-gray-200 text-[16px] mt-2">
                   Insurance
                 </span>
