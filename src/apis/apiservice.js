@@ -11,7 +11,7 @@ export const getCurrency = async () => {
     }
   };
 
-  // get currency
+  // get usage
 export const getUsage = async () => {
     try {
       const response = await api.get("getusages");
@@ -20,3 +20,13 @@ export const getUsage = async () => {
       throw error.response?.data || "Failed to fetch Vehicle usage";
     }
   };
+
+   // get usage
+export const getCover = async () => {
+  try {
+    const response = await api.get("getcoveragetype");
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || "Failed to fetch Vehicle Cover";
+  }
+};

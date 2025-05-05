@@ -14,9 +14,27 @@ const Stepper = () => {
   
   const [step, setStep] = useState(1); // Track current step
 
+  const [vehicleData, setVehicleData] = useState({
+    make: "",
+    model: "",
+    year: "",
+  });
+
+  const isStep1Complete =
+    vehicleData.make && vehicleData.model && vehicleData.year;
+
+    const handleChange = (field, value) => {
+      setVehicleData((prev) => ({
+        ...prev,
+        [field]: value,
+      }));
+    };
+
   // Move to the next step
   const nextStep = () => {
-    if (step < 2) setStep(step + 1);
+    if (isStep1Complete) {
+      setStep(2);
+    }
   };
 
   // Move to the previous step
@@ -117,7 +135,7 @@ const Stepper = () => {
                 {step < 2 ? (
                   <button
                     onClick={nextStep}
-                    className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative flex-1 grow bg-gray-200 rounded-3xl  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-400 text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap"
+                    className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative flex-1 grow  bg-gray-200 rounded-3xl  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-400 text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap"
                   >
                     Continue
                   </button>

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FaRegQuestionCircle } from "react-icons/fa";
 import { IoInformationCircleOutline } from "react-icons/io5";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { getCurrency, getUsage } from "../apis/apiservice";
+import { getCurrency, getUsage, getCover } from "../apis/apiservice";
 import Select from "react-select";
 
 const Step1 = ({ active, disabled, mixed, size }) => {
@@ -11,6 +11,8 @@ const Step1 = ({ active, disabled, mixed, size }) => {
   const [inputValue, setInputValue] = useState(""); // For the input field
   const [usageOptions, setUsageOptions] = useState([]); // Options for dropdown
   const [selectedUsage, setSelectedUsage] = useState(null);
+  const [coverOptions, setCoverOptions] = useState([]); // Options for dropdown
+  const [selectedCover, setSelectedCover] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -42,14 +44,36 @@ const Step1 = ({ active, disabled, mixed, size }) => {
       }
     };
 
+    // Fetch usage for dropdown
+    const fetchCover = async () => {
+      try {
+        const coverData = await getCover();
+        const formattedOptions = coverData.map((item) => ({
+          value: item.Code,
+          label: `${item.Code}, ${item.Description}`,
+        }));
+        setCoverOptions(formattedOptions);
+        console.log("Vehicle Cover Data:", coverData);
+      } catch (err) {
+        setError(err);
+        console.error("Error fetching Vehicle Usage:", err);
+      }
+    };
+
     fetchCurrency();
     fetchUsage();
+    fetchCover();
   }, []);
 
   // Handle dropdown change
   const handleUsageChange = (selected) => {
     setSelectedUsage(selected);
     console.log("Selected Vehicle Usage:", selected);
+  };
+
+  const handleCoverChange = (selected) => {
+    setSelectedCover(selected);
+    console.log("Selected Vehicle Cover:", selected);
   };
 
   const handleCurrencyChange = (e) => {
@@ -269,9 +293,9 @@ const Step1 = ({ active, disabled, mixed, size }) => {
 
                 <div className=" w-full">
                   <Select
-                    options={usageOptions}
-                    value={selectedUsage}
-                    onChange={handleUsageChange}
+                    options={coverOptions}
+                    value={selectedCover}
+                    onChange={handleCoverChange}
                     placeholder="Select a Cover Period"
                     isSearchable={true}
                     className="w-full"
