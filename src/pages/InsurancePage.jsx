@@ -1,225 +1,379 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Book } from "lucide-react";
+import { BookOpenText } from "@phosphor-icons/react";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const InsurancePage = () => {
     const navigate = useNavigate(); // ✅ Initialize useNavigate()
-  const [currentImage, setCurrentImage] = useState("./images/carImage.png");
-  const [currentAnimation, setCurrentAnimation] = useState(
-    "./images/insurance=MOTOR.jpg"
-  );
+    const [currentImage, setCurrentImage] = useState("./images/carImage.png");
+    const [currentAnimation, setCurrentAnimation] = useState(
+        "./images/insurance=MOTOR.jpg"
+    );
 
-  useEffect(() => {
-    const animation = ["car", "travel", "marine"];
-    const images = [
-      "./images/carImage.png",
-      "./images/travelImage.png",
-      "./images/marineImage.png",
+    useEffect(() => {
+        const animation = ["car", "travel", "marine"];
+        const images = [
+            "./images/carImage.png",
+            "./images/travelImage.png",
+            "./images/marineImage.png",
+        ];
+
+        let currentIndex = 0;
+
+        const interval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % animation.length;
+            setCurrentAnimation(animation[currentIndex]);
+            setCurrentImage(images[currentIndex]);
+        }, 2800);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    const getAnimationImage = () => {
+        switch (currentAnimation) {
+            case "car":
+                return "./images/insurance=MOTOR.jpg";
+            case "travel":
+                return "./images/insurance=TRAVEL.png";
+            case "marine":
+                return "./images/insurance=MARINE.png";
+            default:
+                return "./images/insurance=MOTOR.jpg";
+        }
+    };
+
+    const providers = [
+        { name: "Activa", image: "./images/activa.png" },
+        { name: "Assurance", image: "./images/assurance.png" },
+        { name: "Donewel", image: "./images/donewel.png" },
+        { name: "Enterprise", image: "./images/enterprise.png" },
+        { name: "Hollard", image: "./images/hollard.png" },
+        { name: "Sanlam", image: "./images/sanlam.png" },
+        { name: "Star Assurance", image: "./images/star.png" },
+        { name: "Sunu", image: "./images/sunu.png" },
+        { name: "Vanguard", image: "./images/vanguard.png" },
+    ];
+    const duplicatedProviders = [...providers, ...providers];
+
+    const scrollRef = useRef(null);
+    useEffect(() => {
+        const scrollContainer = scrollRef.current;
+        if (!scrollContainer) return;
+
+        let animationId;
+
+        const scrollStep = () => {
+            scrollContainer.scrollLeft += 1;
+
+            const scrollWidth = scrollContainer.scrollWidth / 2;
+
+            // Reset when halfway through duplicated content
+            if (scrollContainer.scrollLeft >= scrollWidth) {
+                scrollContainer.scrollLeft = 0;
+            }
+
+            animationId = requestAnimationFrame(scrollStep);
+        };
+
+        animationId = requestAnimationFrame(scrollStep);
+
+        return () => cancelAnimationFrame(animationId);
+    }, []);
+
+    const steps = [
+        {
+            id: 1,
+            title: "Get a quote or renew a policy",
+            description:
+                "Select a plan that fits your needs. Get all your insurance from various providers. You can also ask for a quote for free.",
+            image: "./images/screen1.png",
+        },
+        {
+            id: 2,
+            title: "Pay securely",
+            description:
+                "Make payment and receive your insurance policy instantly",
+            image: "./images/screen2.png",
+        },
     ];
 
-    let currentIndex = 0;
+    const [activeStep, setActiveStep] = useState(0);
 
-    const interval = setInterval(() => {
-      currentIndex = (currentIndex + 1) % animation.length;
-      setCurrentAnimation(animation[currentIndex]);
-      setCurrentImage(images[currentIndex]);
-    }, 2800);
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActiveStep((prev) => (prev + 1) % steps.length);
+        }, 9000);
 
-    return () => clearInterval(interval);
-  }, []);
+        return () => clearInterval(interval);
+    }, []);
 
-  const getAnimationImage = () => {
-    switch (currentAnimation) {
-      case "car":
-        return "./images/insurance=MOTOR.jpg";
-      case "travel":
-        return "./images/insurance=TRAVEL.png";
-      case "marine":
-        return "./images/insurance=MARINE.png";
-      default:
-        return "./images/insurance=MOTOR.jpg";
-    }
-  };
+    return (
+        <div>
+            <Navbar />
 
-  return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+            {/* Hero Section */}
+            <div className="container mx-auto px-4 pt-8 md:pt-16">
+                <div>
+                    <div className="flex flex-col items-center text-center mb-16">
+                        <Link
+                            to="/compare-price"
+                            className="font-semibold bg-[#FFFDFA] rounded-3xl border-solid border border-gray-100 px-4 md:px-[14px] py-[8px] hover:bg-[#F1F5F9] hover:shadow-lg transition-all mb-6 md:text-base duration-300 transform text-xs text-[#4500FF] leading-[18px]"
+                        >
+                            COMPARE AND BUY AT THE BEST RATES
+                        </Link>
 
-      {/* Hero Section */}
-      <div className="container mx-auto px-4 md:px-[150px] mt-8 md:mt-16">
-        <div className="flex flex-col items-center text-center mb-16">
-          <Link
-            to="/compare-price"
-            className="font-semibold bg-[#FFFDFA] rounded-3xl border-solid border border-gray-100 px-4 md:px-[14px] py-[8px] hover:bg-[#F1F5F9] hover:shadow-lg transition-all mb-6 md:text-base duration-300 transform text-xs text-[#4500FF] leading-[18px]"
-          >
-            COMPARE AND BUY AT THE BEST RATES
-          </Link>
+                        <div className="flex flex-col items-center mt-3">
+                            {" "}
+                            <h1 className="text-3xl text-[#212121] md:text-6xl font-bold mb-6 text-center max-w-[1440px]">
+                                {" "}
+                                Secure your{" "}
+                                <img
+                                    src={getAnimationImage()}
+                                    alt=""
+                                    className="inline-block w-16 h-16 mx-2"
+                                />{" "}
+                                insurance in minutes
+                            </h1>
+                        </div>
+                        <p className="mt-3 text-[16px] md:text-xl font-medium leading-[22.4px] tracking-[-0.24px] text-[#212121] text-base mb-6 max-w-2xl">
+                            Take Control of Your Well-Being. Secure your Peace
+                            of Mind with the Right Insurance Coverage
+                        </p>
+                        <div className="mt-3 flex flex-col md:flex-row gap-4 mb-8 w-full md:w-auto">
+                            <Link
+                                to="/getquote"
+                                className="px-8 py-4 bg-[#4500ff] font-bold text-[#ffffff] rounded-3xl"
+                            >
+                                Get a quote
+                            </Link>
+                            <Link
+                                to="/check-policy"
+                                className="px-6 py-4 text-[18px] font-semibold leading-[27px] text-[#212121] rounded-md hover:text-[#4500FF]"
+                            >
+                                Check Your Policy
+                            </Link>
+                        </div>
 
-          <div className="flex flex-col items-center mt-3">
-            {" "}
-            <h1 className="text-3xl text-[#212121] md:text-4xl font-bold mb-6 text-center max-w-3xl">
-              {" "}
-              Secure your{" "}
-              <img
-                src={getAnimationImage()}
-                alt=""
-                className="inline-block w-16 h-16 mx-2"
-              />{" "}
-              insurance in minutes
-            </h1>
-          </div>
-          <p className="mt-3 text-[16px] md:text-xl font-medium leading-[22.4px] tracking-[-0.24px] text-[#212121] text-base mb-6 max-w-2xl">
-            Take Control of Your Well-Being. Secure your Peace of Mind with the
-            Right Insurance Coverage
-          </p>
-          <div className="mt-3 flex flex-col md:flex-row gap-4 mb-8 w-full md:w-auto">
-            <Link
-              to="/signup"
-              className="px-8 py-4 bg-[#4500ff] border border-gray-300 font-bold text-[#ffffff] hover:bg-[#F1F5F9] hover:text-[#000000] shadow-lg transition-all duration-300 rounded-3xl"
-            >
-              Sign Up
-            </Link>
-            <Link
-              to="/getquote"
-              className="px-6 py-4 text-[18px] font-semibold leading-[27px] text-[#212121] rounded-md hover:text-[#4500FF]"
-            >
-              Get a Quote
-            </Link>
-          </div>
+                        <div className="relative max-w-[1440px] w-full h-[512px] mx-auto md:h-[600px] rounded-xl overflow-hidden">
+                            <img
+                                src={currentImage}
+                                alt="Insurance"
+                                className="w-full h-full object-cover transition-opacity duration-100"
+                            />
+                            <div className="absolute top-0 left-20 h-full w-[76px] border-l-[1px] opacity-40 border-[#878682] z-10 pointer-events-none" />
+                            <div className="absolute top-0 left-[81px] h-full w-[76px] border-l-[1px] opacity-40 border-[#cac9c7] z-10 pointer-events-none" />
+                        </div>
+                    </div>
 
-          <div className="relative w-full max-w-[1069px] h-[512px] mx-auto md:h-[600px] rounded-lg overflow-hidden shadow-2xl">
-            <img
-              src={currentImage}
-              alt="Insurance"
-              className="w-full h-full object-cover transition-opacity duration-100"
-            />
-          </div>
-        </div>
-
-        {/* Trusted Providers - Hidden on mobile */}
-        <div className="hidden md:block mb-16">
-          <h2 className="text-2xl font-semibold text-center mb-8">
-            Trusted Service Providers
-          </h2>
-          <div className="grid grid-cols-3 md:grid-cols-9 gap-8">
-            {[
-              "./images/activa.png",
-              "./images/assurance.png",
-              "./images/donewel.png",
-              "./images/enterprise.png",
-              "./images/holland.png",
-              "./images/sanlam.png",
-              "./images/star.png",
-              "./images/sunu.png",
-              "./images/vangurd.png",
-            ].map((image, i) => (
-              <div
-                key={i}
-                className="w-full h-auto bg-gray-100 rounded-lg overflow-hidden flex justify-center items-center"
-              >
-                <img
-                  src={image}
-                  alt={`Provider ${i + 1}`}
-                  className="max-w-full max-h-[60px] object-contain"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Blog Section */}
-        <div className="mb-16">
-          <h2 className="text-[18px] text-[#E54120] font-medium leading-[18px] text-center mb-2">
-            Our Blog
-          </h2>
-          <p className="text-[32px] leading-[28.8px] font-medium md:text-[48px] md:leading-[43.2px] text-gray-600 text-center mb-8">
-            Guide and tips
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
-            {[
-              {
-                title: "How Mojo Insurance Simplifies Your Insurance Payments",
-                image: "./images/blogImage.png",
-              },
-              {
-                title: "A Beginners Guide to Using Mojo Insurance",
-                image: "./images/blogImage.png",
-              },
-              {
-                title:
-                  "Top 5 Questions to Ask Before Choosing an Insurance Plan",
-                image: "./images/blogImage.png",
-              },
-            ].map((blog, i) => (
-              <Link
-                to="/blog-page"
-                className="group block bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow"
-              >
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  className="w-full h-48 object-cover"
-                />
-                <div className="p-6">
-                  <h3 className="text-lg font-semibold group-hover:text-blue-600">
-                    {blog.title}
-                  </h3>
+                    {/* Trusted Providers - Hidden on mobile */}
+                    <section className="container mx-auto px-4 mb-16">
+                        <h2 className="text-xl font-semibold text-left mb-5">
+                            Trusted Service Providers
+                        </h2>
+                        <div
+                            ref={scrollRef}
+                            className="overflow-hidden relative"
+                        >
+                            <div className="flex gap-6 py-4 w-max">
+                                {duplicatedProviders.map((provider, index) => (
+                                    <div
+                                        key={`${provider.name}-${index}`}
+                                        className="min-w-[140px] h-[80px] bg-[#FAFAFA] px-[14px] py-3 border border-[#E2E8F0] rounded-lg flex justify-center items-center transition-transform"
+                                    >
+                                        <img
+                                            src={provider.image}
+                                            alt={provider.name}
+                                            className="max-w-full max-h-[60px] object-contain"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
                 </div>
-              </Link>
-            ))}
-          </div>
 
-          {/* Action Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-  {[
-    {
-      title: "Explore a range of tools for your insurance needs",
-      buttonText: "Check your policy",
-      icon: <Book className="h-5 w-5" />,
-      image: "./images/portalImage2.png",
-      link: "/check-policy",
-    },
-    {
-      title: "Looking for a quote to make that insurance purchase",
-      buttonText: "Get a Quote",
-      image: "./images/portalImage1.png",
-      link: "/getquote",
-    },
-  ].map((card, i) => (
-    <div
-      key={i}
-      className="relative block rounded-lg overflow-hidden h-[300px] flex items-end"
-    >
-      <img
-        src={card.image}
-        alt={card.title}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+                {/* Quick Steps */}
+                <section className="py-12 bg-white px-4 md:px-10 rounded-xl mb-10 rounded-2xl">
+                    <div className="container mx-auto">
+                        <div className="text-center mb-10 md:mb-20">
+                            <div className="space-y-2 md:space-y-4">
+                                <h2 className="text-[#E54120] font-medium text-md md:text-lg">
+                                    Quick Steps
+                                </h2>
+                                <h3 className="text-[#212121] font-medium text-3xl md:text-5xl">
+                                    Reliable and easy
+                                </h3>
+                            </div>
+                        </div>
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20 p-6 flex flex-col justify-center items-center">
-        <h3 className="text-[32px] font-bold text-white mb-4 text-left w-full">
-          {card.title}
-        </h3>
-        <button
-          onClick={() => navigate(card.link)}
-          className="flex items-center gap-2 px-20 py-3 bg-[#F1F5F9] text-[#4500FF] rounded-md hover:bg-[#F1F5F9] w-fit hover:cursor-pointer"
-        >
-          {card.icon}
-          {card.buttonText}
-        </button>
-      </div>
-    </div>
-  ))}
-</div>
+                        <div className="max-w-[1060px] mx-auto flex flex-col md:flex-row gap-6 md:gap-10">
+                            <div className="w-full md:w-[45%] space-y-6 md:space-y-20">
+                                {steps.map((step, index) => (
+                                    <div
+                                        key={step.id}
+                                        className={`p-4 md:p-6 rounded-lg transition-all duration-300 ${
+                                            activeStep === index
+                                                ? "bg-[#E7F6EC] scale-105"
+                                                : "opacity-70"
+                                        }`}
+                                        onClick={() => setActiveStep(index)}
+                                    >
+                                        <div className="flex items-start gap-2 md:gap-4">
+                                            <div
+                                                className={`flex-shrink-0 w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center ${
+                                                    activeStep === index
+                                                        ? "bg-[#69E07A] text-white"
+                                                        : "bg-[#94A3B8] text-[#FFFFFF] opacity-50"
+                                                }`}
+                                            >
+                                                {step.id}
+                                            </div>
+                                            <div>
+                                                <h4
+                                                    className={`text-md md:text-lg font-semibold mb-1 md:mb-2 ${
+                                                        activeStep === index
+                                                            ? "text-[#212121]"
+                                                            : "text-gray-700 opacity-50"
+                                                    }`}
+                                                >
+                                                    {step.title}
+                                                </h4>
+                                                <p className="text-sm text-[#475569]">
+                                                    {step.description}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
 
+                                <div className="flex flex-col md:flex-row gap-4 mt-6 justify-center items-center">
+                                    <Link
+                                        to="/getquote"
+                                        className="px-5 py-3 md:px-8 md:py-5 md:text-base lg:text-lg bg-[#4500FF] text-[#FFFFFF] font-semibold rounded-3xl hover:bg-[#3600cc] transition-colors duration-300"
+                                    >
+                                        Get a quote
+                                    </Link>
+                                    <Link
+                                        to="/check-policy"
+                                        className="px-5 py-2 md:px-6 md:py-3 md:text-base lg:text-lg text-[#212121] font-semibold hover:text-[#4500FF] transition-colors duration-300"
+                                    >
+                                        Check Your Policy
+                                    </Link>
+                                </div>
+                            </div>
+
+                            <div className="bg-[#E7F6EC] w-full md:w-[55%] rounded-xl flex items-center justify-center p-4">
+                                <img
+                                    src={steps[activeStep].image}
+                                    alt={steps[activeStep].title}
+                                    className="rounded-xl object-contain w-full h-auto max-h-[400px] md:max-h-[595px]"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Blog Section */}
+                <section className="container mx-auto px-4 mb-16">
+                    <div className="text-center mb-15">
+                        <div className="space-y-4">
+                            <h2 className="text-[#E54120] font-medium text-lg">
+                                Our Blog
+                            </h2>
+                            <h3 className="text-[#212121] font-medium text-5xl">
+                                Guides and tips
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div className="max-w-[1440px] mx-auto">
+                        <div className="flex h-[415px] bg-[#F7F7F7] rounded-3xl overflow-hidden">
+                            <div className="w-[570px]">
+                                <img
+                                    src="./images/blogImage.png"
+                                    alt="blog image"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                            <div className="flex-1 p-8 pl-6">
+                                <h4 className="font-bold text-2xl mb-10">
+                                    How Mojo Insurance Simplifies Your Insurance
+                                    Payments
+                                </h4>
+                                <p className="text-lg text-[#043752] text-justify mb-15">
+                                    Choosing the right insurance plan can be
+                                    tricky, especially with so many providers
+                                    out there. Asking the right questions can
+                                    make all the difference in finding the
+                                    perfect coverage for your needs. Here’s a
+                                    checklist to help you make an informed
+                                    decision. We’ll also show you how Mojo
+                                    Insurance answers these questions to ensure
+                                    you have a transparent and customer-friendly
+                                    experience.
+                                </p>
+                                <Link
+                                    to="/read-more"
+                                    className="inline-flex font-semibold text-lg items-center text-[#212121] hover:text-[#4500FF]"
+                                >
+                                    Read More
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div className="mb-16">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        {[
+                            {
+                                title: "Explore a range of tools for your insurance needs",
+                                buttonText: "Check your policy",
+                                icon: <BookOpenText size={20} />,
+                                image: "./images/portalImage2.png",
+                                link: "/check-policy",
+                            },
+                            {
+                                title: "Looking for a quote to make that insurance purchase",
+                                buttonText: "Get a Quote",
+                                image: "./images/portalImage1.png",
+                                link: "/getquote",
+                            },
+                        ].map((card, i) => (
+                            <div
+                                key={i}
+                                className="relative block rounded-2xl overflow-hidden h-[406px] items-end"
+                            >
+                                <img
+                                    src={card.image}
+                                    alt={card.title}
+                                    className="absolute inset-0 w-full h-full object-cover"
+                                />
+
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20 p-6 flex flex-col justify-between">
+                                    <h3 className="text-3xl pl-10 font-bold text-[#FFFFFF] w-[334px] self-start">
+                                        {card.title}
+                                    </h3>
+
+                                    <div className="flex justify-center">
+                                        <Link
+                                            to={card.link}
+                                            className="flex font-medium justify-center gap-2 ml-10 mr-10 py-6 bg-[#F1F5F9] text-[#4500FF] rounded-md hover:bg-[#F1F5F9] w-full"
+                                        >
+                                            {card.icon}
+                                            {card.buttonText}
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+            <Footer />
         </div>
-      </div>
-      <Footer />
-    </div>
-  );
+    );
 };
 
 export default InsurancePage;
