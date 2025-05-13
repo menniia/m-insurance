@@ -1,6 +1,4 @@
 import react, { useState } from "react";
-import logo from "../assets/images/logo.svg";
-import empty from "../assets/images/empty.svg";
 import { Dialog } from "@headlessui/react";
 import {
     Books,
@@ -131,7 +129,7 @@ export const Home = () => {
                             onClick={() => setIsOpen(false)}
                             className="flex justify-center items-center flex-row gap-2 py-3.5 px-[32px] bg-[#FFFFFF] border-solid border-[#F8FAFC] border rounded cursor-pointer"
                         >
-                            <span className="text-[#043752] font-['Plus_Jakarta_Sans'] text-sm font-['Outfit'] text-center font-medium leading-none tracking-[0.14px]">
+                            <span className="text-[#043752] font-['Plus_Jakarta_Sans'] text-sm text-center font-medium leading-none tracking-[0.14px]">
                                 Close
                             </span>
                         </button>

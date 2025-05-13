@@ -7,7 +7,7 @@ const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <nav className="py-4 px-4 max-w-[1440px] mx-auto relative">
+        <nav className="relative py-4 max-w-[1140px] mx-auto">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <div>
@@ -26,7 +26,7 @@ const Navbar = () => {
 
                 {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden"
+                    className="md:hidden px-4"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
                     {isMenuOpen ? (
@@ -46,7 +46,7 @@ const Navbar = () => {
                     </Link> */}
                     <Link
                         to="/getquote"
-                        className="px-8 py-5 bg-[#4500ff] text-lg font-semibold text-[#ffffff] rounded-3xl"
+                        className="px-8 py-4 bg-[#4500ff] text-lg font-semibold text-[#ffffff] rounded-3xl leading-[100%]"
                     >
                         Get a quote
                     </Link>
