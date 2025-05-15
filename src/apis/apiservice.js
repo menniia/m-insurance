@@ -30,3 +30,12 @@ export const getCover = async () => {
     throw error.response?.data || "Failed to fetch Vehicle Cover";
   }
 };
+
+export const getRegistration = async () => {
+  try {
+    const response = await api.get("getregistrationtype");
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || "Failed to fetch Vehicle Cover";
+  }
+};

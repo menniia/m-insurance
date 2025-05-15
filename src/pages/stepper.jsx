@@ -10,8 +10,8 @@ import Step1 from "./stepper1";
 import Step2 from "./stepper2";
 
 const Stepper = () => {
-     const navigate = useNavigate();
-  
+  const navigate = useNavigate();
+
   const [step, setStep] = useState(1); // Track current step
 
   const [vehicleData, setVehicleData] = useState({
@@ -23,12 +23,12 @@ const Stepper = () => {
   const isStep1Complete =
     vehicleData.make && vehicleData.model && vehicleData.year;
 
-    const handleChange = (field, value) => {
-      setVehicleData((prev) => ({
-        ...prev,
-        [field]: value,
-      }));
-    };
+  const handleChange = (field, value) => {
+    setVehicleData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
 
   // Move to the next step
   const nextStep = () => {
@@ -39,14 +39,17 @@ const Stepper = () => {
 
   // Move to the previous step
   const prevStep = () => {
-    if (step > 1) setStep(step - 1);
+    if (step === 1) {
+      navigate(-1); // go back to the previous page
+    } else if (step === 2) {
+      setStep(1); // go back to step 1
+    }
   };
 
   const handleQuoteRedirect = () => {
     navigate("/process-quote");
   };
 
- 
   return (
     <>
       <div className="bg-[#fbfdfe] flex flex-row justify-center w-full">
@@ -127,7 +130,7 @@ const Stepper = () => {
                 {step >= 1 && (
                   <button
                     onClick={prevStep}
-                    className="items-center justify-center gap-2 px-6 py-5 flex-1 grow bg-mojoprimarywhite-sand rounded-3xl border border-solid border-gray-100 flex relative  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-mojoprimarydark-text text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap" 
+                    className="cursor-pointer items-center justify-center gap-2 px-6 py-5 flex-1 grow bg-mojoprimarywhite-sand rounded-3xl border border-solid border-gray-100 flex relative w-fit mt-[-1.00px] font-semibold text-mojoprimarydark-text text-lg text-center"
                   >
                     Go back
                   </button>
@@ -140,7 +143,10 @@ const Stepper = () => {
                     Continue
                   </button>
                 ) : (
-                  <button onClick={handleQuoteRedirect} className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative flex-1 grow bg-[#4500ff] rounded-3xl  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-100 text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap">
+                  <button
+                    onClick={handleQuoteRedirect}
+                    className="all-[unset] box-border flex items-center justify-center gap-2 px-8 py-5 relative flex-1 grow bg-[#4500ff] rounded-3xl  w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-100 text-lg text-center tracking-[-0.18px] leading-[18px] whitespace-nowrap"
+                  >
                     Submit to Quote
                   </button>
                 )}

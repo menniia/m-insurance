@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FaRegQuestionCircle } from "react-icons/fa";
 import { IoInformationCircleOutline } from "react-icons/io5";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { getCurrency, getUsage, getCover } from "../apis/apiservice";
+import { getCurrency, getUsage, getCover, getRegistration } from "../apis/apiservice";
 import Select from "react-select";
 
 const Step1 = ({ active, disabled, mixed, size }) => {
@@ -10,9 +10,11 @@ const Step1 = ({ active, disabled, mixed, size }) => {
   const [selectedOption, setSelectedOption] = useState(""); // To store selected option value
   const [inputValue, setInputValue] = useState(""); // For the input field
   const [usageOptions, setUsageOptions] = useState([]); // Options for dropdown
-  const [selectedUsage, setSelectedUsage] = useState(null);
+  const [selectedUsage, setSelectedUsage] = useState([]);
   const [coverOptions, setCoverOptions] = useState([]); // Options for dropdown
-  const [selectedCover, setSelectedCover] = useState(null);
+  const [selectedCover, setSelectedCover] = useState([]);
+  const [registrationType, setRegistrationType] = useState([]);
+  const [selectedRegistrationType, setSelectedRegistrationType] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -60,9 +62,23 @@ const Step1 = ({ active, disabled, mixed, size }) => {
       }
     };
 
+    // Fetch usage for dropdown
+    const fetchRegistrationType = async () => {
+      try {
+        const registrationTypeData = await getRegistration();
+        setRegistrationType(registrationTypeData); // Use as-is
+        console.log("Vehicle Registration Data:", registrationTypeData);
+      } catch (err) {
+        setError(err);
+        console.error("Error fetching Vehicle Usage:", err);
+      }
+    };
+
+
     fetchCurrency();
     fetchUsage();
     fetchCover();
+    fetchRegistrationType();
   }, []);
 
   // Handle dropdown change
@@ -79,6 +95,11 @@ const Step1 = ({ active, disabled, mixed, size }) => {
   const handleCurrencyChange = (e) => {
     setSelectedOption(e.target.value); // Update selected currency option
     console.log("Selected Currency:", e.target.value);
+  };
+
+  const handleRegistrationTypeChange = (e) => {
+    setSelectedRegistrationType(e.target.value); // Update selected currency option
+    console.log("Selected Number:", e.target.value);
   };
 
   const handleInputChange = (e) => {
@@ -210,14 +231,14 @@ const Step1 = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex items-center border border-gray-300 rounded-lg w-full">
                   <select
-                    value={selectedOption}
-                    onChange={handleCurrencyChange}
+                    value={selectedRegistrationType}
+                    onChange={handleRegistrationTypeChange}
                     className="px-4 py-3 text-sm bg-gray-50 border-r border-gray-300 rounded-l-lg focus:outline-none "
                   >
-                    {currency.map((currencyItem, index) => (
-                      <option key={index} value={currencyItem.Code}>
-                        {currencyItem.Description}
-                      </option>
+                    {registrationType.map((registrationTypeItem, index) => (
+                     <option key={index} value={registrationTypeItem.Code}>
+                     {registrationTypeItem.Description}
+                   </option>
                     ))}
                   </select>
                   <input
