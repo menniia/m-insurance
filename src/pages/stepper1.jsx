@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FaRegQuestionCircle } from "react-icons/fa";
 import { IoInformationCircleOutline } from "react-icons/io5";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { getCurrency, getUsage, getCover, getRegistration } from "../apis/apiservice";
+import { getCurrency, getUsage, getCover, getRegistration, getCoverPeriod } from "../apis/apiservice";
 import Select from "react-select";
 
 const Step1 = ({ active, disabled, mixed, size }) => {
@@ -13,10 +13,14 @@ const Step1 = ({ active, disabled, mixed, size }) => {
   const [Usage, setSelectedUsage] = useState([]);
   const [coverOptions, setCoverOptions] = useState([]); // Options for dropdown
   const [selectedCover, setSelectedCover] = useState([]);
+  const [coverPeriodOptions, setCoverPeriodOptions] = useState([]); // Options for dropdown
+  const [selectedPeriodCover, setSelectedPeriodCover] = useState([]);
   const [registrationType, setRegistrationType] = useState([]);
   const [selectedRegistrationType, setSelectedRegistrationType] = useState("");
   const [ValueOfVehicle, setValueOfVehicle] = useState("");
   const [CubicCapacity, setCubicCapacity] = useState("");
+  const [YearOfManufacture, setYearOfManufacture] = useState("");
+  // const [YearOfManufacture, setYearOfManufacture] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -64,6 +68,22 @@ const Step1 = ({ active, disabled, mixed, size }) => {
       }
     };
 
+    const fetchCoverPeriod = async () => {
+      try {
+        const coverPeriodData = await getCoverPeriod();
+        const formattedOptions = coverPeriodData.map((item) => ({
+          value: item.Code,
+          label: `${item.Description}`,
+        }));
+        setCoverPeriodOptions(formattedOptions);
+        console.log("user Cover Data:", coverPeriodData);
+      } catch (err) {
+        setError(err);
+        console.error("Error fetching Vehicle Usage:", err);
+      }
+    };
+
+
     // Fetch usage for dropdown
     const fetchRegistrationType = async () => {
       try {
@@ -81,6 +101,7 @@ const Step1 = ({ active, disabled, mixed, size }) => {
     fetchUsage();
     fetchCover();
     fetchRegistrationType();
+    fetchCoverPeriod();
   }, []);
 
   // Handle dropdown change
@@ -91,6 +112,11 @@ const Step1 = ({ active, disabled, mixed, size }) => {
 
   const handleCoverChange = (selected) => {
     setSelectedCover(selected);
+    console.log("Selected Vehicle Cover:", selected);
+  };
+
+  const handleCoverPeriodChange = (e) => {
+    setSelectedPeriodCover(e.target.value);
     console.log("Selected Vehicle Cover:", selected);
   };
 
@@ -268,8 +294,8 @@ const Step1 = ({ active, disabled, mixed, size }) => {
                 </div>
 
                 <input
-                  id="first-name"
-                  name="first-name"
+                value={YearOfManufacture}
+                onChange={handleInputChange}
                   type="text"
                   placeholder="2024"
                   autoComplete="given-name"
@@ -290,8 +316,8 @@ const Step1 = ({ active, disabled, mixed, size }) => {
                 </div>
 
                 <input
-                  id="first-name"
-                  name="first-name"
+                 value={YearOfManufacture}
+                 onChange={handleInputChange}
                   type="number"
                   placeholder="0"
                   autoComplete="given-name"
@@ -316,9 +342,9 @@ const Step1 = ({ active, disabled, mixed, size }) => {
 
                 <div className=" w-full">
                   <Select
-                    options={coverOptions}
-                    value={selectedCover}
-                    onChange={handleCoverChange}
+                    options={coverPeriodOptions}
+                    value={selectedPeriodCover}
+                    onChange={handleCoverPeriodChange}
                     placeholder="Select a Cover Period"
                     isSearchable={true}
                     className="w-full"
