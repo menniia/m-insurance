@@ -7,14 +7,16 @@ import Select from "react-select";
 
 const Step1 = ({ active, disabled, mixed, size }) => {
   const [currency, setCurrency] = useState([]); // To store the fetched currency data
-  const [selectedOption, setSelectedOption] = useState(""); // To store selected option value
+  const [PurchaseCurrency, setSelectedOption] = useState(""); // To store selected option value
   const [inputValue, setInputValue] = useState(""); // For the input field
   const [usageOptions, setUsageOptions] = useState([]); // Options for dropdown
-  const [selectedUsage, setSelectedUsage] = useState([]);
+  const [Usage, setSelectedUsage] = useState([]);
   const [coverOptions, setCoverOptions] = useState([]); // Options for dropdown
   const [selectedCover, setSelectedCover] = useState([]);
   const [registrationType, setRegistrationType] = useState([]);
   const [selectedRegistrationType, setSelectedRegistrationType] = useState("");
+  const [ValueOfVehicle, setValueOfVehicle] = useState("");
+  const [CubicCapacity, setCubicCapacity] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -134,7 +136,7 @@ const Step1 = ({ active, disabled, mixed, size }) => {
               <div className="mt-2 w-full">
                 <Select
                   options={usageOptions}
-                  value={selectedUsage}
+                  value={Usage}
                   onChange={handleUsageChange}
                   placeholder="Select a Usage..."
                   isSearchable={true}
@@ -168,7 +170,7 @@ const Step1 = ({ active, disabled, mixed, size }) => {
 
               <div className="flex items-center border border-gray-300 rounded-lg w-full">
                 <select
-                  value={selectedOption}
+                  value={PurchaseCurrency}
                   onChange={handleCurrencyChange}
                   className="px-4 py-3 text-sm bg-gray-50 border-r border-gray-300 rounded-l-lg focus:outline-none "
                 >
@@ -180,7 +182,7 @@ const Step1 = ({ active, disabled, mixed, size }) => {
                 </select>
                 <input
                   type="text"
-                  value={inputValue}
+                  value={ValueOfVehicle}
                   onChange={handleInputChange}
                   className="flex-1 px-4 py-3 text-sm bg-white rounded-l-lg focus:outline-none "
                   placeholder="Enter Value"
@@ -203,7 +205,7 @@ const Step1 = ({ active, disabled, mixed, size }) => {
               <div className="relative">
                 <input
                   type="text"
-                  value={inputValue}
+                  value={CubicCapacity}
                   onChange={handleInputChange}
                   placeholder="Should not be less than 110"
                   className="w-full pl-3 pr-10 py-3 text-base text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none "
