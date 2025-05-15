@@ -1,47 +1,50 @@
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import InsurancePage from './pages/InsurancePage';
-import BlogPage from './pages/BlogPage';
-import Login from './pages/loginPage';
-import SignUp from './pages/signupPage';
-import Getquote from './pages/getaquotePage'
-import Forgot from './pages/forgetpasswordPage';
-import ChangePass from './pages/changepassword';
-import CheckPolicy from './pages/CheckPolicy';
-import ProcessQuote from './pages/processquotePage';
-import MomoPaymentForm from './pages/momoPayment/MomoPaymentForm';
-import OTPConfirmation from './pages/momoPayment/OtpConfirmation';
-import PaymentCheckOut from './pages/momoPayment/PaymentCheckOut';
-import PaymentMessage from './pages/momoPayment/PaymentMessage';
-import Home from './pages/homepage';
-import Error from './pages/404';
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import InsurancePage from "./pages/InsurancePage";
+import BlogPage from "./pages/BlogPage";
+import Login from "./pages/loginPage";
+import SignUp from "./pages/signupPage";
+import Getquote from "./pages/getaquotePage";
+import Forgot from "./pages/forgetpasswordPage";
+import ChangePass from "./pages/changepassword";
+import CheckPolicy from "./pages/CheckPolicy";
+import ProcessQuote from "./pages/processquotePage";
+import MomoPaymentForm from "./pages/momoPayment/MomoPaymentForm";
+import OTPConfirmation from "./pages/momoPayment/OtpConfirmation";
+import PaymentCheckOut from "./pages/momoPayment/PaymentCheckOut";
+import PaymentMessage from "./pages/momoPayment/PaymentMessage";
+import Home from "./pages/homepage";
+import Error from "./pages/404";
+import QuotePage from "./pages/GetAQuote/QuotePage";
 
 function App() {
-  return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<InsurancePage />} />
-        <Route path="/blog-page" element={<BlogPage />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<SignUp />} />
-        <Route path="/getquote" element={<Getquote/>}/>
-        <Route path="/forgetpass" element={<Forgot/>}/>
-        <Route path="/changepass" element={<ChangePass/>} />
-        <Route path='/check-policy' element={<CheckPolicy />} />
-        <Route path='/process-quote' element={<ProcessQuote />} />
-        <Route path='/momo-payment' element={<MomoPaymentForm />} />
-        <Route path='/otp-confirmation' element={<OTPConfirmation />} />
-        <Route path='/payment-checkout' element={<PaymentCheckOut />} />
-        <Route path='/payment-message' element={<PaymentMessage />} />
-        <Route path='/home' element={<Home/>}/>
+    return (
+        <Router>
+            <Routes>
+                <Route path="/" element={<InsurancePage />} />
+                <Route path="/blog-page" element={<BlogPage />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<SignUp />} />
+                <Route path="/getquote" element={<Getquote />} />
+                <Route path="/forgetpass" element={<Forgot />} />
+                <Route path="/changepass" element={<ChangePass />} />
+                <Route path="/check-policy" element={<CheckPolicy />} />
+                <Route path="/process-quote" element={<ProcessQuote />} />
+                <Route path="/momo-payment" element={<MomoPaymentForm />} />
+                <Route path="/otp-confirmation" element={<OTPConfirmation />} />
+                <Route path="/payment-checkout" element={<PaymentCheckOut />} />
+                <Route path="/payment-message" element={<PaymentMessage />} />
+                <Route path="/home" element={<Home />} />
 
-        <Route path='/404' element={<Error />} />
+                {/* try new get quote */}
+                <Route path="/new-get-quote" element={<QuotePage />} />
 
-          {/* 404 Page for undefined routes */}
-          <Route path="*" element={<Error />} />
-      </Routes>
-    </Router>
-  );
+                <Route path="/404" element={<Error />} />
+
+                {/* 404 Page for undefined routes */}
+                <Route path="*" element={<Error />} />
+            </Routes>
+        </Router>
+    );
 }
 
 export default App;
-
