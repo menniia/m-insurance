@@ -45,7 +45,7 @@ const Navbar = () => {
                         Login
                     </Link> */}
                     <Link
-                        to="/getquote"
+                        to="/new-get-quote"
                         className="px-8 py-4 bg-[#4500ff] text-lg font-semibold text-[#ffffff] rounded-3xl leading-[100%]"
                     >
                         Get a quote

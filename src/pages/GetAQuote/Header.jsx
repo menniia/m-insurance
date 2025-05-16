@@ -1,4 +1,4 @@
-// import logo from "../assets/images/logo.svg";
+import logo from "../../assets/images/logo.svg";
 
 const Header = () => {
     return (
@@ -7,8 +7,8 @@ const Header = () => {
                 <img
                     className="relative w-[150px] h-8"
                     alt="Mojo Logo"
-                    // src={logo}
-                    src="/images/logo.svg"
+                    src={logo}
+                    // src="/images/logo.svg"
                 />
                 <div className="text-[#69e07a] text-lg font-medium">
                     Insurance
