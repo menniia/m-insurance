@@ -10,7 +10,7 @@ import {
   getCoverPeriod,
   getMake,
   getModel,
-  getColor
+  getColor,
 } from "../../apis/apiservice";
 
 // Mock data
@@ -21,8 +21,6 @@ const coverOptions = [
   { value: "6M", label: "6 Months" },
   { value: "1Y", label: "1 Year" },
 ];
-
-
 
 const registrationTypes = [
   { code: "Standard", description: "Standard" },
@@ -39,14 +37,11 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
   const [color, setcolor] = useState([]);
   const [coverPeriod, setcoverPeriod] = useState([]);
 
-
-
-
   useEffect(() => {
     // Check if required fields are filled
     const requiredFields = [
       "Usage",
-      'PurchaseCurrency',
+      "PurchaseCurrency",
       "ValueOfVehicle",
       "CubicCapacity",
       "RegistrationNumber",
@@ -55,7 +50,7 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
       "coverPeriod",
       "Make",
       "Model",
-      "CarColour"
+      "CarColour",
     ];
 
     const valid = requiredFields.every((field) => vehicleData[field]);
@@ -76,92 +71,87 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
     };
 
     const fetchCurencies = async () => {
-        try {
-          const response = await getCurrency();
-          // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
-          const formattedOptions = response.map((item) => ({
-            value: item.Code,
-            label: `${item.Description}`,
-          }));
-          setcurrencies(formattedOptions);
-        } catch (error) {
-          console.error("Error fetching Currency options:", error);
-        }
-      };
+      try {
+        const response = await getCurrency();
+        // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
+        const formattedOptions = response.map((item) => ({
+          value: item.Code,
+          label: `${item.Description}`,
+        }));
+        setcurrencies(formattedOptions);
+      } catch (error) {
+        console.error("Error fetching Currency options:", error);
+      }
+    };
 
-      const fetchregistrationTypes = async () => {
-        try {
-          const response = await getRegistration();
-          // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
-          const formattedOptions = response.map((item) => ({
-            value: item.Code,
-            label: `${item.Description}`,
-          }));
-          setregistrationTypes(formattedOptions);
-        } catch (error) {
-          console.error("Error fetching Currency options:", error);
-        }
-      };
+    const fetchregistrationTypes = async () => {
+      try {
+        const response = await getRegistration();
+        // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
+        const formattedOptions = response.map((item) => ({
+          value: item.Code,
+          label: `${item.Description}`,
+        }));
+        setregistrationTypes(formattedOptions);
+      } catch (error) {
+        console.error("Error fetching Currency options:", error);
+      }
+    };
 
-      const fetchMake = async () => {
-        try {
-          const response = await getMake();
-          // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
-          const formattedOptions = response.map((item) => ({
-            value: item.Code,
-            label: `${item.Description}`,
-          }));
-          setmake(formattedOptions);
-        } catch (error) {
-          console.error("Error fetching Currency options:", error);
-        }
-      };
-      const fetchModel = async () => {
-        try {
-          const response = await getModel();
-          // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
-          const formattedOptions = response.map((item) => ({
-            value: item.Code,
-            label: `${item.Description}`,
-          }));
-          setmodel(formattedOptions);
-        } catch (error) {
-          console.error("Error fetching Currency options:", error);
-        }
-      };
+    const fetchMake = async () => {
+      try {
+        const response = await getMake();
+        // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
+        const formattedOptions = response.map((item) => ({
+          value: item.Code,
+          label: `${item.Description}`,
+        }));
+        setmake(formattedOptions);
+      } catch (error) {
+        console.error("Error fetching Currency options:", error);
+      }
+    };
+    const fetchModel = async () => {
+      try {
+        const response = await getModel();
+        // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
+        const formattedOptions = response.map((item) => ({
+          value: item.Code,
+          label: `${item.Description}`,
+        }));
+        setmodel(formattedOptions);
+      } catch (error) {
+        console.error("Error fetching Currency options:", error);
+      }
+    };
 
-      const fetchColor = async () => {
-        try {
-          const response = await getColor();
-          // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
-          const formattedOptions = response.map((item) => ({
-            value: item.Code,
-            label: `${item.Description}`,
-          }));
-          setcolor(formattedOptions);
-        } catch (error) {
-          console.error("Error fetching Currency options:", error);
-        }
-      };
+    const fetchColor = async () => {
+      try {
+        const response = await getColor();
+        // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
+        const formattedOptions = response.map((item) => ({
+          value: item.Code,
+          label: `${item.Description}`,
+        }));
+        setcolor(formattedOptions);
+      } catch (error) {
+        console.error("Error fetching Currency options:", error);
+      }
+    };
 
-      const fetchCoverPeriod = async () => {
-        try {
-          const response = await getCoverPeriod();
-          // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
-          const formattedOptions = response.map((item) => ({
-            value: item.Code,
-            label: `${item.Description}`,
-          }));
-          setcoverPeriod(formattedOptions);
-        } catch (error) {
-          console.error("Error fetching Currency options:", error);
-        }
-      };
-  
-  
-  
-  
-
+    const fetchCoverPeriod = async () => {
+      try {
+        const response = await getCoverPeriod();
+        // Assuming the response is an array of objects like { code: 'PRV', name: 'Private' }
+        const formattedOptions = response.map((item) => ({
+          value: item.Code,
+          label: `${item.Description}`,
+        }));
+        setcoverPeriod(formattedOptions);
+      } catch (error) {
+        console.error("Error fetching Currency options:", error);
+      }
+    };
 
     fetchUsageOptions();
     fetchCurencies();
@@ -250,7 +240,7 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
           </div>
 
           {/* Registration, Year, and Seats row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
                 <label className="text-sm font-medium text-[#212121]">
@@ -298,49 +288,8 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
               />
             </div>
 
-                    {/* Registration, Year, and Seats row */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <div className="flex items-center gap-2 mb-1.5">
-                                <label className="text-sm font-medium text-[#212121]">
-                                    Registration number
-                                    <span className="text-[#f04437]">*</span>
-                                </label>
-                            </div>
-                            <div className="flex rounded-lg border border-gray-300 overflow-hidden">
-                                <select
-                                    value={vehicleData.registrationType}
-                                    onChange={(e) =>
-                                        onChange(
-                                            "registrationType",
-                                            e.target.value
-                                        )
-                                    }
-                                    className="px-4 py-3 text-sm  focus:outline-none"
-                                >
-                                    {registrationTypes.map((type) => (
-                                        <option
-                                            key={type.code}
-                                            value={type.code}
-                                        >
-                                            {type.description}
-                                        </option>
-                                    ))}
-                                </select>
-                                <input
-                                    type="text"
-                                    value={vehicleData.registrationNumber}
-                                    onChange={(e) =>
-                                        onChange(
-                                            "registrationNumber",
-                                            e.target.value
-                                        )
-                                    }
-                                    placeholder="Enter text"
-                                    className="flex-1 px-4 py-3 text-sm focus:outline-none"
-                                />
-                            </div>
-                        </div>
+          
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
@@ -351,13 +300,10 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                 </label>
               </div>
               <div className="flex rounded-lg border border-gray-300 overflow-hidden">
-               
                 <input
                   type="date"
                   value={vehicleData.RenewalDate}
-                  onChange={(e) =>
-                    onChange("RenewalDate", e.target.value)
-                  }
+                  onChange={(e) => onChange("RenewalDate", e.target.value)}
                   placeholder="Enter text"
                   className="flex-1 px-4 py-3 text-sm focus:outline-none"
                 />
@@ -372,11 +318,11 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                 </label>
               </div>
               <FormSelect
-              options={model}
-              value={vehicleData.Model}
-              onChange={(value) => onChange("Model", value)}
-              placeholder="Model"
-            />
+                options={model}
+                value={vehicleData.Model}
+                onChange={(value) => onChange("Model", value)}
+                placeholder="Model"
+              />
             </div>
 
             <div>
@@ -387,18 +333,18 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                 </label>
               </div>
               <FormSelect
-              options={make}
-              value={vehicleData.Make}
-              onChange={(value) => onChange("Make", value)}
-              placeholder="Make"
-              isSearchable={true}
-            />
+                options={make}
+                value={vehicleData.Make}
+                onChange={(value) => onChange("Make", value)}
+                placeholder="Make"
+                isSearchable={true}
+              />
             </div>
           </div>
 
           {/* Cover Period and NCD row */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
+            <div>
               <div className="flex items-center gap-2 mb-1.5">
                 <label className="text-sm font-medium text-[#212121]">
                   Color
@@ -406,11 +352,11 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                 </label>
               </div>
               <FormSelect
-              options={color}
-              value={vehicleData.CarColour}
-              onChange={(value) => onChange("CarColour", value)}
-              placeholder="Select Color"
-            />
+                options={color}
+                value={vehicleData.CarColour}
+                onChange={(value) => onChange("CarColour", value)}
+                placeholder="Select Color"
+              />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1.5">
@@ -518,7 +464,6 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                   </div>
                 </div>
               )}
-              </div>
             </div>
           </div>
         </div>
@@ -533,7 +478,6 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
           Continue
         </FormButton>
       </div>
-    </div>
     </div>
   );
 };
