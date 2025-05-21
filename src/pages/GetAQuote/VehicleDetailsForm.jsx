@@ -298,7 +298,6 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
               />
             </div>
 
-<<<<<<< HEAD
                     {/* Registration, Year, and Seats row */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
@@ -342,24 +341,6 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                                 />
                             </div>
                         </div>
-=======
-            <div>
-              <div className="flex items-center gap-2 mb-1.5">
-                <label className="text-sm font-medium text-[#212121]">
-                  Number of Seats
-                  <span className="text-[#f04437]">*</span>
-                </label>
-              </div>
-              <input
-                type="number"
-                value={vehicleData.numberOfSeats}
-                onChange={(e) => onChange("numberOfSeats", e.target.value)}
-                placeholder="0"
-                className="block w-full rounded-lg border border-gray-300 px-3 py-3 text-base focus:outline-none"
-              />
-            </div>
-          </div>
->>>>>>> 66b9b64a6e789d9b5ca9c9be5a6c512472d93037
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
@@ -537,6 +518,7 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                   </div>
                 </div>
               )}
+              </div>
             </div>
           </div>
         </div>
@@ -551,6 +533,7 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
           Continue
         </FormButton>
       </div>
+    </div>
     </div>
   );
 };
