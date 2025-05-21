@@ -240,7 +240,7 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
           </div>
 
           {/* Registration, Year, and Seats row */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
                 <label className="text-sm font-medium text-[#212121]">
@@ -284,6 +284,21 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                 value={vehicleData.YearOfManufacture}
                 onChange={(e) => onChange("YearOfManufacture", e.target.value)}
                 placeholder="2024"
+                className="block w-full rounded-lg border border-gray-300 px-3 py-3 text-base focus:outline-none"
+              />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1.5">
+                <label className="text-sm font-medium text-[#212121]">
+                  Number of Seats
+                  <span className="text-[#f04437]">*</span>
+                </label>
+              </div>
+              <input
+                type="text"
+                value={vehicleData.YearOfManufacture}
+                onChange={(e) => onChange("YearOfManufacture", e.target.value)}
+                placeholder="4"
                 className="block w-full rounded-lg border border-gray-300 px-3 py-3 text-base focus:outline-none"
               />
             </div>
