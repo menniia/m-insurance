@@ -1,4 +1,4 @@
-import { CaretDown, CaretUp } from "@phosphor-icons/react";
+import { CaretDown, CaretUp, CaretUpDown } from "@phosphor-icons/react";
 import { useState } from "react";
 
 const ClaimsTable = ({ claims }) => {
@@ -26,31 +26,31 @@ const ClaimsTable = ({ claims }) => {
         switch (status) {
             case "APPROVED":
                 return (
-                    <span className="px-3 py-1 text-xs rounded-full bg-[#2DD4BF] text-blue-200">
+                    <span className="px-3 py-1 text-xs rounded-full bg-[#2DD4BF] text-[#FFFFFF]">
                         Approved
                     </span>
                 );
             case "PAID":
                 return (
-                    <span className="px-3 py-1 text-xs rounded-full bg-[#34D399] text-blue-200">
+                    <span className="px-3 py-1 text-xs rounded-full bg-[#34D399] text-[#FFFFFF]">
                         Paid
                     </span>
                 );
             case "PENDING":
                 return (
-                    <span className="px-3 py-1 text-xs rounded-full bg-[#EAB308] text-blue-200">
+                    <span className="px-3 py-1 text-xs rounded-full bg-[#EAB308] text-[#FFFFFF]">
                         Pending
                     </span>
                 );
             case "REJECTED":
                 return (
-                    <span className="px-3 py-1 text-xs rounded-full bg-[#DC2626] text-blue-200">
+                    <span className="px-3 py-1 text-xs rounded-full bg-[#DC2626] text-[#FFFFFF]">
                         Rejected
                     </span>
                 );
             case "DRAFTS":
                 return (
-                    <span className="px-3 py-1 text-xs rounded-full bg-[#DC2626] text-blue-200">
+                    <span className="px-3 py-1 text-xs rounded-full bg-[#DC2626] text-[#FFFFFF]">
                         Drafts
                     </span>
                 );
@@ -59,14 +59,14 @@ const ClaimsTable = ({ claims }) => {
         }
     };
 
-    const renderSortIcon = (field) => {
-        if (sortField !== field) return null;
-        return sortDirection === "asc" ? (
-            <CaretUp size={16} />
-        ) : (
-            <CaretDown size={16} />
-        );
-    };
+    // const renderSortIcon = (field) => {
+    //     if (sortField !== field) return null;
+    //     return sortDirection === "asc" ? (
+    //         <CaretUpDown size={16} />
+    //     ) : (
+    //         <CaretDown size={16} />
+    //     );
+    // };
 
     const columns = [
         { field: "startDate", label: "Started" },
@@ -79,9 +79,9 @@ const ClaimsTable = ({ claims }) => {
     ];
 
     return (
-        <div className="overflow-x-auto bg-[#FFFFFF] rounded-lg">
-            <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-[#94A3B8]">
+        <div className="overflow-x-auto bg-[#F7F7F7] py-6 px-3 rounded-lg border-t-2 border-t-[#212121]">
+            <table className="min-w-full divide-y-2 divide-[#F7F7F7]">
+                <thead className="bg-[#E4E7EC]">
                     <tr>
                         {columns.map((column) => (
                             <th
@@ -95,14 +95,15 @@ const ClaimsTable = ({ claims }) => {
                             >
                                 <div className="flex items-center space-x-1">
                                     <span>{column.label}</span>
-                                    {column.field !== "actions" &&
-                                        renderSortIcon(column.field)}
+                                    {/* {column.field !== "actions" &&
+                                        renderSortIcon(column.field)} */}
+                                    <CaretUpDown size={16} />
                                 </div>
                             </th>
                         ))}
                     </tr>
                 </thead>
-                <tbody className="bg-[#FFFFFF] divide-y divide-gray-200">
+                <tbody className="bg-[#FFFFFF] divide-y-2 divide-[#F7F7F7]">
                     {sortedClaims.map((claim) => (
                         <tr
                             key={claim.id}

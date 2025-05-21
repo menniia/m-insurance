@@ -153,7 +153,7 @@ const VehicleDetailsForm = ({ vehicleData, onChange, onNext, onPrev }) => {
                                             e.target.value
                                         )
                                     }
-                                    className="bg-gray-50 px-4 py-3 text-sm border-r border-gray-300 focus:outline-none"
+                                    className="px-4 py-3 text-sm  focus:outline-none"
                                 >
                                     {registrationTypes.map((type) => (
                                         <option

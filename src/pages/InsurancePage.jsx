@@ -14,9 +14,9 @@ const InsurancePage = () => {
     useEffect(() => {
         const animation = ["car", "travel", "marine"];
         const images = [
-            "./images/carImage.png",
-            "./images/travelImage.png",
-            "./images/marineImage.png",
+            "/images/carImage.png",
+            "/images/travelImage.png",
+            "/images/marineImage.png",
         ];
 
         let currentIndex = 0;
@@ -117,7 +117,7 @@ const InsurancePage = () => {
                     <div className="max-w-[1167px] mx-auto flex flex-col items-center text-center mb-16">
                         <div className="space-y-6 flex flex-col items-center text-center">
                             <Link
-                                to="/compare-price"
+                                to="/getquote"
                                 className="font-semibold bg-[#FFFDFA] rounded-3xl border-solid border border-gray-100 px-4 md:px-[14px] py-[8px] hover:shadow-lg transition-all duration-300 transform text-xs text-[#4500FF] leading-[18px]"
                             >
                                 COMPARE AND BUY AT THE BEST RATES

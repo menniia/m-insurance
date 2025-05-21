@@ -1,33 +1,33 @@
-import react from "react";
-import logo from "../assets/images/logo.svg";
-import empty from "../assets/images/empty.svg";
+import Navbar from "../components/Navbar";
 
-export const Error = () => {
-  return (
-    <div className="relative w-[1440px] bg-[#fbfdfe]">
-      <div className="inline-flex items-center absolute top-10 left-[150px]">
-        <img className="relative w-[173px] h-8" alt="logo" src={logo} />
-        <div className="inline-flex items-center gap-10 relative flex-[0_0_auto]">
-          <div className="inline-flex items-center gap-2 relative flex-[0_0_auto]">
-            <div className="relative w-fit mt-[-1.00px] text-[#69e07a] font-bold text-lg tracking-[0.18px] leading-[16.2px] whitespace-nowrap">
-              Insurance
-            </div>
-          </div>
+const Error = () => {
+    return (
+        <div>
+            <Navbar />
+            <section className="min-h-screen max-w-[1440px] mx-auto">
+                <div className="max-w-[752px] flex flex-col text-center gap-12 mx-auto p-[62px]">
+                    <div className="max-w-[500px] mx-auto">
+                        <img src="/images/Empty.svg" alt="Error Image" />
+                    </div>
+                    <div>
+                        <p className="font-display text-base sm:text-[22px] leading-7 text-[#334155]">
+                            You encountered a missing page, please go back or
+                            try again
+                        </p>
+                    </div>
+                    <div>
+                        <button
+                            onClick={() => window.history.back()}
+                            className="font-display text-lg py-2 px-5 leading-7 text-[#212121] cursor-pointer bg-[#F3EEFF] font-semibold rounded-lg hover:bg-indigo-200 transition-colors duration-300"
+                            aria-label="Inaccessible page, go back"
+                        >
+                            Go back
+                        </button>
+                    </div>
+                </div>
+            </section>
         </div>
-      </div>
-      <div className="flex flex-col w-[752px] items-center justify-center gap-[50.13px] p-[62.67px] absolute top-[70px] left-[344px] bg-[#fbfdfe] rounded">
-        <img className="relative w-[500px] h-[356px]" alt="logo" src={empty} />
-        <p className="relative w-fit font-normal text-gray-700 top-[25.1px] tracking-[0] leading-[37.6px] whitespace-nowrap">
-          We've encounted a small problem, please refresh
-        </p>
-        <div className="inline-flex items-center justify-center gap-2 px-6 py-4 relative flex-[0_0_auto] rounded-[14px] ">
-          <button className="all-[unset] box-border relative w-fit mt-[-1.00px] font-semibold text-[] text-lg text-center tracking-[-0.18px] leading-[27px] whitespace-nowrap">
-            Go back
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+    );
 };
 
 export default Error;

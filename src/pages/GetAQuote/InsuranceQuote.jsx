@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Header from "./Header";
+import Header from "./QuoteHeader";
 import StepIndicator from "./StepIndicator";
 import VehicleDetailsForm from "./VehicleDetailsForm";
 import PersonalDetailsForm from "./PersonalDetailsForm";

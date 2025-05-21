@@ -15,10 +15,14 @@ import PaymentMessage from "./pages/momoPayment/PaymentMessage";
 import Home from "./pages/homepage";
 import Error from "./pages/404";
 import QuotePage from "./pages/GetAQuote/QuotePage";
+import TermsAndConditions from "./pages/TermsandConditions";
+import ScrollToTop from "./components/ScrollToTop";
+import ClaimsCenter from "./pages/CustomerPortal/Claims/ClaimsCenter";
 
 function App() {
     return (
         <Router>
+            <ScrollToTop />
             <Routes>
                 <Route path="/" element={<InsurancePage />} />
                 <Route path="/blog-page" element={<BlogPage />} />
@@ -37,6 +41,16 @@ function App() {
 
                 {/* try new get quote */}
                 <Route path="/new-get-quote" element={<QuotePage />} />
+
+                <Route
+                    path="/terms-and-conditions"
+                    element={<TermsAndConditions />}
+                />
+
+                <Route
+                    path="/customer-portal/claims-center"
+                    element={<ClaimsCenter />}
+                />
 
                 <Route path="/404" element={<Error />} />
 

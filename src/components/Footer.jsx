@@ -22,23 +22,26 @@ const Footer = () => {
                                 </Link>
                             </li>
                             <li className="mb-10">
-                                <Link to="#terms-and-conditions">
+                                <Link to="/terms-and-conditions">
                                     TERMS AND CONDITIONS
                                 </Link>
                             </li>
                         </ul>
 
                         <div>
-                            <a href="#" className="flex flex-wrap">
+                            <Link
+                                to="/"
+                                className="flex flex-wrap items-center"
+                            >
                                 <img
                                     src={logo}
                                     alt="mojo-logo"
-                                    className="w-45 h-auto mr-2"
+                                    className="w-38 h-auto"
                                 />
-                                <span className="text-gray-200 text-[16px] mt-2">
+                                <span className="text-[#69E07A] font-bold leading-[90%] tracking-[1%]">
                                     Insurance
                                 </span>
-                            </a>
+                            </Link>
                             <hr className="border-t border-gray-500 mt-3 pt-3 text-sm" />
                             <div>
                                 <p className="text-sm">
@@ -73,9 +76,11 @@ const Footer = () => {
                             Get in touch
                         </h2>
                         <hr className="border-t border-gray-500 mt-3 pt-3 text-sm" />
-                        <p className="mb-4">
-                            Email: support.ghana@mojo-pay.com
-                        </p>
+                        <div className="mb-4">
+                            <a href="mailto:support@mojo-pay.com">
+                                Email: support@mojo-pay.com
+                            </a>
+                        </div>
                         <p className="mb-4">
                             Office Number: +233 (0) 303 955 346
                         </p>
