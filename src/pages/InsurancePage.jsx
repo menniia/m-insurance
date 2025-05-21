@@ -140,7 +140,7 @@ const InsurancePage = () => {
                             </p>
                             <div className="flex items-center flex-col md:flex-row gap-4 mb-8 w-full md:w-auto">
                                 <Link
-                                    to="/getquote"
+                                    to="/new-get-quote"
                                     className="px-8 py-4 bg-[#4500ff] font-bold text-[#ffffff] rounded-3xl leading-[100%]"
                                 >
                                     Get a quote
@@ -263,7 +263,7 @@ const InsurancePage = () => {
 
                                 <div className="order-3 flex flex-row gap-4 mt-6 justify-center items-center">
                                     <Link
-                                        to="/getquote"
+                                        to="/new-get-quote"
                                         className="w-full md:w-auto px-5 py-3 md:px-8 md:py-5 md:text-base lg:text-lg bg-[#4500FF] text-[#FFFFFF] font-semibold rounded-3xl text-center leading-[100%]"
                                     >
                                         Get a quote

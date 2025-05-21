@@ -49,3 +49,30 @@ export const getRegistration = async () => {
     throw error.response?.data || "Failed to fetch Vehicle Cover";
   }
 };
+
+export const getMake = async () => {
+  try {
+    const response = await api.get("getvehiclemake");
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || "Failed to fetch Vehicle Cover";
+  }
+};
+
+export const getModel = async () => {
+  try {
+    const response = await api.get("getvehiclemodel");
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || "Failed to fetch Vehicle Cover";
+  }
+};
+
+export const getColor = async () => {
+  try {
+    const response = await api.get("getvehiclecolor");
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || "Failed to fetch Vehicle Cover";
+  }
+};

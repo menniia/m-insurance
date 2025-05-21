@@ -1,4 +1,6 @@
 import { Envelope, MapPin, Phone } from "@phosphor-icons/react";
+// import logo from "../assets/images/logo.svg";
+import image14 from "../../assets/images/image14.png";
 
 const AgentSidebar = () => {
     return (
@@ -11,7 +13,7 @@ const AgentSidebar = () => {
 
             <div className="w-full aspect-[4/3] bg-[#F4F4F4] rounded-[3px] overflow-hidden">
                 <img
-                    src="../assets/images/image14.png"
+                    src={image14}
                     alt="Customer Service Agent"
                     className="w-full h-full object-cover"
                 />
