@@ -3,7 +3,7 @@ import InsurancePage from "./pages/InsurancePage";
 import BlogPage from "./pages/BlogPage";
 import Login from "./pages/loginPage";
 import SignUp from "./pages/signupPage";
-import Getquote from "./pages/getaquotePage";
+// import Getquote from "./pages/getaquotePage";
 import Forgot from "./pages/forgetpasswordPage";
 import ChangePass from "./pages/changepassword";
 import CheckPolicy from "./pages/CheckPolicy";
@@ -12,12 +12,13 @@ import MomoPaymentForm from "./pages/momoPayment/MomoPaymentForm";
 import OTPConfirmation from "./pages/momoPayment/OtpConfirmation";
 import PaymentCheckOut from "./pages/momoPayment/PaymentCheckOut";
 import PaymentMessage from "./pages/momoPayment/PaymentMessage";
-import Home from "./pages/homepage";
+// import Home from "./pages/homepage";
 import Error from "./pages/404";
 import QuotePage from "./pages/GetAQuote/QuotePage";
 import TermsAndConditions from "./pages/TermsandConditions";
 import ScrollToTop from "./components/ScrollToTop";
 import ClaimsCenter from "./pages/CustomerPortal/Claims/ClaimsCenter";
+import Home from "./pages/CustomerPortal/Home/Home";
 
 function App() {
     return (
@@ -28,7 +29,7 @@ function App() {
                 <Route path="/blog-page" element={<BlogPage />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<SignUp />} />
-                <Route path="/getquote" element={<Getquote />} />
+                {/* <Route path="/getquote" element={<Getquote />} /> */}
                 <Route path="/forgetpass" element={<Forgot />} />
                 <Route path="/changepass" element={<ChangePass />} />
                 <Route path="/check-policy" element={<CheckPolicy />} />
@@ -37,10 +38,10 @@ function App() {
                 <Route path="/otp-confirmation" element={<OTPConfirmation />} />
                 <Route path="/payment-checkout" element={<PaymentCheckOut />} />
                 <Route path="/payment-message" element={<PaymentMessage />} />
-                <Route path="/home" element={<Home />} />
+                {/* <Route path="/home" element={<Home />} /> */}
 
                 {/* try new get quote */}
-                <Route path="/new-get-quote" element={<QuotePage />} />
+                <Route path="/get-a-quote" element={<QuotePage />} />
 
                 <Route
                     path="/terms-and-conditions"
@@ -51,6 +52,8 @@ function App() {
                     path="/customer-portal/claims-center"
                     element={<ClaimsCenter />}
                 />
+
+                <Route path="/customer-portal" element={<Home />} />
 
                 <Route path="/404" element={<Error />} />
 

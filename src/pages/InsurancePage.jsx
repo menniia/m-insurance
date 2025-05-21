@@ -7,6 +7,10 @@ import { useEffect, useRef, useState } from "react";
 const InsurancePage = () => {
     const navigate = useNavigate(); // ✅ Initialize useNavigate()
     const [currentImage, setCurrentImage] = useState("./images/carImage.png");
+    // changes
+    const [currentBoxShadow, setCurrentBoxShadow] = useState(
+        "30px -30px 35px 10px rgba(105, 224, 122, 0.1)"
+    );
     const [currentAnimation, setCurrentAnimation] = useState(
         "./images/insurance=MOTOR.jpg"
     );
@@ -19,12 +23,21 @@ const InsurancePage = () => {
             "/images/marineImage.png",
         ];
 
+        // changes
+        const boxShadows = [
+            "40px -40px 50px 10px rgba(105, 224, 122, 0.1)",
+            "40px -40px 50px 10px rgba(151, 71, 225, 0.1)",
+            "40px -40px 50px 10px rgba(239, 143, 83, 0.1)",
+        ];
+
         let currentIndex = 0;
 
         const interval = setInterval(() => {
             currentIndex = (currentIndex + 1) % animation.length;
             setCurrentAnimation(animation[currentIndex]);
             setCurrentImage(images[currentIndex]);
+            // changes
+            setCurrentBoxShadow(boxShadows[currentIndex]);
         }, 2800);
 
         return () => clearInterval(interval);
@@ -117,7 +130,7 @@ const InsurancePage = () => {
                     <div className="max-w-[1167px] mx-auto flex flex-col items-center text-center mb-16">
                         <div className="space-y-6 flex flex-col items-center text-center">
                             <Link
-                                to="/getquote"
+                                to="/get-a-quote"
                                 className="font-semibold bg-[#FFFDFA] rounded-3xl border-solid border border-gray-100 px-4 md:px-[14px] py-[8px] hover:shadow-lg transition-all duration-300 transform text-xs text-[#4500FF] leading-[18px]"
                             >
                                 COMPARE AND BUY AT THE BEST RATES
@@ -138,9 +151,9 @@ const InsurancePage = () => {
                                 Take Control of Your Well-Being. Secure your
                                 Peace of Mind with the Right Insurance Coverage
                             </p>
-                            <div className="flex items-center flex-col md:flex-row gap-4 mb-8 w-full md:w-auto">
+                            <div className="flex items-center flex-col md:flex-row gap-4 mb-20 w-full md:w-auto">
                                 <Link
-                                    to="/new-get-quote"
+                                    to="/get-a-quote"
                                     className="px-8 py-4 bg-[#4500ff] font-bold text-[#ffffff] rounded-3xl leading-[100%]"
                                 >
                                     Get a quote
@@ -154,11 +167,14 @@ const InsurancePage = () => {
                             </div>
                         </div>
 
-                        <div className="relative max-w-[1440px] w-full h-[512px] mx-auto md:h-[600px] rounded-xl overflow-hidden">
+                        <div className="relative max-w-[1440px] w-full h-[512px] mx-auto md:h-[600px]">
                             <img
                                 src={currentImage}
                                 alt="Insurance"
-                                className="w-full h-full object-cover transition-opacity duration-100"
+                                className="w-full h-full object-cover transition-opacity duration-100 rounded-xl"
+                                style={{
+                                    boxShadow: currentBoxShadow,
+                                }}
                             />
                             <div className="absolute top-0 left-20 h-full w-[76px] border-l-[1px] opacity-40 border-[#878682] z-10 pointer-events-none" />
                             <div className="absolute top-0 left-[81px] h-full w-[76px] border-l-[1px] opacity-40 border-[#cac9c7] z-10 pointer-events-none" />

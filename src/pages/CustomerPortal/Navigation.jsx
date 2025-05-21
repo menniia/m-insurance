@@ -37,12 +37,12 @@ const Navigation = ({ activeTab }) => {
 
     return (
         <div className="relative bg-white rounded-lg shadow-sm">
-            <div className="flex flex-col md:flex-row">
+            <div className="flex flex-col gap-1 md:flex-row">
                 {navItems.map((item) => (
                     <Link
                         key={item.id}
                         to={item.path}
-                        className={`flex items-center gap-3 px-6 py-4 transition-colors duration-200 border-b md:border-b-0 md:border-r-2 md:border-r-[#FFFFFF] last:border-none
+                        className={`flex items-center gap-3 px-6 py-4 transition-colors duration-200 last:border-none
               ${
                   activeTab === item.id
                       ? "bg-[#E0E7FF] border-b-2 border-[#4500FF] text-[#4500FF]"
