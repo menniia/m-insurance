@@ -135,7 +135,7 @@ const ClaimsTable = ({ claims }) => {
                                 {getStatusBadge(claim.status)}
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-[#212121]">
-                                <button className="px-3 py-1 border border-[#212121] rounded-3xl">
+                                <button className="px-3 py-1 border border-[#212121] rounded-3xl cursor-pointer">
                                     VIEW
                                 </button>
                             </td>

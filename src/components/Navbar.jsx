@@ -7,7 +7,7 @@ const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <nav className="relative py-4 max-w-[1140px] mx-auto">
+        <nav className="relative py-4 max-w-[1200px] mx-auto">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <div>

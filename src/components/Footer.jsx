@@ -14,7 +14,7 @@ const Footer = () => {
                         <hr className="border-t border-gray-500 mt-3 pt-3 text-sm" />
                         <ul>
                             <li className="mb-4">
-                                <Link to="/new-get-quote">GET A QUOTE</Link>
+                                <Link to="/get-a-quote">GET A QUOTE</Link>
                             </li>
                             <li className="mb-4">
                                 <Link to="/check-policy">

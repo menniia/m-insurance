@@ -1,6 +1,8 @@
 import { Airplane, Boat, CarProfile } from "@phosphor-icons/react";
 import CustomerPortalHeader from "../CustomerPortalHeader";
 import Navigation from "../Navigation";
+import CustomerPortalFooter from "../CustomerPortalFooter";
+import EmptyHomeState from "./EmptyHomeState";
 
 const Home = () => {
     const currentDate = new Date();
@@ -30,9 +32,9 @@ const Home = () => {
 
     const policies = [
         {
-            type: "MOTOR - THIRD PARTY",
+            img: "/images/hollard.png",
             vehicleNumber: "GX-1923-24",
-            name: "Aryee Isaac Charles",
+            name: "Donatus Menniia",
             policyNumber: "MM3AGHS1052938",
             renewalPremium: "GHS 483.00",
             vehicleModel: "Kia Spectra",
@@ -47,13 +49,13 @@ const Home = () => {
 
                 <div className="mt-8">
                     <div className="flex flex-col gap-4">
-                        <div className="flex justify-between items-start">
+                        <div className="flex justify-between items-center">
                             {/* Left side: Name and Date */}
                             <div className="flex flex-col gap-1">
-                                <h1 className="font-bold text-2xl leading-[120%] -tracking-[1.5%]">
+                                <h1 className="font-bold text-lg sm:text-2xl leading-[120%] -tracking-[1.5%]">
                                     Hello, Donatus
                                 </h1>
-                                <p className="font-medium text-lg leading-[140%] -tracking-[1.5%]">
+                                <p className="font-medium text-sm sm:text-lg leading-[140%] -tracking-[1.5%]">
                                     {formattedDate}
                                 </p>
                             </div>
@@ -62,102 +64,197 @@ const Home = () => {
                             <div>
                                 <a
                                     href="#"
-                                    className="text-[#475569] text-lg font-semibold leading-[100%] tracking-[1.5%] underline underline-offset-2 bg-[#F7F7F7] rounded-sm p-4"
+                                    className="text-[#475569] text-[12px] sm:text-lg font-semibold leading-[100%] tracking-[1.5%] underline underline-offset-2 bg-[#F7F7F7] rounded-sm p-4"
                                 >
                                     General Insurance FAQs
                                 </a>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
-                            {/* Motor Insurance Card */}
-                            <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#EFEDE9] border-t-2 border-t-[#212121] flex flex-col justify-between h-full">
-                                {/* Top content */}
-                                <div className="flex flex-col items-start gap-3">
-                                    <div className="p-2 bg-[#69E07A1A] rounded-lg">
-                                        <div>
-                                            <p className="text-[8px] text-[#043752] font-bold leading-[90%] -tracking-[1.5%]">
-                                                MOTOR
-                                            </p>
-                                            <CarProfile
-                                                size={32}
-                                                className="text-[#69E07A]"
-                                            />
+                        <div className="border border-[#F4F4F4] p-4 rounded-lg mt-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
+                                {/* Motor Insurance Card */}
+                                <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#EFEDE9] border-t-2 border-t-[#212121] flex flex-col justify-between h-full">
+                                    {/* Top content */}
+                                    <div className="flex flex-col items-start gap-3">
+                                        <div className="p-2 bg-[#69E07A1A] rounded-lg">
+                                            <div>
+                                                <p className="text-[8px] text-[#043752] font-bold leading-[90%] -tracking-[1.5%]">
+                                                    MOTOR
+                                                </p>
+                                                <CarProfile
+                                                    size={32}
+                                                    className="text-[#69E07A]"
+                                                />
+                                            </div>
                                         </div>
+                                        <h3 className="font-semibold text-[16pt] leading-[140%] tracking-[1%] text-[#475569]">
+                                            Motor Insurance
+                                        </h3>
                                     </div>
-                                    <h3 className="font-semibold text-[16pt] leading-[140%] tracking-[1%] text-[#475569]">
-                                        Motor Insurance
-                                    </h3>
+
+                                    {/* Bottom-right button */}
+                                    <button className="px-6 py-4 border border-[#212121] rounded-full font-semibold leading-[100%] tracking-[1%] mt-4 cursor-pointer self-end">
+                                        View
+                                    </button>
                                 </div>
 
-                                {/* Bottom-right button */}
-                                <button className="px-6 py-4 border border-[#212121] rounded-full font-semibold leading-[100%] tracking-[1%] mt-4 cursor-pointer self-end">
-                                    View
-                                </button>
-                            </div>
-
-                            {/* Travel Insurance */}
-                            <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#EFEDE9] border-t-2 border-t-[#212121] flex flex-col justify-between h-full">
-                                {/* Top content */}
-                                <div className="flex flex-col items-start gap-3">
-                                    <div className="p-2 bg-[#4500FF1A] rounded-lg">
-                                        <div>
-                                            <p className="text-[8px] text-[#1C0066] font-bold leading-[90%] -tracking-[1.5%]">
-                                                TRAVEL
-                                            </p>
-                                            <Airplane
-                                                size={32}
-                                                className="text-[#4500FF]"
-                                            />
+                                {/* Travel Insurance */}
+                                <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#EFEDE9] border-t-2 border-t-[#212121] flex flex-col justify-between h-full">
+                                    {/* Top content */}
+                                    <div className="flex flex-col items-start gap-3">
+                                        <div className="p-2 bg-[#4500FF1A] rounded-lg">
+                                            <div>
+                                                <p className="text-[8px] text-[#1C0066] font-bold leading-[90%] -tracking-[1.5%]">
+                                                    TRAVEL
+                                                </p>
+                                                <Airplane
+                                                    size={32}
+                                                    className="text-[#4500FF]"
+                                                />
+                                            </div>
                                         </div>
+                                        <h3 className="font-semibold text-[16pt] leading-[140%] tracking-[1%] text-[#475569]">
+                                            Travel Insurance
+                                        </h3>
                                     </div>
-                                    <h3 className="font-semibold text-[16pt] leading-[140%] tracking-[1%] text-[#475569]">
-                                        Travel Insurance
-                                    </h3>
+
+                                    {/* Bottom-right button */}
+                                    <span className="px-6 py-4 bg-[#E2E8F0] border border-[#F1F5F9] text-[#94A3B8] rounded-full font-semibold leading-[100%] tracking-[1%] mt-4 cursor-not-allowed self-end">
+                                        Coming Soon
+                                    </span>
                                 </div>
 
-                                {/* Bottom-right button */}
-                                <span className="px-6 py-4 bg-[#E2E8F0] border border-[#F1F5F9] text-[#94A3B8] rounded-full font-semibold leading-[100%] tracking-[1%] mt-4 cursor-not-allowed self-end">
-                                    Coming Soon
-                                </span>
+                                {/* Marine Insurance */}
+                                <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#EFEDE9] border-t-2 border-t-[#212121] flex flex-col justify-between h-full">
+                                    {/* Top content */}
+                                    <div className="flex flex-col items-start gap-3">
+                                        <div className="p-2 bg-[#EF8F531A] rounded-lg">
+                                            <div>
+                                                <p className="text-[8px] text-[#043752] font-bold leading-[90%] -tracking-[1.5%]">
+                                                    MARINE
+                                                </p>
+                                                <Boat
+                                                    size={32}
+                                                    className="text-[#EF8F53]"
+                                                />
+                                            </div>
+                                        </div>
+                                        <h3 className="font-semibold text-[16pt] leading-[140%] tracking-[1%] text-[#475569]">
+                                            Marine Insurance
+                                        </h3>
+                                    </div>
+
+                                    {/* Bottom-right button */}
+                                    <span className="px-6 py-4 bg-[#E2E8F0] border border-[#F1F5F9] text-[#94A3B8] rounded-full font-semibold leading-[100%] tracking-[1%] mt-4 cursor-not-allowed self-end">
+                                        Coming Soon
+                                    </span>
+                                </div>
                             </div>
 
-                            {/* Marine Insurance */}
-                            <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#EFEDE9] border-t-2 border-t-[#212121] flex flex-col justify-between h-full">
-                                {/* Top content */}
-                                <div className="flex flex-col items-start gap-3">
-                                    <div className="p-2 bg-[#EF8F531A] rounded-lg">
-                                        <div>
-                                            <p className="text-[8px] text-[#043752] font-bold leading-[90%] -tracking-[1.5%]">
-                                                MARINE
-                                            </p>
-                                            <Boat
-                                                size={32}
-                                                className="text-[#EF8F53]"
-                                            />
+                            {policies.length === 0 ? (
+                                <EmptyHomeState />
+                            ) : (
+                                <div className="mt-8 bg-[#F7F7F7] border-t-2 border-t-[#212121] p-6 rounded-lg">
+                                    <h2 className="font-bold sm:text-2xl leading-[120%] -tracking-[1.5%] mb-6">
+                                        General Policies
+                                    </h2>
+                                    <div className="bg-[#FFFFFF] rounded-lg overflow-hidden">
+                                        <div className="overflow-x-auto">
+                                            <table className="min-w-full divide-y divide-[#F7F7F7]">
+                                                <thead className="bg-[#E4E7EC]">
+                                                    <tr>
+                                                        <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                            MOTOR - THIRD PARTY
+                                                        </th>
+                                                        <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                            VEHICLE NUMBER
+                                                        </th>
+                                                        <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                            NAME
+                                                        </th>
+                                                        <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                            POLICY NUMBER
+                                                        </th>
+                                                        <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                            RENEWAL PREMIUM
+                                                        </th>
+                                                        <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                            VEHICLE MODEL
+                                                        </th>
+                                                        <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                            EXPIRY DATE
+                                                        </th>
+                                                        <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                            ACTIONS
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="bg-[#FFFFFF] divide-y-2 divide-[#F7F7F7]">
+                                                    {policies.map(
+                                                        (policy, index) => (
+                                                            <tr
+                                                                key={index}
+                                                                className="hover:bg-gray-50 transition-colors duration-150"
+                                                            >
+                                                                <td className="px-6 py-4">
+                                                                    <img
+                                                                        src={
+                                                                            policy.img
+                                                                        }
+                                                                        alt="Policy Image"
+                                                                        className="w-32 h-16 border border-[#E2E8F0] rounded-lg bg-[#FAFAFA]"
+                                                                    />
+                                                                </td>
+                                                                <td className="px-6 py-4 whitespace-nowrap text-[#212121] font-medium leading-[140%] tracking-[1%]">
+                                                                    {
+                                                                        policy.vehicleNumber
+                                                                    }
+                                                                </td>
+                                                                <td className="px-6 py-4 whitespace-nowrap text-[#212121] font-medium leading-[140%] tracking-[1%]">
+                                                                    {
+                                                                        policy.name
+                                                                    }
+                                                                </td>
+                                                                <td className="px-6 py-4 whitespace-nowrap text-[#212121] font-medium leading-[140%] tracking-[1%]">
+                                                                    {
+                                                                        policy.policyNumber
+                                                                    }
+                                                                </td>
+                                                                <td className="px-6 py-4 whitespace-nowrap text-[#212121] font-medium leading-[140%] tracking-[1%]">
+                                                                    {
+                                                                        policy.renewalPremium
+                                                                    }
+                                                                </td>
+                                                                <td className="px-6 py-4 whitespace-nowrap text-[#212121] font-medium leading-[140%] tracking-[1%]">
+                                                                    {
+                                                                        policy.vehicleModel
+                                                                    }
+                                                                </td>
+                                                                <td className="px-6 py-4 whitespace-nowrap text-[#E11D48] font-medium leading-[140%] tracking-[1%]">
+                                                                    {
+                                                                        policy.expiryDate
+                                                                    }
+                                                                </td>
+                                                                <td className="whitespace-nowrap text-sm font-medium text-[#212121]">
+                                                                    <button className="px-6 py-3 border border-[#212121] rounded-3xl cursor-pointer">
+                                                                        VIEW
+                                                                    </button>
+                                                                </td>
+                                                            </tr>
+                                                        )
+                                                    )}
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
-                                    <h3 className="font-semibold text-[16pt] leading-[140%] tracking-[1%] text-[#475569]">
-                                        Marine Insurance
-                                    </h3>
                                 </div>
-
-                                {/* Bottom-right button */}
-                                <span className="px-6 py-4 bg-[#E2E8F0] border border-[#F1F5F9] text-[#94A3B8] rounded-full font-semibold leading-[100%] tracking-[1%] mt-4 cursor-not-allowed self-end">
-                                    Coming Soon
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="mt-8">
-                            <h2 className="font-bold text-2xl leading-[120%] -tracking-[1.5%]">
-                                General Policies
-                            </h2>
-                            <div></div>
+                            )}
                         </div>
                     </div>
                 </div>
             </main>
+            <CustomerPortalFooter />
         </div>
     );
 };

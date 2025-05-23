@@ -55,28 +55,30 @@ const ClaimsCenter = () => {
 
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-6">
                 <Navigation activeTab="claims" />
-                <div className="mt-6">
-                    <StatusCard
-                        counts={statusCounts}
-                        onStatusClick={handleStatusFilter}
-                        activeStatus={filterStatus}
-                    />
-                </div>
-                <div className="mt-8">
-                    <div className="flex justify-between items-center mb-4">
-                        <h2 className="font-bold text-lg leading-[120%] -tracking-[1.5%] text-[#212121]">
-                            View All Claims
-                        </h2>
-                        <div className="font-medium text-xs leading-[100%] tracking-[1.5%] text-[#475569]">
-                            STATUS: {filterStatus}
-                        </div>
+                <div className="border border-[#F4F4F4] p-6 mt-8 rounded-lg">
+                    <div className="mt-4">
+                        <StatusCard
+                            counts={statusCounts}
+                            onStatusClick={handleStatusFilter}
+                            activeStatus={filterStatus}
+                        />
                     </div>
+                    <div className="mt-8">
+                        <div className="flex justify-between items-center mb-4">
+                            <h2 className="font-bold text-lg leading-[120%] -tracking-[1.5%] text-[#212121]">
+                                View All Claims
+                            </h2>
+                            <div className="font-medium text-xs leading-[100%] tracking-[1.5%] text-[#475569]">
+                                STATUS: {filterStatus}
+                            </div>
+                        </div>
 
-                    {filteredClaims.length > 0 ? (
-                        <ClaimsTable claims={filteredClaims} />
-                    ) : (
-                        <EmptyState />
-                    )}
+                        {filteredClaims.length > 0 ? (
+                            <ClaimsTable claims={filteredClaims} />
+                        ) : (
+                            <EmptyState />
+                        )}
+                    </div>
                 </div>
             </main>
             <CustomerPortalFooter />

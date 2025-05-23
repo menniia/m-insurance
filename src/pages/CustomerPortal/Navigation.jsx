@@ -1,8 +1,11 @@
 import { BookOpenText, HandCoins, SquaresFour } from "@phosphor-icons/react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router";
+import QuickActionsPopUp from "./QuickActionsPopUp";
 
 const Navigation = ({ activeTab }) => {
     const location = useLocation();
+    const [isQuickActionsOpen, setIsQuickActionsOpen] = useState(false);
 
     const navItems = [
         {
@@ -36,61 +39,68 @@ const Navigation = ({ activeTab }) => {
     ];
 
     return (
-        <div className="relative bg-white rounded-lg shadow-sm">
-            <div className="flex flex-col gap-1 md:flex-row">
-                {navItems.map((item) => (
-                    <Link
-                        key={item.id}
-                        to={item.path}
-                        className={`flex items-center gap-3 px-6 py-4 transition-colors duration-200 last:border-none
+        <>
+            <div className="relative bg-white rounded-lg shadow-sm">
+                <div className="flex flex-col gap-1 md:flex-row">
+                    {navItems.map((item) => (
+                        <Link
+                            key={item.id}
+                            to={item.path}
+                            className={`flex items-center gap-3 px-6 py-4 transition-colors duration-200 last:border-none
               ${
                   activeTab === item.id
                       ? "bg-[#E0E7FF] border-b-2 border-[#4500FF] text-[#4500FF]"
                       : "bg-[#F7F7F7] hover:bg-gray-50 text-gray-600"
               }`}
-                    >
-                        <div
-                            className={`flex justify-center items-center p-2 mr-3 rounded-full ${
-                                activeTab === item.id
-                                    ? " bg-[#FFFFFF] text-[#4500FF]"
-                                    : "bg-[#E2E8F0] text-gray-600"
-                            }`}
                         >
-                            {item.icon}
-                        </div>
-                        <div className="flex flex-col">
-                            <span
-                                className={`text-sm font-semibold mb-[6px] ${
+                            <div
+                                className={`flex justify-center items-center p-2 mr-3 rounded-full ${
                                     activeTab === item.id
-                                        ? "text-[#4500FF]"
-                                        : "text-gray-700"
+                                        ? " bg-[#FFFFFF] text-[#4500FF]"
+                                        : "bg-[#E2E8F0] text-gray-600"
                                 }`}
                             >
-                                {item.title}
-                            </span>
-                            <span
-                                className={`text-xs ${
-                                    activeTab === item.id
-                                        ? "text-[#4500FF]/80"
-                                        : "text-gray-400"
-                                }`}
-                            >
-                                {item.subtitle}
-                            </span>
-                        </div>
-                    </Link>
-                ))}
+                                {item.icon}
+                            </div>
+                            <div className="flex flex-col">
+                                <span
+                                    className={`text-sm font-semibold mb-[6px] ${
+                                        activeTab === item.id
+                                            ? "text-[#4500FF]"
+                                            : "text-gray-700"
+                                    }`}
+                                >
+                                    {item.title}
+                                </span>
+                                <span
+                                    className={`text-xs ${
+                                        activeTab === item.id
+                                            ? "text-[#4500FF]/80"
+                                            : "text-gray-400"
+                                    }`}
+                                >
+                                    {item.subtitle}
+                                </span>
+                            </div>
+                        </Link>
+                    ))}
+                </div>
+
+                <div className="p-4 md:absolute md:right-4 md:top-1/2 md:-translate-y-1/2">
+                    <button
+                        onClick={() => setIsQuickActionsOpen(true)}
+                        className="block w-full md:w-auto text-center py-4 px-8 bg-green-50 text-green-700 rounded-full text-sm font-medium hover:bg-green-100 transition-color leading-[100%] tracking-[1%] cursor-pointer"
+                    >
+                        Quick Action
+                    </button>
+                </div>
             </div>
 
-            <div className="p-4 md:absolute md:right-4 md:top-1/2 md:-translate-y-1/2">
-                <Link
-                    to="/quick-action"
-                    className="block w-full md:w-auto text-center py-2 px-6 bg-green-50 text-green-700 rounded-full text-sm font-medium hover:bg-green-100 transition-colors"
-                >
-                    Quick Action
-                </Link>
-            </div>
-        </div>
+            <QuickActionsPopUp
+                isOpen={isQuickActionsOpen}
+                onClose={() => setIsQuickActionsOpen(false)}
+            />
+        </>
     );
 };
 

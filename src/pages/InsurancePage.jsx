@@ -167,7 +167,7 @@ const InsurancePage = () => {
                             </div>
                         </div>
 
-                        <div className="relative max-w-[1440px] w-full h-[512px] mx-auto md:h-[600px]">
+                        <div className="relative max-w-[1167px] w-full h-[512px] mx-auto md:h-[600px]">
                             <img
                                 src={currentImage}
                                 alt="Insurance"
@@ -369,7 +369,7 @@ const InsurancePage = () => {
                             title: "Looking for a quote to make that insurance purchase",
                             buttonText: "Get a Quote",
                             image: "./images/portalImage1.png",
-                            link: "/getquote",
+                            link: "/get-a-quote",
                         },
                     ].map((card, i) => (
                         <div
