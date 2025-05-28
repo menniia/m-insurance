@@ -18,9 +18,9 @@ const InsuranceQuote = () => {
         numberOfSeats: "",
         coverPeriod: "",
         noClaimDiscount: "",
-        Make:'',
-        Model:"",
-        CarColour:"",
+        Make: "",
+        Model: "",
+        CarColour: "",
         increaseTppdl: false,
         buyBackExcess: false,
         tppdlAmount: "",
@@ -70,7 +70,7 @@ const InsuranceQuote = () => {
 
             <div className="mt-10 flex flex-col lg:flex-row gap-10">
                 <div className="flex-1">
-                    <div className="bg-white p-8 rounded-xl border border-solid border-[#efede9] shadow-sm">
+                    <div className="bg-white p-8 rounded-xl border border-solid border-[#efede9]">
                         <div className="flex flex-col items-center mb-6">
                             <h1 className="text-2xl font-bold text-[#212121] mb-3">
                                 Motor Insurance Quote

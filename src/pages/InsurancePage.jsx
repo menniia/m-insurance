@@ -279,7 +279,7 @@ const InsurancePage = () => {
 
                                 <div className="order-3 flex flex-row gap-4 mt-6 justify-center items-center">
                                     <Link
-                                        to="/new-get-quote"
+                                        to="/get-a-quote"
                                         className="w-full md:w-auto px-5 py-3 md:px-8 md:py-5 md:text-base lg:text-lg bg-[#4500FF] text-[#FFFFFF] font-semibold rounded-3xl text-center leading-[100%]"
                                     >
                                         Get a quote

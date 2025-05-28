@@ -22,14 +22,19 @@ const CustomerPortalHeader = () => {
                             <Bell size={24} fill="" />
                             <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-[#DF1C41]"></span>
                         </button>
-                        <button className="bg-[#FFFFFF] p-2 rounded-full">
-                            <UserCircle size={16} />
-                        </button>
-                        <div className="flex items-center ml-4">
-                            <span className="font-medium text-[#212121] mr-2">
-                                Hakeem Adjei
-                            </span>
-                            <CaretDown size={16} className="text-[#94A3B8]" />
+                        <div className="bg-[#FFFFFF] flex items-center p-[6px] rounded-lg cursor-pointer">
+                            <button className="bg-[#FBFDFE] p-2 rounded-full">
+                                <UserCircle size={16} />
+                            </button>
+                            <div className="flex items-center ml-2">
+                                <span className="font-medium text-[#212121] mr-2">
+                                    Hakeem Adjei
+                                </span>
+                                <CaretDown
+                                    size={16}
+                                    className="text-[#94A3B8]"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>

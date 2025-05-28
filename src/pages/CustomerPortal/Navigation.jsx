@@ -40,7 +40,7 @@ const Navigation = ({ activeTab }) => {
 
     return (
         <>
-            <div className="relative bg-white rounded-lg shadow-sm">
+            <div className="relative bg-white rounded-lg border border-[#EFEDE9]">
                 <div className="flex flex-col gap-1 md:flex-row">
                     {navItems.map((item) => (
                         <Link
@@ -89,7 +89,7 @@ const Navigation = ({ activeTab }) => {
                 <div className="p-4 md:absolute md:right-4 md:top-1/2 md:-translate-y-1/2">
                     <button
                         onClick={() => setIsQuickActionsOpen(true)}
-                        className="block w-full md:w-auto text-center py-4 px-8 bg-green-50 text-green-700 rounded-full text-sm font-medium hover:bg-green-100 transition-color leading-[100%] tracking-[1%] cursor-pointer"
+                        className="block w-full border border-[#F1F5F9] md:w-auto text-center py-4 px-8 bg-[#EEFDE9] text-[#166534] rounded-full text-sm font-medium hover:bg-green-100 transition-color leading-[100%] tracking-[1%] cursor-pointer"
                     >
                         Quick Action
                     </button>

@@ -19,6 +19,8 @@ import TermsAndConditions from "./pages/TermsandConditions";
 import ScrollToTop from "./components/ScrollToTop";
 import ClaimsCenter from "./pages/CustomerPortal/Claims/ClaimsCenter";
 import Home from "./pages/CustomerPortal/Home/Home";
+import PaymentsCenter from "./pages/CustomerPortal/PaymentsCenter/PaymentsCenter";
+import Documents from "./pages/CustomerPortal/DocumentsPage/Documents";
 
 function App() {
     return (
@@ -52,7 +54,15 @@ function App() {
                     path="/customer-portal/claims-center"
                     element={<ClaimsCenter />}
                 />
+                <Route
+                    path="/customer-portal/payments-center"
+                    element={<PaymentsCenter />}
+                />
 
+                <Route
+                    path="/customer-portal/documents"
+                    element={<Documents />}
+                />
                 <Route path="/customer-portal" element={<Home />} />
 
                 <Route path="/404" element={<Error />} />

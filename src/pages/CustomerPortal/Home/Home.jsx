@@ -22,7 +22,7 @@ const Home = () => {
         }
     };
 
-    // Format the date as: Wednesday 21st May, 2025
+    // Format the date to display weekday, date and year
     const weekday = currentDate.toLocaleString("en-US", { weekday: "long" });
     const day = currentDate.getDate();
     const dayWithSuffix = `${day}${getOrdinalSuffix(day)}`;
@@ -203,7 +203,7 @@ const Home = () => {
                                                                             policy.img
                                                                         }
                                                                         alt="Policy Image"
-                                                                        className="w-32 h-16 border border-[#E2E8F0] rounded-lg bg-[#FAFAFA]"
+                                                                        className="border border-[#E2E8F0] rounded-lg bg-[#FAFAFA] object-cover"
                                                                     />
                                                                 </td>
                                                                 <td className="px-6 py-4 whitespace-nowrap text-[#212121] font-medium leading-[140%] tracking-[1%]">

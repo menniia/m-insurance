@@ -1,4 +1,4 @@
-import { CaretDown, CaretUp, CaretUpDown } from "@phosphor-icons/react";
+import { CaretUpDown } from "@phosphor-icons/react";
 import { useState } from "react";
 
 const ClaimsTable = ({ claims }) => {
