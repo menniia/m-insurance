@@ -40,7 +40,7 @@ const Navigation = ({ activeTab }) => {
 
     return (
         <>
-            <div className="relative bg-white rounded-lg border border-[#EFEDE9]">
+            <div className="relative bg-[#FCFDFF] border-b border-[#EFEDE9]">
                 <div className="flex flex-col gap-1 md:flex-row">
                     {navItems.map((item) => (
                         <Link
