@@ -8,7 +8,7 @@ import salm from "../assets/images/sanlam.png";
 import star from "../assets/images/star.png";
 import sunu from "../assets/images/sunu.png";
 import vangurd from "../assets/images/vangurd.png";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import logo from "../assets/images/mojoLogo.png";
 import { Mail, Phone } from "lucide-react";
 import { getCurrency, getUsage } from "../apis/apiservice";
@@ -18,6 +18,12 @@ import Select from "react-select";
 
 const ProcessQuote = ({ active, disabled, mixed, size }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { quote, vehicleDetails } = location.state || {};
+
+  console.log("Quote Result:", quote);
+  console.log("Vehicle Details:", vehicleDetails);
+  // const quote = state?.quote;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -28,9 +34,9 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
   const [usageOptions, setUsageOptions] = useState([]); // Options for dropdown
   const [selectedUsage, setSelectedUsage] = useState(null);
   const [currency, setCurrency] = useState([]); // To store the fetched currency data
-    const [selectedOption, setSelectedOption] = useState(""); // To store selected option value
-    const [inputValue, setInputValue] = useState(""); // For the input field
-    const [error, setError] = useState("");
+  const [selectedOption, setSelectedOption] = useState(""); // To store selected option value
+  const [inputValue, setInputValue] = useState(""); // For the input field
+  const [error, setError] = useState("");
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -45,8 +51,10 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
     console.log("Form Submitted:", formData);
     closeModal(); // Close modal after submission
   };
-  const handlepaymentformsRedirect = () => {
-    navigate("/momo-payment");
+  const handlepaymentformsRedirect = (premiumAmount) => {
+    navigate("/momo-payment", {
+      state: { amount: premiumAmount }
+    });
   };
 
   useEffect(() => {
@@ -100,831 +108,716 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
     <>
       <nav className="bg-gray-800 py-3">
         <div className="container mx-auto px-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="inline-flex items-center">
-              <img src={logo} alt="mojo-logo" className="w-20 h-auto" />
-              <span className="text-[#94A3B8] text-[16px]">Insurance</span>
-            </div>
-          </div>
+          <Link to="/" className="flex items-center justify-center">
+            <img
+              className="relative w-[90px] sm:w-[120px] h-8"
+              alt="Original on"
+              src={logo}
+            />
+            <span className="font-bold text-xs md:text-lg text-[#69E07A] leading-[90%]">
+              Insurance
+            </span>
+          </Link>
+
           <div className="flex flex-col gap-1">
-            <div className="text-[12px] font-medium text-gray-100 leading-[20.8px]">
-              Motor Policy
+            <div className="text-white text-base md:text-2xl font-bold">
+              Moto Insurance
             </div>
           </div>
         </div>
       </nav>
-      <div className="flex flex-col w-[1440px] IT gap-2.5 px-10 py-[38px] relative bg-[#fbfdfe]">
+      <div className="flex flex-col  IT gap-2.5 px-10 py-[38px] relative bg-[#fbfdfe]">
         <div className="flex-col items-center gap-4 px-4 py-6 bg-[#ffffff] rounded-2xl border border-solid border-[#efede9] flex relative self-stretch w-full flex-[0_0_auto]">
-          <div className="flex h-[204px] items-start gap-6 pt-0 pb-2 px-0 relative self-stretch w-full bg-[#f7f7f7] rounded-lg border border-solid border-[#f4f4f4]">
-            <div className="gap-6 flex-1 grow flex flex-col items-start justify-center p-4 relative rounded-md">
-              <div className="inline-flex flex-col items-center justify-center gap-6 p-2 relative flex-[0_0_auto] bg-[#f9f9f9] rounded">
-                <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-400 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                  Personal Details
-                </div>
-              </div>
-
-              <div className="flex-col items-start gap-2 flex relative self-stretch w-full flex-[0_0_auto]">
-                <div className="flex self-stretch w-full items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    First Name:
+          <div className="flex flex-col gap-6 p-4 bg-[#f7f7f7] rounded-lg border border-solid border-[#f4f4f4] w-full">
+            <div className="w-full flex flex-col p-6 rounded-md bg-white shadow-sm">
+              <div className="flex flex-col lg:flex-row gap-8">
+                {/* Personal Details */}
+                <div className="flex-1">
+                  <div className="text-gray-400 text-xs mb-2 font-normal uppercase">
+                    Personal Details
                   </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      Godfred
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex self-stretch w-full items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Last Name:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      Davidson
-                    </div>
+                  <div className="flex flex-col gap-2">
+                    {[
+                      { label: "First Name:", value: "Godfred" },
+                      { label: "Last Name:", value: "Davidson" },
+                      { label: "Mobile Number:", value: "+233 205849417" },
+                      {
+                        label: "Email Address",
+                        value: "godfred.davidson@mojo-pay.com",
+                      },
+                    ].map(({ label, value }) => (
+                      <div className="flex items-start gap-1.5" key={label}>
+                        <span className="text-xs font-medium text-mojoprimarydark-text">
+                          {label}
+                        </span>
+                        <span className="text-xs font-semibold text-gray-600">
+                          {value}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <div className="flex self-stretch w-full items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Mobile Number:
+                {/* Vehicle Details */}
+                <div className="flex-1">
+                  <div className="text-gray-400 text-xs mb-2 font-normal uppercase">
+                    Vehicle Details
                   </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      +233 205849417
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex self-stretch w-full items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Email Address
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      godfred.davidson@mojo-pay.com
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="w-[451px] gap-3 flex flex-col items-start justify-center p-4 relative rounded-md">
-              <div className="inline-flex flex-col items-center justify-center gap-6 p-2 relative flex-[0_0_auto] bg-[#f9f9f9] rounded">
-                <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-400 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                  Vehicle Details
-                </div>
-              </div>
-
-              <div className="flex-col items-start gap-2 flex relative self-stretch w-full flex-[0_0_auto]">
-                <div className="inline-flex items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Usage:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      TAXI
-                    </div>
+                  <div className="flex flex-col gap-2">
+                    {[
+                      { label: "Usage:", value: "TAXI" },
+                      { label: "Value of Vehicle:", value: "GBP 20,000" },
+                      { label: "Cubic Capacity:", value: "150" },
+                      { label: "Registration Number:", value: "GR 1234-23" },
+                      { label: "Year of Manufacture:", value: "2024" },
+                      { label: "Number of Seats:", value: "5" },
+                    ].map(({ label, value }) => (
+                      <div className="flex items-start gap-1.5" key={label}>
+                        <span className="text-xs font-medium text-mojoprimarydark-text">
+                          {label}
+                        </span>
+                        <span className="text-xs font-semibold text-gray-600">
+                          {value}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <div className="inline-flex items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Value of Vehicle:
+                {/* Coverage Details */}
+                <div className="flex-1">
+                  <div className="text-gray-400 text-xs mb-2 font-normal uppercase">
+                    Coverage
                   </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="self-stretch mt-[-1.00px] text-gray-600 text-xs tracking-[0.12px] leading-[16.8px] relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                      GBP 20,000
-                    </div>
-                  </div>
-                </div>
-
-                <div className="inline-flex items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Cubic Capacity:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      {" "}
-                      150
-                    </div>
-                  </div>
-                </div>
-
-                <div className="inline-flex items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Registration Number:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      godfred.davidson@mojo-pay.com
-                    </div>
-                  </div>
-                </div>
-
-                <div className="inline-flex items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Year of Manufacture:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="self-stretch [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px] relative mt-[-1.00px]">
-                      2024
-                    </div>
-                  </div>
-                </div>
-
-                <div className="inline-flex items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Number of Seats:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="self-stretch [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px] relative mt-[-1.00px]">
-                      5
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="gap-3 flex-1 grow flex flex-col items-start justify-center p-4 relative rounded-md">
-              <div className="inline-flex flex-col items-center justify-center gap-6 p-2 relative flex-[0_0_auto] bg-[#f9f9f9] rounded">
-                <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-400 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                  Coverage
-                </div>
-              </div>
-
-              <div className="flex-col items-start gap-2 flex relative self-stretch w-full flex-[0_0_auto]">
-                <div className="flex self-stretch w-full items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Cover Period:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      {" "}
-                      FULL YEAR
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex self-stretch w-full items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    No Claim Discount:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      -
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex self-stretch w-full items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    TPPDL:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="self-stretch [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px] relative mt-[-1.00px]">
-                      6000
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex self-stretch w-full items-start gap-1.5 relative flex-[0_0_auto]">
-                  <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-xs tracking-[-0.12px] leading-[16.8px] whitespace-nowrap">
-                    Buy Back Excess:
-                  </div>
-
-                  <div className="inline-flex flex-col items-start relative flex-[0_0_auto]">
-                    <div className="relative self-stretch mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-gray-600 text-xs tracking-[0.12px] leading-[16.8px]">
-                      No
-                    </div>
+                  <div className="flex flex-col gap-2">
+                    {[
+                      { label: "Cover Period:", value: "12 Months" },
+                      { label: "Premium Amount:", value: "GHS 1,200" },
+                      { label: "Coverage Type:", value: "Comprehensive" },
+                      { label: "Start Date:", value: "01/01/2025" },
+                      { label: "End Date:", value: "31/12/2025" },
+                    ].map(({ label, value }) => (
+                      <div className="flex items-start gap-1.5" key={label}>
+                        <span className="text-xs font-medium text-mojoprimarydark-text">
+                          {label}
+                        </span>
+                        <span className="text-xs font-semibold text-gray-600">
+                          {value}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="flex-col items-start gap-10 pt-4 pb-6 px-4 flex relative self-stretch w-full flex-[0_0_auto]">
-            <header className="inline-flex items-center gap-4 relative flex-[0_0_auto] bg-transparent">
-              <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Bold',Helvetica] font-bold text-mojoprimarydark-text text-2xl tracking-[-0.36px] leading-[28.8px] whitespace-nowrap">
+          <div className="flex flex-col items-start gap-10 pt-4 pb-6 px-4 w-full">
+            <header className="flex items-center gap-4">
+              <h1 className="text-2xl font-bold text-mojoprimarydark-text">
                 Buy a premium
-              </div>
+              </h1>
             </header>
 
-            <div className="items-start gap-10 flex relative self-stretch w-full flex-[0_0_auto]">
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
+            {/* Responsive Card Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+              {/* Activa */}
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
                   <img
-                    className="relative w-[104px] h-10 object-cover"
-                    alt="Text"
                     src={activa}
+                    alt="Activa"
+                    className="w-[104px] h-10 object-cover"
+                  />
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
+                    Activa International Insurance Ghana
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                   onClick={() => handlepaymentformsRedirect(quote.find((q) => q.CoverType === "3")?.Premium)}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    onClick={() => handlepaymentformsRedirect(quote.find((q) => q.CoverType === "2")?.Premium)}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    onClick={() => handlepaymentformsRedirect(quote.find((q) => q.CoverType === "1")?.Premium)}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Donewell */}
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
+                  <img
+                    src={done}
+                    alt="Donewell"
+                    className="w-[104px] h-10 object-cover"
+                  />
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
+                    Donewell Insurance Company Limited
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
+        }
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Enterprise */}
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
+                  <img
+                    src={enter}
+                    alt="Enterprise"
+                    className="w-[104px] h-10 object-cover"
                   />
 
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
-                    Activa International Insurance Ghana
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div
-                    onClick={handlepaymentformsRedirect}
-                    className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated"
-                  >
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    onClick={handlepaymentformsRedirect}
-                    className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated"
-                  >
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    onClick={handlepaymentformsRedirect}
-                    className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated"
-                  >
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
-                  <div className="inline-flex items-center gap-5 p-3 relative flex-[0_0_auto] bg-[#f9f9f9] rounded-lg border border-solid border-gray-200">
-                    <img
-                      className="relative w-[104px] h-10 object-cover"
-                      alt="Image"
-                      src={done}
-                    />
-                  </div>
-
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
-                    Donewell Insurance Company Limited
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap">
-                        18,000
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
-                  <div className="inline-flex items-center gap-5 p-3 relative flex-[0_0_auto] bg-[#f9f9f9] rounded-lg border border-solid border-gray-200">
-                    <img
-                      className="relative w-[104px] h-10 object-cover"
-                      alt="Image"
-                      src={enter}
-                    />
-                  </div>
-
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
                     Enterprise Insurance Ghana
-                  </div>
+                  </p>
                 </div>
 
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="items-start gap-10 flex relative self-stretch w-full flex-[0_0_auto]">
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
-                  <div className="inline-flex items-center gap-5 p-3 relative flex-[0_0_auto] bg-[#f9f9f9] rounded-lg border border-solid border-gray-200">
-                    <img
-                      className="relative w-[104px] h-10 object-cover"
-                      alt="Image"
-                      src={ghana}
-                    />
-                  </div>
-
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
+              {/* Ghana Union */}
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
+                  <img
+                    src={ghana}
+                    alt="Ghana Union"
+                    className="w-[104px] h-10 object-cover"
+                  />
+                  {/* <div className="p-3 bg-[#f9f9f9] rounded-lg border border-gray-200">
+        </div> */}
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
                     Ghana Union Assurance
-                  </div>
+                  </p>
                 </div>
 
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
-                  <div className="inline-flex items-center gap-5 p-3 relative flex-[0_0_auto] bg-[#f9f9f9] rounded-lg border border-solid border-gray-200">
-                    <img
-                      className="relative w-[104px] h-10 object-cover"
-                      alt="Image"
-                      src={holland}
-                    />
-                  </div>
+              {/* Hollard */}
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
+                  <img
+                    src={holland}
+                    alt="Hollard"
+                    className="w-[104px] h-10 object-cover"
+                  />
 
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
                     Hollard Ghana
-                  </div>
+                  </p>
                 </div>
 
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
+                  <img
+                    src={salm}
+                    alt="Hollard"
+                    className="w-[104px] h-10 object-cover"
+                  />
 
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
-                  <div className="inline-flex items-center gap-5 p-3 relative flex-[0_0_auto] bg-[#f9f9f9] rounded-lg border border-solid border-gray-200">
-                    <img
-                      className="relative w-[104px] h-10 object-cover"
-                      alt="Image"
-                      src={salm}
-                    />
-                  </div>
-
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
                     Sanlam Insurance
-                  </div>
+                  </p>
                 </div>
 
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
+                  <img
+                    src={star}
+                    alt="Hollard"
+                    className="w-[104px] h-10 object-cover"
+                  />
 
-            <div className="items-start gap-10 flex relative self-stretch w-full flex-[0_0_auto]">
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
-                  <div className="inline-flex items-center gap-5 p-3 relative flex-[0_0_auto] bg-[#f9f9f9] rounded-lg border border-solid border-gray-200">
-                    <img
-                      className="relative w-[104px] h-10 object-cover"
-                      alt="Image"
-                      src={star}
-                    />
-                  </div>
-
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
                     Star Assurance Ghana
-                  </div>
+                  </p>
                 </div>
 
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
+                  <img
+                    src={sunu}
+                    alt="Hollard"
+                    className="w-[104px] h-10 object-cover"
+                  />
 
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
-                  <div className="inline-flex items-center gap-5 p-3 relative flex-[0_0_auto] bg-[#f9f9f9] rounded-lg border border-solid border-gray-200">
-                    <img
-                      className="relative w-[104px] h-10 object-cover"
-                      alt="Image"
-                      src={sunu}
-                    />
-                  </div>
-
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
                     Sunu Assurances Ghana
-                  </div>
+                  </p>
                 </div>
 
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
+              <div className="flex flex-col gap-6 p-6 bg-[#f7f7f7] rounded border-t-2 border-mojoprimarydark-text">
+                <div className="flex flex-col gap-3">
+                  <img
+                    src={vangurd}
+                    alt="Hollard"
+                    className="w-[104px] h-10 object-cover"
+                  />
 
-              <div className="flex flex-col items-start gap-6 pl-10 pr-6 py-6 relative flex-1 grow bg-[#f7f7f7] rounded border-t-2 [border-top-style:solid] border-mojoprimarydark-text">
-                <div className="inline-flex flex-col items-start justify-center gap-3 relative flex-[0_0_auto]">
-                  <div className="inline-flex items-center gap-5 p-3 relative flex-[0_0_auto] bg-[#f9f9f9] rounded-lg border border-solid border-gray-200">
-                    <img
-                      className="relative w-[104px] h-10 object-cover"
-                      alt="Image"
-                      src={vangurd}
-                    />
-                  </div>
-
-                  <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-mojoprimarydark-text text-base text-center tracking-[0.24px] leading-[22.4px] whitespace-nowrap">
+                  <p className="text-base font-medium text-mojoprimarydark-text text-center">
                     Vanguard Assurance Company Limited
-                  </div>
+                  </p>
                 </div>
 
-                <div className="flex flex-col items-start gap-3 relative self-stretch w-full flex-[0_0_auto]">
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <p className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-gray-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      THIRD PARTY, FIRE &amp; THEFT
-                    </p>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                <div className="flex flex-col gap-3 w-full">
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">THIRD PARTY</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between px-6 py-4 relative self-stretch w-full flex-[0_0_auto] bg-white rounded-lg shadow-elevated">
-                    <div className="relative w-fit [font-family:'Plus_Jakarta_Sans-Regular',Helvetica] font-normal text-slate-600 text-xs tracking-[0.18px] leading-3 whitespace-nowrap">
-                      COMPREHENSIVE
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">
+                      THIRD PARTY FIRE & THEFT
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
-
-                    <div className="inline-flex items-center gap-1 relative flex-[0_0_auto]">
-                      <div className="w-fit text-mojoprimarydark-text text-base tracking-[0.16px] leading-[22.4px] whitespace-nowrap relative [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold">
-                        GHS
-                      </div>
-
-                      <div className="w-fit [font-family:'Plus_Jakarta_Sans-ExtraBold',Helvetica] font-extrabold text-mojoprimarydark-text text-xl tracking-[0.20px] leading-[28.0px] whitespace-nowrap relative mt-[-1.00px]">
-                        1200
-                      </div>
+                  </div>
+                  <div
+                    onClick={handlepaymentformsRedirect}
+                    className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
+                  >
+                    <span className="text-xs text-gray-600">COMPREHENSIVE</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-base font-semibold text-mojoprimarydark-text">
+                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                      </span>
+                      <span className="text-xl font-extrabold text-mojoprimarydark-text">
+                      {
+          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
+        }
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -933,16 +826,16 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
           </div>
 
           <div className="inline-flex items-center justify-center gap-2 px-6 py-4 relative flex-[0_0_auto] rounded-[14px]">
-            <button className="all-[unset] box-border relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-mojoprimarydark-text text-lg text-center tracking-[-0.18px] leading-[27px] whitespace-nowrap">
+            <button className="relative w-fit mt-[-1.00px] font-semibold text-mojoprimarydark-text text-lg text-center rounded-3xl  tracking-[-0.18px] leading-[27px] whitespace-nowrap px-4 py-2 cursor-pointer transition duration-300 hover:bg-black hover:text-white">
               Buy later
             </button>
           </div>
 
           <div
             onClick={openModal}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 absolute top-[184px] left-[1190px] bg-[#212121] rounded-3xl shadow-elevated"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 absolute top-[184px] ml-350 bg-[#212121] rounded-3xl shadow-elevated"
           >
-            <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-[#ffffff] text-sm text-center tracking-[-0.14px] leading-[14px] whitespace-nowrap">
+            <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-[#ffffff] text-sm text-center tracking-[-0.14px] leading-[14px] whitespace-nowrap cursor-pointer">
               Change Quote
             </div>
           </div>
@@ -1101,189 +994,201 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                   </div>
                 </div>
                 <div className="item-end gap-4 p-3 flex flex-col justify-center relative self-stretch w-full flex-[0_0_auto] rounded-md">
+                  {/* First Column: Value of vehicle */}
+                  <div className="self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
+                    <div className="gap-1.5 self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
+                      <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                          <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                            <span className="text-[#212121]">Usage</span>
+
+                            <span className="text-[#f04437]">*</span>
+                          </p>
+
+                          <FaRegQuestionCircle
+                            className="!relative !w-4 !h-4"
+                            color="#94A3B8"
+                          />
+                        </div>
+
+                        <div className="mt-2 w-full">
+                          <Select
+                            options={usageOptions}
+                            value={selectedUsage}
+                            onChange={handleUsageChange}
+                            placeholder="Select a Usage..."
+                            isSearchable={true}
+                            className="w-full"
+                            styles={{
+                              control: (provided) => ({
+                                ...provided,
+                                height: "50px", // Increased height
+                                borderRadius: "8px",
+                                borderColor: "#D1D5DB",
+                                fontSize: "16px",
+                                boxShadow: "none",
+                              }),
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4 relative w-full flex-wrap">
                     {/* First Column: Value of vehicle */}
-                    <div className="self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
-          <div className="gap-1.5 self-stretch w-full flex-[0_0_auto] flex flex-col items-start relative">
-            <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-              <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
-                <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
-                  <span className="text-[#212121]">Usage</span>
+                    <div className="flex-col flex-1 grow flex relative">
+                      <div className="flex flex-col items-start gap-1.5 w-full">
+                        <div className="flex items-center gap-2 w-full">
+                          <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
+                            <span className="text-[#212121]">
+                              Value of vehicle
+                            </span>
+                            <span className="text-[#f04437]">*</span>
+                          </p>
+                        </div>
 
-                  <span className="text-[#f04437]">*</span>
-                </p>
+                        <div className="flex items-center border border-gray-300 rounded-lg w-full">
+                          <select
+                            value={selectedOption}
+                            onChange={handleCurrencyChange}
+                            className="px-4 py-3 text-sm bg-gray-50 border-r border-gray-300 rounded-l-lg focus:outline-none "
+                          >
+                            {currency.map((currencyItem, index) => (
+                              <option key={index} value={currencyItem.Code}>
+                                {currencyItem.Description}
+                              </option>
+                            ))}
+                          </select>
+                          <input
+                            type="text"
+                            value={inputValue}
+                            onChange={handleInputChange}
+                            className="flex-1 px-4 py-3 text-sm bg-white rounded-l-lg focus:outline-none "
+                            placeholder="Enter Value"
+                          />
+                        </div>
+                        {error && <p className="text-red-500 mt-2">{error}</p>}
+                      </div>
+                    </div>
 
-                <FaRegQuestionCircle
-                  className="!relative !w-4 !h-4"
-                  color="#94A3B8"
-                />
-              </div>
+                    {/* Second Column: Cubic Capacity (CC) */}
+                    <div className="flex-col flex-1 grow flex relative">
+                      <div className="flex items-center gap-2 w-full">
+                        <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
+                          <span className="text-[#212121]">
+                            Cubic Capacity (CC)
+                          </span>
+                          <span className="text-[#f04437]">*</span>
+                        </p>
+                      </div>
 
-              <div className="mt-2 w-full">
-                <Select
-                  options={usageOptions}
-                  value={selectedUsage}
-                  onChange={handleUsageChange}
-                  placeholder="Select a Usage..."
-                  isSearchable={true}
-                  className="w-full"
-                  styles={{
-                    control: (provided) => ({
-                      ...provided,
-                      height: "50px", // Increased height
-                      borderRadius: "8px",
-                      borderColor: "#D1D5DB",
-                      fontSize: "16px",
-                      boxShadow: "none",
-                    }),
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-                    <div className="flex items-start gap-4 relative w-full flex-wrap">
-                            {/* First Column: Value of vehicle */}
-                            <div className="flex-col flex-1 grow flex relative">
-                              <div className="flex flex-col items-start gap-1.5 w-full">
-                                <div className="flex items-center gap-2 w-full">
-                                  <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
-                                    <span className="text-[#212121]">Value of vehicle</span>
-                                    <span className="text-[#f04437]">*</span>
-                                  </p>
-                                </div>
-                  
-                                <div className="flex items-center border border-gray-300 rounded-lg w-full">
-                                  <select
-                                    value={selectedOption}
-                                    onChange={handleCurrencyChange}
-                                    className="px-4 py-3 text-sm bg-gray-50 border-r border-gray-300 rounded-l-lg focus:outline-none "
-                                  >
-                                    {currency.map((currencyItem, index) => (
-                                      <option key={index} value={currencyItem.Code}>
-                                        {currencyItem.Description}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <input
-                                    type="text"
-                                    value={inputValue}
-                                    onChange={handleInputChange}
-                                    className="flex-1 px-4 py-3 text-sm bg-white rounded-l-lg focus:outline-none "
-                                    placeholder="Enter Value"
-                                  />
-                                </div>
-                                {error && <p className="text-red-500 mt-2">{error}</p>}
-                              </div>
-                            </div>
-                  
-                            {/* Second Column: Cubic Capacity (CC) */}
-                            <div className="flex-col flex-1 grow flex relative">
-                              <div className="flex items-center gap-2 w-full">
-                                <p className="w-fit mt-[-1.00px] font-medium text-sm leading-[19.6px] whitespace-nowrap">
-                                  <span className="text-[#212121]">Cubic Capacity (CC)</span>
-                                  <span className="text-[#f04437]">*</span>
-                                </p>
-                              </div>
-                  
-                              <div className="mt-1">
-                                <div className="relative">
-                                  <input
-                                    type="text"
-                                    value={inputValue}
-                                    onChange={handleInputChange}
-                                    placeholder="Should not be less than 110"
-                                    className="w-full pl-3 pr-10 py-3 text-base text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none "
-                                  />
-                                  <IoInformationCircleOutline
-                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                                    size={20}
-                                  />
-                                </div>
-                              </div>
-                            </div>
+                      <div className="mt-1">
+                        <div className="relative">
+                          <input
+                            type="text"
+                            value={inputValue}
+                            onChange={handleInputChange}
+                            placeholder="Should not be less than 110"
+                            className="w-full pl-3 pr-10 py-3 text-base text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none "
+                          />
+                          <IoInformationCircleOutline
+                            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                            size={20}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4 relative self-stretch w-full flex-[0_0_auto]">
+                    <div className="w-[295px] self-stretch flex flex-col items-start relative">
+                      <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                          <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                            <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                              <span className="text-[#212121]">
+                                Registration number
+                              </span>
+
+                              <span className="text-[#f04437]">*</span>
+                            </p>
                           </div>
-                          <div className="flex items-start gap-4 relative self-stretch w-full flex-[0_0_auto]">
-          <div className="w-[295px] self-stretch flex flex-col items-start relative">
-            <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-              <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-                <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
-                  <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
-                    <span className="text-[#212121]">Registration number</span>
 
-                    <span className="text-[#f04437]">*</span>
-                  </p>
-                </div>
+                          <div className="flex items-center border border-gray-300 rounded-lg w-full">
+                            <select
+                              value={selectedOption}
+                              onChange={handleCurrencyChange}
+                              className="px-4 py-3 text-sm bg-gray-50 border-r border-gray-300 rounded-l-lg focus:outline-none "
+                            >
+                              {currency.map((currencyItem, index) => (
+                                <option key={index} value={currencyItem.Code}>
+                                  {currencyItem.Description}
+                                </option>
+                              ))}
+                            </select>
+                            <input
+                              type="text"
+                              value={inputValue}
+                              onChange={handleInputChange}
+                              className="flex-1 px-4 py-3 text-sm bg-white rounded-l-lg focus:outline-none "
+                              placeholder="Enter text"
+                            />
+                          </div>
+                          {error && (
+                            <p className="text-red-500 mt-2">{error}</p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
 
-                <div className="flex items-center border border-gray-300 rounded-lg w-full">
-                  <select
-                    value={selectedOption}
-                    onChange={handleCurrencyChange}
-                    className="px-4 py-3 text-sm bg-gray-50 border-r border-gray-300 rounded-l-lg focus:outline-none "
-                  >
-                    {currency.map((currencyItem, index) => (
-                      <option key={index} value={currencyItem.Code}>
-                        {currencyItem.Description}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="text"
-                    value={inputValue}
-                    onChange={handleInputChange}
-                    className="flex-1 px-4 py-3 text-sm bg-white rounded-l-lg focus:outline-none "
-                    placeholder="Enter text"
-                  />
-                </div>
-                {error && <p className="text-red-500 mt-2">{error}</p>}
-              </div>
-            </div>
-          </div>
+                    <div className="flex-col items-start flex-1 grow flex relative self-stretch">
+                      <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                          <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                            <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                              <span className="text-[#212121]">
+                                Year of Manufacture
+                              </span>
 
-          <div className="flex-col items-start flex-1 grow flex relative self-stretch">
-            <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-              <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-                <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
-                  <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
-                    <span className="text-[#212121]">Year of Manufacture</span>
+                              <span className="text-[#f04437]">*</span>
+                            </p>
+                          </div>
 
-                    <span className="text-[#f04437]">*</span>
-                  </p>
-                </div>
+                          <input
+                            id="first-name"
+                            name="first-name"
+                            type="text"
+                            placeholder="2024"
+                            autoComplete="given-name"
+                            className="block w-full rounded-md bg-white px-3 py-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2  sm:text-sm/6"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex-1 grow flex flex-col items-start relative">
+                      <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                        <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
+                          <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
+                            <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
+                              <span className="text-[#212121]">
+                                Number of Seats
+                              </span>
 
-                <input
-                  id="first-name"
-                  name="first-name"
-                  type="text"
-                  placeholder="2024"
-                  autoComplete="given-name"
-                  className="block w-full rounded-md bg-white px-3 py-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2  sm:text-sm/6"
-                />
-              </div>
-            </div>
-          </div>
-          <div className="flex-1 grow flex flex-col items-start relative">
-            <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-              <div className="flex flex-col items-start gap-1.5 relative self-stretch w-full flex-[0_0_auto]">
-                <div className="flex items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
-                  <p className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-Medium',Helvetica] font-medium text-transparent text-sm tracking-[0] leading-[19.6px] whitespace-nowrap">
-                    <span className="text-[#212121]">Number of Seats</span>
+                              <span className="text-[#f04437]">*</span>
+                            </p>
+                          </div>
 
-                    <span className="text-[#f04437]">*</span>
-                  </p>
-                </div>
-
-                <input
-                  id="first-name"
-                  name="first-name"
-                  type="number"
-                  placeholder="0"
-                  autoComplete="given-name"
-                  className="block w-full rounded-md bg-white px-3 py-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2  sm:text-sm/6"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+                          <input
+                            id="first-name"
+                            name="first-name"
+                            type="number"
+                            placeholder="0"
+                            autoComplete="given-name"
+                            className="block w-full rounded-md bg-white px-3 py-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2  sm:text-sm/6"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}

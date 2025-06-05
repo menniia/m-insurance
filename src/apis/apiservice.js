@@ -41,6 +41,16 @@ export const getCover = async () => {
     }
   };
 
+  // get usage
+  export const getNCD = async () => {
+    try {
+      const response = await api.get("getncd");
+      return response.data;
+    } catch (error) {
+      throw error.response?.data || "Failed to fetch NCD";
+    }
+  };
+
 export const getRegistration = async () => {
   try {
     const response = await api.get("getregistrationtype");
@@ -71,6 +81,15 @@ export const getModel = async () => {
 export const getColor = async () => {
   try {
     const response = await api.get("getvehiclecolor");
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || "Failed to fetch Vehicle Cover";
+  }
+};
+
+export const getCoverType = async () => {
+  try {
+    const response = await api.get("getcoveragetype");
     return response.data;
   } catch (error) {
     throw error.response?.data || "Failed to fetch Vehicle Cover";

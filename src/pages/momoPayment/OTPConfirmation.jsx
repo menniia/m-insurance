@@ -2,51 +2,41 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 const OTPConfirmation = () => {
-    const [otp, setOtp] = useState("");
-    const [money, setMoney] = useState("");
-    const [isFormComplete, setIsFormComplete] = useState(false);
-    const [timer, setTimer] = useState(40);
-    const [isTimerRunning, setIsTimerRunning] = useState(true);
-    const navigate = useNavigate();
     const location = useLocation();
-    const { network, phoneNumber, name, amount } = location.state || {}
-
+    const navigate = useNavigate();
+    const data = location.state;
+  
     useEffect(() => {
-        setIsFormComplete(otp.trim() !== "");
-    }, [otp]);
-
-    useEffect(() => {
-        let interval;
-        if (isTimerRunning && timer > 0) {
-            interval = setInterval(() => {
-                setTimer((prevTimer) => prevTimer - 1);
-            }, 1000);
+      const initiatePayment = async () => {
+        try {
+          const response = await fetch("https://asiac.mojo-pay.com/v1/integrations/createpayment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+  
+          const result = await response.json();
+  
+          if (result.paymentId) {
+            navigate("/confirmpayment", {
+              state: {
+                paymentId: result.paymentId,
+                ...data,
+              },
+            });
+          } else {
+            alert("Failed to initiate payment");
+          }
+        } catch (error) {
+          console.error("Error creating payment:", error);
+          alert("Network error");
         }
-        return () => clearInterval(interval);
-    });
-
-    const formatTime = (seconds) => {
-        return `${Math.floor(seconds / 60)}:${(seconds % 60)
-            .toString()
-            .padStart(2, "0")}`;
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        setOtp("");
-        setMoney("");
-
-        if (isFormComplete) {
-            navigate("/payment-checkout");
-            navigate("/payment-message", {
-                state: { network, phoneNumber, name, amount }
-            })
-        }
-    };
-
-    const handleCancel = () => {
-        navigate("/");
-    };
+      };
+  
+      if (data) {
+        initiatePayment();
+      }
+    }, [data, navigate]);
     return (
         <div className="min-height-screen bg-[#FBFDFE] py-10 px-4 sm:px-6 lg:px[150px]">
             <div className="max-w-[1140px] mx-auto">
