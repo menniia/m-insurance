@@ -5,6 +5,7 @@ import CustomerPortalFooter from "../CustomerPortalFooter";
 import EmptyHomeState from "./EmptyHomeState";
 import { useState } from "react";
 import MotorInsurancePopUp from "./MotorInsurancePopUp";
+import { Link } from "react-router";
 
 const Home = () => {
     const [isMotorInsuranceOpen, setIsMotorInsuranceOpen] = useState(false);
@@ -35,6 +36,7 @@ const Home = () => {
 
     const policies = [
         {
+            type: "Motor - Third Party",
             img: "/images/hollard.png",
             vehicleNumber: "GX-1923-24",
             name: "Donatus Menniia",
@@ -97,15 +99,26 @@ const Home = () => {
                                             </h3>
                                         </div>
 
-                                        {/* Bottom-right button */}
-                                        <button
-                                            onClick={() =>
-                                                setIsMotorInsuranceOpen(true)
-                                            }
-                                            className="px-6 py-4 border border-[#212121] rounded-full uppercase font-semibold leading-[100%] tracking-[1%] mt-4 cursor-pointer self-end"
-                                        >
-                                            get a quote
-                                        </button>
+                                        {/* Motor Insurance Button button */}
+                                        {policies.length > 0 ? (
+                                            <button
+                                                onClick={() =>
+                                                    setIsMotorInsuranceOpen(
+                                                        true
+                                                    )
+                                                }
+                                                className="px-6 py-4 border border-[#212121] rounded-full uppercase font-semibold leading-[100%] tracking-[1%] mt-4 cursor-pointer self-end"
+                                            >
+                                                View
+                                            </button>
+                                        ) : (
+                                            <Link
+                                                to="/get-a-quote"
+                                                className="px-6 py-4 border border-[#212121] rounded-full uppercase font-semibold leading-[100%] tracking-[1%] mt-4 cursor-pointer self-end"
+                                            >
+                                                Get a Quote
+                                            </Link>
+                                        )}
                                     </div>
 
                                     {/* Travel Insurance */}
@@ -174,8 +187,10 @@ const Home = () => {
                                                     <thead className="bg-[#E4E7EC]">
                                                         <tr>
                                                             <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
-                                                                MOTOR - THIRD
-                                                                PARTY
+                                                                Type
+                                                            </th>
+                                                            <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
+                                                                Insurance
                                                             </th>
                                                             <th className="px-6 py-3 text-left text-[12px] text-[#475569] uppercase leading-[100%] tracking-[1.5%]">
                                                                 VEHICLE NUMBER
@@ -207,6 +222,11 @@ const Home = () => {
                                                                     key={index}
                                                                     className="hover:bg-gray-50 transition-colors duration-150"
                                                                 >
+                                                                    <td className="px-6 py-4 whitespace-nowrap text-[#212121] font-medium leading-[140%] tracking-[1%]">
+                                                                        {
+                                                                            policy.type
+                                                                        }
+                                                                    </td>
                                                                     <td className="px-6 py-4">
                                                                         <img
                                                                             src={
@@ -246,8 +266,8 @@ const Home = () => {
                                                                             policy.expiryDate
                                                                         }
                                                                     </td>
-                                                                    <td className="whitespace-nowrap text-sm font-medium text-[#212121]">
-                                                                        <button className="px-6 py-3 border border-[#212121] rounded-3xl cursor-pointer">
+                                                                    <td className="whitespace-nowrap text-xs font-semibold text-[#212121]">
+                                                                        <button className="px-6 py-3 border border-[#212121] rounded-3xl cursor-pointer leading-[100%] tracking-[1%]">
                                                                             VIEW
                                                                         </button>
                                                                     </td>

@@ -1,4 +1,9 @@
-import { BookOpenText, HandCoins, SquaresFour } from "@phosphor-icons/react";
+import {
+    BookOpen,
+    Certificate,
+    HandCoins,
+    SquaresFour,
+} from "@phosphor-icons/react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import QuickActionsPopUp from "./QuickActionsPopUp";
@@ -26,14 +31,14 @@ const Navigation = ({ activeTab }) => {
             id: "payments",
             title: "Payments Center",
             subtitle: "Payment History",
-            icon: <BookOpenText size={16} />,
+            icon: <BookOpen size={16} />,
             path: "/customer-portal/payments-center",
         },
         {
             id: "documents",
             title: "Documents",
             subtitle: "Record of all documents",
-            icon: <BookOpenText size={16} />,
+            icon: <Certificate size={16} />,
             path: "/customer-portal/documents",
         },
     ];
