@@ -4,8 +4,8 @@ import Navigation from "../Navigation";
 import CustomerPortalFooter from "../CustomerPortalFooter";
 import EmptyHomeState from "./EmptyHomeState";
 import { useState } from "react";
-import MotorInsurancePopUp from "./MotorInsurancePopUp";
 import { Link } from "react-router";
+import MotorInsuranceModal from "../../../modals/MotorInsuranceModal";
 
 const Home = () => {
     const [isMotorInsuranceOpen, setIsMotorInsuranceOpen] = useState(false);
@@ -287,7 +287,7 @@ const Home = () => {
                 <CustomerPortalFooter />
             </div>
 
-            <MotorInsurancePopUp
+            <MotorInsuranceModal
                 isOpen={isMotorInsuranceOpen}
                 onClose={() => setIsMotorInsuranceOpen(false)}
             />

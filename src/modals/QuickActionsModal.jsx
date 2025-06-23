@@ -8,7 +8,7 @@ import {
 import { useEffect } from "react";
 import { Link } from "react-router";
 
-const QuickActionsPopUp = ({ isOpen, onClose }) => {
+const QuickActionsModal = ({ isOpen, onClose }) => {
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = "hidden";
@@ -66,7 +66,7 @@ const QuickActionsPopUp = ({ isOpen, onClose }) => {
                         </Link>
 
                         <Link
-                            to="/payment-history"
+                            to="/customer-portal/payments-center"
                             className="flex items-center justify-between py-3 px-4 bg-[#F7F7F7] border border-[#EFEDE9] rounded-xl"
                         >
                             <span className="font-bold text-sm leading-[100%] tracking-[0.5%] text-[#043752]">
@@ -81,7 +81,7 @@ const QuickActionsPopUp = ({ isOpen, onClose }) => {
                         </Link>
 
                         <Link
-                            to="/certificate-of-insurance"
+                            to="/customer-portal/documents"
                             className="flex items-center justify-between py-3 px-4 bg-[#EEF2FF] border border-[#EFEDE9] rounded-xl"
                         >
                             <span className="font-bold text-sm leading-[100%] tracking-[0.5%] text-[#043752]">
@@ -130,4 +130,4 @@ const QuickActionsPopUp = ({ isOpen, onClose }) => {
     );
 };
 
-export default QuickActionsPopUp;
+export default QuickActionsModal;

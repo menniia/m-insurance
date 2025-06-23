@@ -6,7 +6,7 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
-import QuickActionsPopUp from "./QuickActionsPopUp";
+import QuickActionsModal from "../../modals/QuickActionsModal";
 
 const Navigation = ({ activeTab }) => {
     const location = useLocation();
@@ -94,14 +94,14 @@ const Navigation = ({ activeTab }) => {
                 <div className="p-4 md:absolute md:right-4 md:top-1/2 md:-translate-y-1/2">
                     <button
                         onClick={() => setIsQuickActionsOpen(true)}
-                        className="block w-full border border-[#F1F5F9] md:w-auto text-center py-4 px-8 bg-[#EEFDE9] text-[#166534] rounded-full text-sm font-medium hover:bg-green-100 transition-color leading-[100%] tracking-[1%] cursor-pointer"
+                        className="block w-full border border-[#F1F5F9] md:w-auto text-center py-4 px-8 bg-[#EEFDE9] text-[#166534] rounded-full text-sm font-medium hover:border-[#08AE4A] transition-all duration-300 leading-[100%] tracking-[1%] cursor-pointer"
                     >
                         Quick Action
                     </button>
                 </div>
             </div>
 
-            <QuickActionsPopUp
+            <QuickActionsModal
                 isOpen={isQuickActionsOpen}
                 onClose={() => setIsQuickActionsOpen(false)}
             />

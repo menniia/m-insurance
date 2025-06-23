@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const PaymentPopup = ({ isOpen, onClose }) => {
+const PaymentModal = ({ isOpen, onClose }) => {
     const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
 
     useEffect(() => {
@@ -172,4 +172,4 @@ const PaymentPopup = ({ isOpen, onClose }) => {
     );
 };
 
-export default PaymentPopup;
+export default PaymentModal;

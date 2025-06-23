@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { CaretDown, XCircle } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "framer-motion";
-import RenewPolicyPopup from "./RenewPolicyPopup";
+import RenewPolicyModal from "./RenewPolicyModal";
 
-const MotorInsurancePopUp = ({ isOpen, onClose }) => {
+const MotorInsuranceModal = ({ isOpen, onClose }) => {
     const [showActions, setShowActions] = useState(false);
     const [selectedVehicle, setSelectedVehicle] = useState("GX-1923-24");
     const [isRenewPopupOpen, setIsRenewPopupOpen] = useState(false);
@@ -211,8 +211,8 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
                 </motion.div>
             </motion.div>
 
-            {/* Renew Policy Popup */}
-            <RenewPolicyPopup
+            {/* Renew Policy Modal */}
+            <RenewPolicyModal
                 isOpen={isRenewPopupOpen}
                 onClose={handleRenewPopupClose}
                 currentExpiryDate={currentVehicle?.expiryDate || ""}
@@ -222,4 +222,4 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
     );
 };
 
-export default MotorInsurancePopUp;
+export default MotorInsuranceModal;
