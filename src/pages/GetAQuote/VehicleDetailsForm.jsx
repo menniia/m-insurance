@@ -535,7 +535,7 @@ const VehicleDetailsForm = ({
           Go back
         </FormButton>
         <FormButton onClick={onSubmit} variant="primary" disabled={!formValid}>
-          Submit Quote
+          Submit for quote
         </FormButton>
       </div>
       {/* Modal */}

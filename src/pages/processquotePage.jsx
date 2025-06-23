@@ -15,6 +15,8 @@ import { getCurrency, getUsage } from "../apis/apiservice";
 import { FaRegQuestionCircle } from "react-icons/fa";
 import { IoInformationCircleOutline } from "react-icons/io5";
 import Select from "react-select";
+import zinit from "../assets/images/zinit.png"
+import logos from "../assets/images/logo.svg"
 
 const ProcessQuote = ({ active, disabled, mixed, size }) => {
   const navigate = useNavigate();
@@ -25,11 +27,30 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
   console.log("Vehicle Details:", vehicleDetails);
   // const quote = state?.quote;
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isUserModalOpen, setIsUserModalOpen] = useState(false);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     amount: "",
   });
+  
+    const [selectedPayment, setSelectedPayment] = useState(null);
+  
+    const handleSelect = (method) => {
+      setSelectedPayment(method);
+    };
+  
+    const handleContinue = () => {
+      // Trigger payment logic
+      console.log('Selected:', selectedPayment);
+    };
+    const onClose = () => {
+      setIsPaymentModalOpen(false);
+    };
+    
+  
+    // if (!isOpen) return null;
 
   const [usageOptions, setUsageOptions] = useState([]); // Options for dropdown
   const [selectedUsage, setSelectedUsage] = useState(null);
@@ -37,9 +58,14 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
   const [selectedOption, setSelectedOption] = useState(""); // To store selected option value
   const [inputValue, setInputValue] = useState(""); // For the input field
   const [error, setError] = useState("");
+  const [selectedPremium, setSelectedPremium] = useState(null);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+  const openUserModal = () => setIsUserModalOpen(true);
+  const openPaymentModal = () => setIsPaymentModalOpen(true);
+  const closePaymentModal = () => setIsPaymentModalOpen(false);
+  const closeUserModal = () => setIsUserModalOpen(false);
   const [activeTab, setActiveTab] = useState("personal");
 
   const handleChange = (e) => {
@@ -53,7 +79,7 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
   };
   const handlepaymentformsRedirect = (premiumAmount) => {
     navigate("/momo-payment", {
-      state: { amount: premiumAmount }
+      state: { amount: premiumAmount },
     });
   };
 
@@ -103,6 +129,9 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
   const handleInputChange = (e) => {
     setInputValue(e.target.value); // Update the input field value
   };
+  const handleRedirect = () => {
+    navigate("/"); // Redirects to the home page
+  };
 
   return (
     <>
@@ -121,7 +150,7 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
           <div className="flex flex-col gap-1">
             <div className="text-white text-base md:text-2xl font-bold">
-              Moto Insurance
+              Moto Quote
             </div>
           </div>
         </div>
@@ -236,23 +265,32 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                   onClick={() => handlepaymentformsRedirect(quote.find((q) => q.CoverType === "3")?.Premium)}
+                    onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      openUserModal; // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
                   <div
-                    onClick={() => handlepaymentformsRedirect(quote.find((q) => q.CoverType === "2")?.Premium)}
+                    onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -260,7 +298,7 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
                         {quote.find((q) => q.CoverType === "2")?.Premium ||
@@ -269,18 +307,22 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={() => handlepaymentformsRedirect(quote.find((q) => q.CoverType === "1")?.Premium)}
+                    onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1")?.Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -308,12 +350,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -326,12 +367,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -342,12 +382,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -376,12 +415,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -394,12 +432,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -410,12 +447,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -445,12 +481,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -463,12 +498,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -479,12 +513,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -513,12 +546,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -531,12 +563,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -547,12 +578,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -579,12 +609,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -597,12 +626,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -613,12 +641,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -645,12 +672,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -663,12 +689,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -679,12 +704,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -711,12 +735,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -729,12 +752,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -745,12 +767,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -777,12 +798,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "3")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "3")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -795,12 +815,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "2")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "2")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -811,12 +830,11 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
                     <div className="flex items-center gap-1">
                       <span className="text-base font-semibold text-mojoprimarydark-text">
-                      {vehicleDetails.PurchaseCurrency || "GHS"}
+                        {vehicleDetails.PurchaseCurrency || "GHS"}
                       </span>
                       <span className="text-xl font-extrabold text-mojoprimarydark-text">
-                      {
-          quote.find((q) => q.CoverType === "1")?.Premium || "N/A"
-        }
+                        {quote.find((q) => q.CoverType === "1")?.Premium ||
+                          "N/A"}
                       </span>
                     </div>
                   </div>
@@ -826,14 +844,17 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
           </div>
 
           <div className="inline-flex items-center justify-center gap-2 px-6 py-4 relative flex-[0_0_auto] rounded-[14px]">
-            <button className="relative w-fit mt-[-1.00px] font-semibold text-mojoprimarydark-text text-lg text-center rounded-3xl  tracking-[-0.18px] leading-[27px] whitespace-nowrap px-4 py-2 cursor-pointer transition duration-300 hover:bg-black hover:text-white">
+            <button
+              onClick={handleRedirect}
+              className="relative w-fit mt-[-1.00px] font-semibold text-mojoprimarydark-text text-lg text-center rounded-3xl  tracking-[-0.18px] leading-[27px] whitespace-nowrap px-4 py-2 cursor-pointer transition duration-300 hover:bg-black hover:text-white"
+            >
               Buy later
             </button>
           </div>
 
           <div
             onClick={openModal}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 absolute top-[184px] ml-350 bg-[#212121] rounded-3xl shadow-elevated"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 absolute top-[184px] ml-350 bg-[#4500FF] rounded-3xl shadow-elevated"
           >
             <div className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-[#ffffff] text-sm text-center tracking-[-0.14px] leading-[14px] whitespace-nowrap cursor-pointer">
               Change Quote
@@ -1327,6 +1348,380 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
             </form>
           </div>
         </div>
+      )}
+
+      {isUserModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent bg-opacity-40 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl shadow-lg w-full max-w-4xl p-6  ">
+            <h2 className="text-center text-2xl font-semibold mb-4">
+              Motor Insurance Quote
+            </h2>
+
+            <div className="border border-gray-300 rounded-xl p-4">
+              <div className="bg-gray-100 px-4 py-2 rounded-md text-sm font-medium mb-4 w-fit">
+                Personal Details
+              </div>
+
+              <form className="space-y-4">
+                <div className="flex gap-4">
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      First Name<span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Hakeem"
+                      className="w-full border border-gray-300 rounded-md px-3 py-2"
+                    />
+                  </div>
+
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      Last Name<span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Adjei"
+                      className="w-full border border-gray-300 rounded-md px-3 py-2"
+                    />
+                  </div>
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      Other Name
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Adjei"
+                      className="w-full border border-gray-300 rounded-md px-3 py-2"
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-full">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Title <span className="text-red-500">*</span>
+                    </label>
+                    <select className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm">
+                      <option value="">Select Title</option>
+                      <option value="Mr">Mr</option>
+                      <option value="Mrs">Mrs</option>
+                      <option value="Miss">Miss</option>
+                      <option value="Dr">Dr</option>
+                    </select>
+                  </div>
+
+                  <div className="w-full">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Gender <span className="text-red-500">*</span>
+                    </label>
+                    <select className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm">
+                      <option value="">Select Gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+                  <div className="w-full">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Date of Birth <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1">
+                    Business or Occupation
+                  </label>
+                  <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                    <i className="fas fa-phone text-gray-400 mr-2" />
+                    <input
+                      type="text"
+                      placeholder="Occupation"
+                      className="w-full outline-none"
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      Primary Mobile<span className="text-red-500">*</span>
+                    </label>
+                    <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                      <i className="fas fa-phone text-gray-400 mr-2" />
+                      <input
+                        type="text"
+                        placeholder="054 531 2345"
+                        className="w-full outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      Secondary Mobile
+                    </label>
+                    <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                      <i className="fas fa-phone text-gray-400 mr-2" />
+                      <input
+                        type="text"
+                        placeholder="054 531 2345"
+                        className="w-full outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      Email<span className="text-red-500">*</span>
+                    </label>
+                    <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                      <i className="fas fa-envelope text-gray-400 mr-2" />
+                      <input
+                        type="email"
+                        placeholder="Godfred.Davidson@mojo-pay.com"
+                        className="w-full outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* <div className="flex gap-4">
+                <div className="w-full">
+                  <label className="block text-sm font-medium mb-1">
+                    Region of Residence<span className="text-red-500">*</span>
+                  </label>
+                  <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                    <i className="fas fa-phone text-gray-400 mr-2" />
+                    <input
+                      type="text"
+                      placeholder="054 531 2345"
+                      className="w-full outline-none"
+                    />
+                  </div>
+                </div>
+                <div className="w-full">
+                  <label className="block text-sm font-medium mb-1">
+                    City
+                  </label>
+                  <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                    <i className="fas fa-phone text-gray-400 mr-2" />
+                    <input
+                      type="text"
+                      placeholder="Eg: Accra"
+                      className="w-full outline-none"
+                    />
+                  </div>
+                </div>
+                <div className="w-full">
+                  <label className="block text-sm font-medium mb-1">
+                    Digital Address
+                  </label>
+                  <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                    <i className="fas fa-envelope text-gray-400 mr-2" />
+                    <input
+                      type="text"
+                      placeholder="GS-12434-54"
+                      className="w-full outline-none"
+                    />
+                  </div>
+                </div>
+
+                </div> */}
+                {/* <div className="flex gap-4">
+                <div className="w-full">
+                  <label className="block text-sm font-medium mb-1">
+                    Residential Address
+                  </label>
+                  <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                    <i className="fas fa-phone text-gray-400 mr-2" />
+                    <textarea
+                      type="text"
+                      placeholder="054 531 2345"
+                      className="w-full outline-none"
+                    />
+                  </div>
+                </div>
+                <div className="w-full">
+                  <label className="block text-sm font-medium mb-1">
+                    Postal Address
+                  </label>
+                  <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                    <i className="fas fa-phone text-gray-400 mr-2" />
+                    <textarea
+                      type="text"
+                      placeholder="Eg: Accra"
+                      className="w-full outline-none"
+                    />
+                  </div>
+                </div>
+               
+
+                </div> */}
+                <div className="flex gap-4">
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      Nationality
+                    </label>
+                    <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                      <i className="fas fa-phone text-gray-400 mr-2" />
+                      <input
+                        type="text"
+                        placeholder="054 531 2345"
+                        className="w-full outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      ID Type <span className="text-red-500">*</span>
+                    </label>
+                    <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                      <i className="fas fa-phone text-gray-400 mr-2" />
+                      <input
+                        type="text"
+                        placeholder="Eg: Accra"
+                        className="w-full outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div className="w-full">
+                    <label className="block text-sm font-medium mb-1">
+                      ID Number <span className="text-red-500">*</span>
+                    </label>
+                    <div className="flex items-center border border-gray-300 rounded-md px-3 py-2">
+                      <i className="fas fa-envelope text-gray-400 mr-2" />
+                      <input
+                        type="text"
+                        placeholder="GS-12434-54"
+                        className="w-full outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <hr className="my-4 border-t border-gray-300" />
+
+                <p className="text-sm text-gray-500">
+                  By proceeding, you agree to allow us to save your information
+                  to enable this purchase.
+                  <strong>
+                    A confirmation email will be sent to your email address.
+                  </strong>
+                </p>
+
+                <div className="flex flex-col gap-3 mt-6">
+                  <button
+                    onClick={() => {
+                      if (!selectedPremium) {
+                        alert("Please select a premium before continuing.");
+                        return;
+                      }
+                      setIsUserModalOpen(false);
+                      setIsPaymentModalOpen(true);
+                    }}
+                    type="button" // Prevent default form submit
+                    className="bg-indigo-700 text-white rounded-full py-3 text-center hover:bg-indigo-900 transition"
+                  >
+                    Confirm purchase
+                  </button>
+                  <button
+                    type="button"
+                    onClick={closeUserModal}
+                    className="border border-gray-300 text-gray-700 rounded-full py-3 text-center hover:bg-gray-100 transition"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+      {isPaymentModalOpen && (
+       <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent bg-opacity-40 backdrop-blur-sm">
+       <div className="bg-white rounded-xl shadow-lg w-[90%] max-w-md p-6">
+         <h2 className="text-lg font-semibold text-center mb-6">Choose payment method</h2>
+ 
+         {/* Momo Payment */}
+         <div
+           className={`flex items-center justify-between border p-4 rounded-xl mb-4 cursor-pointer transition-all ${
+             selectedPayment === 'momo'
+               ? 'border-[#5700FF] bg-[#F3EFFF]'
+               : 'border-gray-200'
+           }`}
+           onClick={() => handleSelect('momo')}
+         >
+           <div className="flex items-center gap-4">
+             <img src={logo} alt="Mojopay" className="w-10 h-10" />
+             <div>
+               <h3 className="font-semibold">Momo Payment</h3>
+               <p className="text-sm text-gray-500">Pay with mobile money</p>
+             </div>
+           </div>
+           <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+             selectedPayment === 'momo' ? 'border-[#5700FF]' : 'border-gray-300'
+           }`}>
+             {selectedPayment === 'momo' && (
+               <div className="w-2.5 h-2.5 rounded-full bg-[#5700FF]" />
+             )}
+           </div>
+         </div>
+ 
+         {/* Card Payment */}
+         <div
+           className={`flex items-center justify-between border p-4 rounded-xl mb-6 cursor-pointer transition-all ${
+             selectedPayment === 'card'
+               ? 'border-[#5700FF] bg-[#F3EFFF]'
+               : 'border-gray-200'
+           }`}
+           onClick={() => handleSelect('card')}
+         >
+           <div className="flex items-center gap-4">
+             <img src={zinit} alt="Card" className="w-10 h-10" /><br></br>
+             <div>
+               <h3 className="font-semibold">Card Payment</h3>
+               <p className="text-sm text-gray-500">Pay with Card</p>
+             </div>
+           </div>
+           <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+             selectedPayment === 'card' ? 'border-[#5700FF]' : 'border-gray-300'
+           }`}>
+             {selectedPayment === 'card' && (
+               <div className="w-2.5 h-2.5 rounded-full bg-[#5700FF]" />
+             )}
+           </div>
+         </div>
+ 
+         <p className="text-xs text-center text-gray-400 mb-4">
+           By proceeding, you agree to our privacy policy
+         </p>
+ 
+         <button
+           disabled={!selectedPayment}
+           onClick={() => {
+            if (!selectedPremium) {
+              alert("Please select a premium before continuing.");
+              return;
+            }
+            handlepaymentformsRedirect(selectedPremium);
+          }}
+           className={`w-full py-2 rounded-xl text-white font-semibold transition ${
+             selectedPayment
+               ? 'bg-[#5700FF] hover:bg-[#4800d9]'
+               : 'bg-gray-300 cursor-not-allowed'
+           }`}
+         >
+           Continue to pay
+         </button>
+ 
+         <button
+           onClick={onClose}
+           className="w-full mt-3 py-2 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 transition"
+         >
+           Cancel
+         </button>
+       </div>
+     </div>
       )}
     </>
   );
