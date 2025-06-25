@@ -51,8 +51,8 @@ const Documents = () => {
     return (
         <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
             <CustomerPortalHeader />
+            <Navigation activeTab="documents" />
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                <Navigation activeTab="documents" />
                 <div className="mt-8 p-4 border border-[#F4F4F4] bg-[#FFFFFF] rounded-lg">
                     <div className="flex justify-between items-center mb-6">
                         <h2 className="sm:text-lg font-bold leading-[120%] -tracking-[1.5%] text-base">

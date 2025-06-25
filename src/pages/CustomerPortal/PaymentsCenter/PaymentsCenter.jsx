@@ -121,9 +121,9 @@ const PaymentsCenter = () => {
     return (
         <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
             <CustomerPortalHeader />
+            <Navigation activeTab="payments" />
 
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                <Navigation activeTab="payments" />
                 {/* Payments */}
                 <div className="border border-[#F4F4F4] mt-8 p-4 rounded-lg">
                     <div className="flex justify-between items-center mb-6 pt-2 pb-2">

@@ -21,6 +21,7 @@ import ClaimsCenter from "./pages/CustomerPortal/Claims/ClaimsCenter";
 import Home from "./pages/CustomerPortal/Home/Home";
 import PaymentsCenter from "./pages/CustomerPortal/PaymentsCenter/PaymentsCenter";
 import Documents from "./pages/CustomerPortal/DocumentsPage/Documents";
+import Settings from "./pages/CustomerPortal/Settings";
 
 function App() {
     return (
@@ -40,6 +41,7 @@ function App() {
                 <Route path="/otp-confirmation" element={<OTPConfirmation />} />
                 <Route path="/payment-checkout" element={<PaymentCheckOut />} />
                 <Route path="/payment-message" element={<PaymentMessage />} />
+                <Route path="/settings" element={<Settings />} />
                 {/* <Route path="/home" element={<Home />} /> */}
 
                 {/* try new get quote */}

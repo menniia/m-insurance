@@ -102,7 +102,7 @@ const CustomerPortalHeader = () => {
                 />
             )}
 
-            {isProfileDropdownOpen && (
+            {/* {isProfileDropdownOpen && (
                 <motion.div
                     className="fixed inset-0 bg-black/50 z-40"
                     initial={{ opacity: 0 }}
@@ -110,10 +110,10 @@ const CustomerPortalHeader = () => {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
                 />
-            )}
+            )} */}
             <header className="bg-[#F7F7F7]">
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex justify-between items-center h-16">
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                    <div className="flex justify-between items-center">
                         <Link to="/" className="flex items-center">
                             <img
                                 src="/images/mojoLogo.svg"
@@ -150,9 +150,9 @@ const CustomerPortalHeader = () => {
                                     onClick={handleProfileClick}
                                     className="bg-[#FFFFFF] flex items-center p-[6px] rounded-lg cursor-pointer"
                                 >
-                                    <button className="bg-[#FBFDFE] p-2 rounded-full">
+                                    <div className="bg-[#FBFDFE] p-2 rounded-full">
                                         <UserCircle size={16} />
-                                    </button>
+                                    </div>
                                     <div className="flex items-center ml-2">
                                         <span className="font-medium text-[#212121] mr-2">
                                             Menniia Donatus
