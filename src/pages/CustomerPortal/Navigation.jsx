@@ -45,8 +45,8 @@ const Navigation = ({ activeTab }) => {
 
     return (
         <>
-            <div className="relative px-4 sm:px-6 lg:px-8 pt-4 bg-[#FCFDFF] border-b border-[#EFEDE9]">
-                <div className="container mx-auto flex flex-col md:flex-row md:justify-between">
+            <div className="relative px-4 sm:px-6 lg:px-8 pt-[14px] bg-[#FCFDFF] border-b border-[#EFEDE9]">
+                <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:justify-between">
                     {/* Navigation Items */}
                     <div className="flex flex-col gap-1 md:flex-row">
                         {navItems.map((item, index) => {
@@ -58,40 +58,40 @@ const Navigation = ({ activeTab }) => {
                                 <Link
                                     key={item.id}
                                     to={item.path}
-                                    className={`flex items-center gap-3 px-6 py-4 transition-colors duration-200 last:border-none
+                                    className={`flex items-center gap-3 px-6 py-3 transition-colors duration-200
                                         ${
                                             isActive
                                                 ? "bg-[#E0E7FF] border-b-2 border-[#4500FF] text-[#4500FF]"
-                                                : "bg-[#F7F7F7] hover:bg-gray-50 text-gray-600"
+                                                : "bg-[#F7F7F7] text-gray-600"
                                         }
-                                        ${isFirst ? "lg:rounded-tl-[12px]" : ""}
-                                        ${isLast ? "lg:rounded-tr-[12px]" : ""}
+                                        ${isFirst ? "lg:rounded-tl-xl" : ""}
+                                        ${isLast ? "lg:rounded-tr-xl" : ""}
                                     `}
                                 >
                                     <div
-                                        className={`flex justify-center items-center p-2 mr-3 rounded-full ${
+                                        className={`flex justify-center items-center p-2 rounded-full ${
                                             isActive
                                                 ? "bg-[#FFFFFF] text-[#4500FF]"
-                                                : "bg-[#E2E8F0] text-gray-600"
+                                                : "bg-[#E2E8F0] text-[#212121]"
                                         }`}
                                     >
                                         {item.icon}
                                     </div>
                                     <div className="flex flex-col">
                                         <span
-                                            className={`text-sm font-semibold mb-[6px] ${
+                                            className={`text-sm font-semibold leading-[100%] -tracking-[1%] mb-[6px] ${
                                                 isActive
                                                     ? "text-[#4500FF]"
-                                                    : "text-gray-700"
+                                                    : "text-[#94A3B8]"
                                             }`}
                                         >
                                             {item.title}
                                         </span>
                                         <span
-                                            className={`text-xs ${
+                                            className={`text-xs leading-[140%] tracking-[1%] ${
                                                 isActive
-                                                    ? "text-[#4500FF]/80"
-                                                    : "text-gray-400"
+                                                    ? "text-[#4500FF]"
+                                                    : "text-[#94A3B8]"
                                             }`}
                                         >
                                             {item.subtitle}
