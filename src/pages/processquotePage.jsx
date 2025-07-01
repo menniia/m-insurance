@@ -150,7 +150,7 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
           <div className="flex flex-col gap-1">
             <div className="text-white text-base md:text-2xl font-bold">
-              Moto Quote
+              Motor Quote
             </div>
           </div>
         </div>
@@ -269,7 +269,7 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                       setSelectedPremium(
                         quote.find((q) => q.CoverType === "3").Premium
                       ); // save Premium
-                      openUserModal; // open modal
+                      setIsUserModalOpen(true); // open modal
                     }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
@@ -344,7 +344,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                    onClick={handlepaymentformsRedirect}
+                    onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
@@ -359,7 +364,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -376,7 +386,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
@@ -409,7 +424,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
@@ -424,7 +444,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                    onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -441,7 +466,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
@@ -475,7 +505,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
@@ -490,7 +525,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                    onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -507,7 +547,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
@@ -540,7 +585,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
@@ -555,7 +605,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -572,7 +627,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
@@ -603,7 +663,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                    onClick={handlepaymentformsRedirect}
+                    onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
@@ -618,7 +683,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -635,7 +705,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
@@ -666,7 +741,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
@@ -681,7 +761,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -698,7 +783,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                    onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
@@ -729,7 +819,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
@@ -744,7 +839,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -761,7 +861,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
@@ -792,7 +897,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
 
                 <div className="flex flex-col gap-3 w-full">
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "3").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">THIRD PARTY</span>
@@ -807,7 +917,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "2").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">
@@ -824,7 +939,12 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
                     </div>
                   </div>
                   <div
-                    onClick={handlepaymentformsRedirect}
+                     onClick={() => {
+                      setSelectedPremium(
+                        quote.find((q) => q.CoverType === "1").Premium
+                      ); // save Premium
+                      setIsUserModalOpen(true); // open modal
+                    }}
                     className="flex justify-between px-6 py-4 bg-white rounded-lg shadow-elevated cursor-pointer"
                   >
                     <span className="text-xs text-gray-600">COMPREHENSIVE</span>
@@ -1638,90 +1758,100 @@ const ProcessQuote = ({ active, disabled, mixed, size }) => {
         </div>
       )}
       {isPaymentModalOpen && (
-       <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent bg-opacity-40 backdrop-blur-sm">
-       <div className="bg-white rounded-xl shadow-lg w-[90%] max-w-md p-6">
-         <h2 className="text-lg font-semibold text-center mb-6">Choose payment method</h2>
- 
-         {/* Momo Payment */}
-         <div
-           className={`flex items-center justify-between border p-4 rounded-xl mb-4 cursor-pointer transition-all ${
-             selectedPayment === 'momo'
-               ? 'border-[#5700FF] bg-[#F3EFFF]'
-               : 'border-gray-200'
-           }`}
-           onClick={() => handleSelect('momo')}
-         >
-           <div className="flex items-center gap-4">
-             <img src={logo} alt="Mojopay" className="w-10 h-10" />
-             <div>
-               <h3 className="font-semibold">Momo Payment</h3>
-               <p className="text-sm text-gray-500">Pay with mobile money</p>
-             </div>
+     <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent bg-opacity-40 backdrop-blur-sm">
+     <div className="bg-white rounded-xl shadow-lg w-[90%] max-w-md p-6">
+       <h2 className="text-lg font-semibold text-center mb-6">Choose payment method</h2>
+   
+       {/* Momo Payment */}
+       <div
+         className={`flex items-center justify-between border p-4 rounded-xl mb-4 cursor-pointer transition-all ${
+           selectedPayment === 'momo'
+             ? 'border-[#5700FF] bg-[#F3EFFF]'
+             : 'border-gray-200'
+         }`}
+         onClick={() => handleSelect('momo')}
+       >
+         <div className="flex items-center gap-4">
+           <img src={logo} alt="Mojopay" className="w-10 h-10" />
+           <div>
+             <h3 className="font-semibold">Momo Payment</h3>
+             <p className="text-sm text-gray-500">Pay with mobile money</p>
            </div>
-           <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+         </div>
+         <div
+           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
              selectedPayment === 'momo' ? 'border-[#5700FF]' : 'border-gray-300'
-           }`}>
-             {selectedPayment === 'momo' && (
-               <div className="w-2.5 h-2.5 rounded-full bg-[#5700FF]" />
-             )}
-           </div>
-         </div>
- 
-         {/* Card Payment */}
-         <div
-           className={`flex items-center justify-between border p-4 rounded-xl mb-6 cursor-pointer transition-all ${
-             selectedPayment === 'card'
-               ? 'border-[#5700FF] bg-[#F3EFFF]'
-               : 'border-gray-200'
            }`}
-           onClick={() => handleSelect('card')}
          >
-           <div className="flex items-center gap-4">
-             <img src={zinit} alt="Card" className="w-10 h-10" /><br></br>
-             <div>
-               <h3 className="font-semibold">Card Payment</h3>
-               <p className="text-sm text-gray-500">Pay with Card</p>
-             </div>
-           </div>
-           <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-             selectedPayment === 'card' ? 'border-[#5700FF]' : 'border-gray-300'
-           }`}>
-             {selectedPayment === 'card' && (
-               <div className="w-2.5 h-2.5 rounded-full bg-[#5700FF]" />
-             )}
+           {selectedPayment === 'momo' && (
+             <div className="w-2.5 h-2.5 rounded-full bg-[#5700FF]" />
+           )}
+         </div>
+       </div>
+   
+       {/* Card Payment */}
+       <div
+         className={`flex items-center justify-between border p-4 rounded-xl mb-6 cursor-pointer transition-all ${
+           selectedPayment === 'card'
+             ? 'border-[#5700FF] bg-[#F3EFFF]'
+             : 'border-gray-200'
+         }`}
+         onClick={() => handleSelect('card')}
+       >
+         <div className="flex items-center gap-4">
+           <img src={zinit} alt="Card" className="w-10 h-10" />
+           <div>
+             <h3 className="font-semibold">Card Payment</h3>
+             <p className="text-sm text-gray-500">Pay with Card</p>
            </div>
          </div>
- 
-         <p className="text-xs text-center text-gray-400 mb-4">
-           By proceeding, you agree to our privacy policy
-         </p>
- 
-         <button
-           disabled={!selectedPayment}
-           onClick={() => {
-            if (!selectedPremium) {
-              alert("Please select a premium before continuing.");
-              return;
-            }
-            handlepaymentformsRedirect(selectedPremium);
-          }}
-           className={`w-full py-2 rounded-xl text-white font-semibold transition ${
-             selectedPayment
-               ? 'bg-[#5700FF] hover:bg-[#4800d9]'
-               : 'bg-gray-300 cursor-not-allowed'
+         <div
+           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+             selectedPayment === 'card' ? 'border-[#5700FF]' : 'border-gray-300'
            }`}
+         >
+           {selectedPayment === 'card' && (
+             <div className="w-2.5 h-2.5 rounded-full bg-[#5700FF]" />
+           )}
+         </div>
+       </div>
+   
+       <p className="text-xs text-center text-gray-400 mb-4">
+         By proceeding, you agree to our privacy policy
+       </p>
+   
+       {/* Show this button ONLY when a payment is selected */}
+       {selectedPayment && (
+         <button
+           onClick={() => {
+             if (!selectedPremium) {
+               alert('Please select a premium before continuing.');
+               return;
+             }
+   
+             if (selectedPayment === 'card') {
+               // Redirect to card payment page
+               window.location.href = '/card-payment'; // <-- replace with your real card payment route
+             } else if (selectedPayment === 'momo') {
+               // Proceed with momo payment
+               handlepaymentformsRedirect(selectedPremium);
+             }
+           }}
+           className="w-full py-2 rounded-xl text-white font-semibold transition bg-[#5700FF] hover:bg-[#4800d9]"
          >
            Continue to pay
          </button>
- 
-         <button
-           onClick={onClose}
-           className="w-full mt-3 py-2 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 transition"
-         >
-           Cancel
-         </button>
-       </div>
+       )}
+   
+       <button
+         onClick={onClose}
+         className="w-full mt-3 py-2 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 transition"
+       >
+         Cancel
+       </button>
      </div>
+   </div>
+   
       )}
     </>
   );

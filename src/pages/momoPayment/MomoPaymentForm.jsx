@@ -20,15 +20,36 @@ const MomoPaymentForm = () => {
     setIsFormComplete(network && phoneNumber && name && amount);
   }, [network, phoneNumber, name, amount]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isFormComplete) return;
-
-    // Redirect to Get OTP Page with all form data
-    navigate("/otp-confirmation", {
-      state: { network, phoneNumber, name, amount },
-    });
+  
+    setShowPopup(true);
+    setPopupMessage("Generating OTP...");
+  
+    try {
+      const response = await axios.post("https://asiac.mojo-pay.com/v1/generateotp", JSON.stringify(phoneNumber), {
+        headers: {
+           "Content-Type": "application/json"
+        }
+      });
+  
+      if (response.status === 200) {
+        setShowPopup(false);
+        // Redirect to OTP confirmation page with form data
+        navigate("/otp-confirmation", {
+          state: { network, phoneNumber, name, amount },
+        });
+      } else {
+        alert("Failed to generate OTP. Please try again.");
+        setShowPopup(false);
+      }
+    } catch (error) {
+      alert("Error generating OTP. Please check your network.");
+      setShowPopup(false);
+    }
   };
+  
 
   return (
     <div className="min-height-screen bg-[#FBFDFE] py-10 px-4 sm:px-6 lg:px[150px]">
@@ -174,9 +195,9 @@ const MomoPaymentForm = () => {
                 <button
                   type="submit"
                   disabled={!isFormComplete}
-                  className={`w-full text-[#94A3B8] rounded-full py-4 px-14 text-sm font-medium transition-colors leading-[14px] ${
+                  className={`w-full text-[#ffffff] rounded-full py-4 px-14 text-sm font-medium transition-colors leading-[14px] ${
                     isFormComplete
-                      ? "bg-black hover:bg-gray-800 cursor-pointer"
+                      ? "bg-[#5700FF] hover:bg-[#5700FF] cursor-pointer"
                       : "bg-[#E2E8F0] cursor-not-allowed"
                   }`}
                 >
@@ -186,7 +207,7 @@ const MomoPaymentForm = () => {
             </form>
             {/* Popup Modal */}
             {showPopup && (
-              <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+              <div className="fixed inset-0 flex items-center justify-center bg-opacity-50 z-50">
                 <div className="bg-white p-6 rounded-xl shadow-md text-center max-w-sm w-full">
                   <p className="text-lg font-semibold">{popupMessage}</p>
                   <div className="mt-4 mx-auto w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>

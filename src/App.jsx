@@ -9,9 +9,10 @@ import ChangePass from "./pages/changepassword";
 import CheckPolicy from "./pages/CheckPolicy";
 import ProcessQuote from "./pages/processquotePage";
 import MomoPaymentForm from "./pages/momoPayment/MomoPaymentForm";
-import OTPConfirmation from "./pages/momoPayment/OtpConfirmation";
+import OTPConfirmation from "./pages/momoPayment/OTPConfirmation";
 import PaymentCheckOut from "./pages/momoPayment/PaymentCheckOut";
 import PaymentMessage from "./pages/momoPayment/PaymentMessage";
+import PaymentError from "./pages/momoPayment/PaymentError";
 // import Home from "./pages/homepage";
 import Error from "./pages/404";
 import QuotePage from "./pages/GetAQuote/QuotePage";
@@ -40,6 +41,7 @@ function App() {
                 <Route path="/otp-confirmation" element={<OTPConfirmation />} />
                 <Route path="/payment-checkout" element={<PaymentCheckOut />} />
                 <Route path="/payment-message" element={<PaymentMessage />} />
+                <Route path="/payment-error" element={<PaymentError />} />
                 {/* <Route path="/home" element={<Home />} /> */}
 
                 {/* try new get quote */}

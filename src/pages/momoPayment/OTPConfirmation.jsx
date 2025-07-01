@@ -1,161 +1,186 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
+import axios from "axios";
 
 const OTPConfirmation = () => {
-    const location = useLocation();
-    const navigate = useNavigate();
-    const data = location.state;
+  const location = useLocation();
+  const navigate = useNavigate();
+  const data = location.state;
+
+  const [otp, setOtp] = useState("");
+  const [amount, setMoney] = useState(data?.amount || "");
+  const [isFormComplete, setIsFormComplete] = useState(false);
+  const [isTimerRunning, setIsTimerRunning] = useState(true);
+  const [timer, setTimer] = useState(60);
+  const [showPopup, setShowPopup] = useState(false);
+  const [popupMessage, setPopupMessage] = useState("Sending payment prompt...");
+  const phoneNumber = data?.phoneNumber || "";
+
+  useEffect(() => {
+    setIsFormComplete(otp && amount);
+  }, [otp, amount]);
+
+  useEffect(() => {
+    if (isTimerRunning && timer > 0) {
+      const countdown = setTimeout(() => setTimer(timer - 1), 1000);
+      return () => clearTimeout(countdown);
+    }
+  }, [isTimerRunning, timer]);
+
+  const formatTime = (seconds) => {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
   
-    useEffect(() => {
-      const initiatePayment = async () => {
-        try {
-          const response = await fetch("https://asiac.mojo-pay.com/v1/integrations/createpayment", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
+    if (!otp || !amount) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+  
+    setShowPopup(true);
+    setPopupMessage("Verifying OTP...");
+  
+    try {
+      const verifyRes = await axios.post(
+        "https://asiac.mojo-pay.com/v1/verifyotp",
+        { phoneNumber, otp },
+        { headers: { "Content-Type": "application/json" } }
+      );
+  
+      console.log("✅ OTP Verify Response:", verifyRes.data);
+  
+      const isVerified =
+        verifyRes.status === 200 &&
+        typeof verifyRes.data === "string" &&
+        verifyRes.data.toLowerCase().includes("otp verified");
+  
+      if (isVerified) {
+        setPopupMessage("Pushing payment prompt...");
+  
+        const orderId = Math.floor(Math.random() * 1000000) + 1;
+  
+        const createRes = await axios.post(
+          "https://asiac.mojo-pay.com/v1/integrations/createpayment",
+          {
+            name: data.name || "No Name",
+            mobile: data.phoneNumber,
+            email: data.email || "no-email@example.com",
+            FeeTypeCode: "",
+            amount: data.amount,
+            mobile_network: data.network,
+            order_id: orderId,
+            order_desc: "Payment",
+          },
+          { headers: { "Content-Type": "application/json" } }
+        );
+  
+        console.log("✅ Payment Creation Response:", createRes.data);
+  
+        if (createRes.status === 200) {
+          setShowPopup(false);
+          navigate("/payment-checkout", {
+            state: { ...data, otp, amount, orderId },
           });
-  
-          const result = await response.json();
-  
-          if (result.paymentId) {
-            navigate("/confirmpayment", {
-              state: {
-                paymentId: result.paymentId,
-                ...data,
-              },
-            });
-          } else {
-            alert("Failed to initiate payment");
-          }
-        } catch (error) {
-          console.error("Error creating payment:", error);
-          alert("Network error");
+        } else {
+          alert("Failed to initiate payment.");
+          setShowPopup(false);
         }
-      };
-  
-      if (data) {
-        initiatePayment();
+      } else {
+        alert("Invalid OTP. Please try again.");
+        setShowPopup(false);
       }
-    }, [data, navigate]);
-    return (
-        <div className="min-height-screen bg-[#FBFDFE] py-10 px-4 sm:px-6 lg:px[150px]">
-            <div className="max-w-[1140px] mx-auto">
-                {/* Header */}
-                <header className="grid grid-rows-2 gap-2">
-                    <h3 className="text-2xl font-bold text-center tracking-[-0.36px] leading-[28.8px] whitespace-nowrap">
-                        Momo Payment
-                    </h3>
-                    <p className="text-xs font-medium text-center tracking-[-0.12px] leading-[16.8px]">
-                        Payment
-                    </p>
-                </header>
+    } catch (error) {
+      console.error("❌ OTP/Payment Error:", error.response?.data || error.message);
+      alert("Error verifying OTP or processing payment.");
+      setShowPopup(false);
+    }
+  };
+  
 
-                {/* Container */}
-                <div className="bg-white text-center rounded-2xl border border-[#F5F5F3] shadow-lg p-6 md:p-8">
-                    <span className="text-[#ADB9C8] text-sm p-2 rounded-sm bg-[#FAFAFA]">
-                        Policy Renewal
-                    </span>
+  const handleCancel = (e) => {
+    e.preventDefault();
+    navigate("/payment-cancelled");
+  };
 
-                    <div className="max-w-[494px] mx-auto space-y-6 rounded-2xl mt-4 border border-[#F5F5F3] shadow-lg p-[16px]">
-                        {/* Form */}
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                            {/* OTP */}
-                            <div className="space-y-2">
-                                <label
-                                    htmlFor="phoneNumber"
-                                    className="block text-sm text-left font-medium text-[#212121]"
-                                >
-                                    Enter OTP sent to {phoneNumber}{" "}
-                                    <span className="text-[#F04438]">*</span>
-                                </label>
-                                <div className="relative">
-                                    <div className="absolute right-5 top-1/2 transform -translate-y-1/2">
-                                        {isTimerRunning && timer > 0 && (
-                                            <span>{formatTime(timer)}</span>
-                                        )}
-                                    </div>
-                                    <input
-                                        type="text"
-                                        name="otp"
-                                        id="otp"
-                                        value={otp}
-                                        onChange={(e) => setOtp(e.target.value)}
-                                        placeholder="Enter OTP"
-                                        className="block w-full text-[#212121] text-[16px] pl-12 pr-4 py-3 text-base border border-[#E6EAF2] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 rounded-lg"
-                                    />
-                                </div>
-                            </div>
+  return (
+    <div className="min-height-screen bg-[#FBFDFE] py-10 px-4 sm:px-6 lg:px-[150px]">
+      <div className="max-w-[1140px] mx-auto">
+        <h3 className="text-2xl font-bold text-center">Momo Payment</h3>
+        <p className="text-xs font-medium text-center">OTP Confirmation</p>
 
-                            <hr className="text-[#F8F8F8]" />
-
-                            {/* Amount */}
-                            <div className="space-y-2">
-                                <label
-                                    htmlFor="amount"
-                                    className="block text-sm text-left font-medium text-[#212121]"
-                                >
-                                    Amount{" "}
-                                    <span className="text-[#F04438]">*</span>
-                                </label>
-                                <div className="relative">
-                                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
-                                        <img
-                                            src="./images/Text.svg"
-                                            alt="Amount Icon"
-                                            className="w-9 h-6 text-[#212121]"
-                                        />
-                                    </div>
-                                    <input
-                                        type="number"
-                                        name="amount"
-                                        id="amount"
-                                        value={amount}
-                                        onChange={(e) =>
-                                            setMoney(e.target.value)
-                                        }
-                                        placeholder=""
-                                        className="block w-full pl-16 pr-4 py-3 text-base border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 rounded-lg"
-                                    />
-                                </div>
-                            </div>
-
-                            {/* Submit and cancel transaction */}
-                            <div className="grid grid-rows-2 gap-3">
-                                <div className="py-10 px-4">
-                                    <button
-                                        type="submit"
-                                        disabled={!isFormComplete}
-                                        className={`w-full text-[#94A3B8] rounded-full py-4 px-14 text-sm font-medium transition-colors leading-[14px] cursor-pointer ${isFormComplete
-                                            ? "bg-black hover:bg-gray-800"
-                                            : "bg-[#E2E8F0] cursor-not-allowed"
-                                            }`}
-                                    >
-                                        Submit
-                                    </button>
-                                </div>
-                                <div className="py-4 px-6">
-                                    <button
-                                        type="submit"
-                                        onClick={handleCancel}
-                                        className="text-[#94A3B8] leading-[21px] font-semibold hover:text-[#4500FF] cursor-pointer"
-                                    >
-                                        {" "}
-                                        Cancel transaction
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+        <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 mt-4">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <label htmlFor="otp" className="block text-sm font-medium text-left">
+                Enter OTP sent to {phoneNumber} <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                name="otp"
+                id="otp"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+                className="w-full p-3 border rounded-lg"
+                placeholder="Enter OTP"
+              />
+              {isTimerRunning && timer > 0 && <span>{formatTime(timer)}</span>}
             </div>
-            <div className="mt-10 text-center text-[#94A3B8] text-sm leading-[14px]">
-                <p>
-                    Powered by &copy; {new Date().getFullYear()} Cross-Switch
-                    Ghana
-                </p>
+
+            <div className="space-y-2">
+              <label htmlFor="amount" className="block text-sm font-medium text-left">
+                Amount <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="number"
+                name="amount"
+                id="amount"
+                value={amount}
+                onChange={(e) => setMoney(e.target.value)}
+                className="w-full p-3 border rounded-lg"
+                placeholder="0.00"
+              />
             </div>
+
+            <div className="grid grid-rows-2 gap-3">
+              <button
+                type="submit"
+                disabled={!isFormComplete}
+                className={`w-full text-white rounded-full py-4 text-sm font-medium ${
+                  isFormComplete ? "bg-[#4500FF]" : "bg-[#E2E8F0] cursor-not-allowed"
+                }`}
+              >
+                Submit
+              </button>
+              <button
+                type="button"
+                onClick={handleCancel}
+                className="text-[#94A3B8] font-semibold hover:text-[#4500FF]"
+              >
+                Cancel transaction
+              </button>
+            </div>
+          </form>
         </div>
-    );
+      </div>
+
+      {showPopup && (
+        <div className="fixed inset-0 flex items-center justify-center bg-opacity-50 z-50">
+          <div className="bg-white p-6 rounded-xl shadow-md text-center max-w-sm w-full">
+            <p className="text-lg font-semibold">{popupMessage}</p>
+            <div className="mt-4 mx-auto w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+          </div>
+        </div>
+      )}
+
+      <div className="mt-10 text-center text-[#94A3B8] text-sm">
+        <p>Powered by &copy; {new Date().getFullYear()} Mojo Payment Limited</p>
+      </div>
+    </div>
+  );
 };
 
 export default OTPConfirmation;

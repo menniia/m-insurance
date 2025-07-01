@@ -57,17 +57,20 @@ const PaymentMessage = () => {
                     </section>
 
                     <div className="text-center mt-6">
-                        <button className="px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-black text-[#FFFFFF] rounded-full hover:bg-gray-800 cursor-pointer">
+                        <button className="px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-[#4500FF] text-[#FFFFFF] rounded-full hover:bg-[#4500FF] cursor-pointer">
+                            Download Sticker
+                        </button>
+
+                    </div>
+                        <button className="px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold text-[#000000] hover:text-[#4500FF] cursor-pointer">
                             Go to dashboard
                         </button>
-                    </div>
                 </div>
             </div>
 
             <div className="mt-10 text-center text-[#94A3B8] text-sm sm:text-base leading-[14px]">
                 <p>
-                    Powered by &copy; {new Date().getFullYear()} Cross-Switch
-                    Ghana
+                    Powered by &copy; {new Date().getFullYear()} Mojo Payment Limited
                 </p>
             </div>
         </div>
