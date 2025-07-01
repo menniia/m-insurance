@@ -4,8 +4,8 @@ import Navigation from "../Navigation";
 import CustomerPortalFooter from "../CustomerPortalFooter";
 import EmptyHomeState from "./EmptyHomeState";
 import { useState } from "react";
-import MotorInsurancePopUp from "./MotorInsurancePopUp";
 import { Link } from "react-router";
+import MotorInsuranceModal from "../../../modals/MotorInsuranceModal";
 
 const Home = () => {
     const [isMotorInsuranceOpen, setIsMotorInsuranceOpen] = useState(false);
@@ -50,9 +50,8 @@ const Home = () => {
         <>
             <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
                 <CustomerPortalHeader />
+                <Navigation activeTab="home" />
                 <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                    <Navigation activeTab="home" />
-
                     <div className="mt-8">
                         <div className="flex flex-col gap-4">
                             <div className="flex justify-between items-center">
@@ -266,7 +265,7 @@ const Home = () => {
                                                                             policy.expiryDate
                                                                         }
                                                                     </td>
-                                                                    <td className="whitespace-nowrap text-xs font-semibold text-[#212121]">
+                                                                    <td className="whitespace-nowrap text-[10px] font-semibold text-[#212121]">
                                                                         <button className="px-6 py-3 border border-[#212121] rounded-3xl cursor-pointer leading-[100%] tracking-[1%]">
                                                                             VIEW
                                                                         </button>
@@ -287,7 +286,7 @@ const Home = () => {
                 <CustomerPortalFooter />
             </div>
 
-            <MotorInsurancePopUp
+            <MotorInsuranceModal
                 isOpen={isMotorInsuranceOpen}
                 onClose={() => setIsMotorInsuranceOpen(false)}
             />

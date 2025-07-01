@@ -52,9 +52,9 @@ const ClaimsCenter = () => {
     return (
         <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
             <CustomerPortalHeader />
+            <Navigation activeTab="claims" />
 
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                <Navigation activeTab="claims" />
                 <div className="border border-[#F4F4F4] p-6 mt-8 rounded-lg">
                     <div className="mt-4">
                         <StatusCard

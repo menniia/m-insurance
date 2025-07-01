@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { CaretDown, XCircle } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "framer-motion";
-import RenewPolicyPopup from "./RenewPolicyPopup";
+import RenewPolicyModal from "./RenewPolicyModal";
 
-const MotorInsurancePopUp = ({ isOpen, onClose }) => {
+const MotorInsuranceModal = ({ isOpen, onClose }) => {
     const [showActions, setShowActions] = useState(false);
     const [selectedVehicle, setSelectedVehicle] = useState("GX-1923-24");
     const [isRenewPopupOpen, setIsRenewPopupOpen] = useState(false);
 
-    // Mock data
     const vehicles = [
         { number: "GX-1923-24", expiryDate: "12/12/2023" }, // Expired
         { number: "GH-5678-90", expiryDate: "12/12/2025" }, // Active
@@ -16,7 +15,6 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
 
     const currentVehicle = vehicles.find((v) => v.number === selectedVehicle);
 
-    // Check if date is expired
     const isExpired = (dateString) => {
         const [day, month, year] = dateString.split("/").map(Number);
         const expiryDate = new Date(year, month - 1, day);
@@ -32,21 +30,23 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = "hidden";
+
+            // Automatically show actions if expired
+            const vehicle = vehicles.find((v) => v.number === selectedVehicle);
+            if (vehicle && isExpired(vehicle.expiryDate)) {
+                setShowActions(true);
+            } else {
+                setShowActions(false);
+            }
         } else {
             document.body.style.overflow = "auto";
-            setShowActions(false); // Reset actions when popup closes
+            setShowActions(false);
         }
 
         return () => {
             document.body.style.overflow = "auto";
         };
-    }, [isOpen]);
-
-    const handleDateClick = () => {
-        if (expired) {
-            setShowActions(!showActions);
-        }
-    };
+    }, [isOpen, selectedVehicle]);
 
     const handleRenewClick = () => {
         setIsRenewPopupOpen(true);
@@ -102,13 +102,13 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
                                 <span className="text-red-500">*</span>
                             </h3>
 
+                            {/* Vehicle Selector */}
                             <div className="relative mb-6">
                                 <select
                                     value={selectedVehicle}
-                                    onChange={(e) => {
-                                        setSelectedVehicle(e.target.value);
-                                        setShowActions(false); // Reset actions when vehicle changes
-                                    }}
+                                    onChange={(e) =>
+                                        setSelectedVehicle(e.target.value)
+                                    }
                                     className="w-full bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg px-4 py-3 pr-10 text-sm text-[#212121] focus:outline-none focus:ring-2 focus:ring-[#4500FF] focus:border-transparent transition-all appearance-none cursor-pointer"
                                 >
                                     {vehicles.map((vehicle) => (
@@ -126,25 +126,19 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
                                 />
                             </div>
 
+                            {/* Expiry Info */}
                             <div className="mb-8">
                                 <p className="text-sm text-[#667085] font-medium">
                                     Current Expiry Date is{" "}
-                                    <motion.span
+                                    <span
                                         className={`${
                                             expired
-                                                ? "text-[#E11D48] font-semibold cursor-pointer hover:text-red-600"
+                                                ? "text-[#E11D48] font-semibold"
                                                 : "text-[#667085] font-semibold"
-                                        } font-semibold transition-colors`}
-                                        onClick={handleDateClick}
-                                        whileHover={
-                                            expired ? { scale: 1.05 } : {}
-                                        }
-                                        whileTap={
-                                            expired ? { scale: 0.95 } : {}
-                                        }
+                                        }`}
                                     >
                                         {currentVehicle?.expiryDate}
-                                    </motion.span>
+                                    </span>
                                 </p>
                             </div>
 
@@ -173,7 +167,7 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
                                     >
                                         <motion.button
                                             onClick={handleRenewClick}
-                                            className="w-full bg-[#4500FF] text-[#FFFFFF] py-4 px-6 rounded-3xl cursor-pointer font-semibold leading-[100%] tracking-[1%]"
+                                            className="w-full bg-[#4500FF] text-white py-4 px-6 rounded-3xl font-semibold leading-[100%] tracking-[1%] cursor-pointer"
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: 0.1 }}
@@ -211,8 +205,8 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
                 </motion.div>
             </motion.div>
 
-            {/* Renew Policy Popup */}
-            <RenewPolicyPopup
+            {/* Renew Policy Modal */}
+            <RenewPolicyModal
                 isOpen={isRenewPopupOpen}
                 onClose={handleRenewPopupClose}
                 currentExpiryDate={currentVehicle?.expiryDate || ""}
@@ -222,4 +216,4 @@ const MotorInsurancePopUp = ({ isOpen, onClose }) => {
     );
 };
 
-export default MotorInsurancePopUp;
+export default MotorInsuranceModal;

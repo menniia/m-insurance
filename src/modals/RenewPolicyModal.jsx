@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-// import { Phone, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CaretDown, Phone } from "@phosphor-icons/react";
-import PaymentPopup from "./PaymentPopup";
+import PaymentModal from "./PaymentModal";
 
-const RenewPolicyPopup = ({
+const RenewPolicyModal = ({
     isOpen,
     onClose,
     currentExpiryDate,
@@ -201,6 +200,7 @@ const RenewPolicyPopup = ({
                                         className="w-full bg-[#F7F7F7] border border-gray-200 rounded-lg pl-16 pr-4 py-3 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#4500FF] focus:border-transparent transition-all"
                                         step="0.01"
                                         min="0"
+                                        readOnly
                                         required
                                     />
                                 </div>
@@ -295,7 +295,7 @@ const RenewPolicyPopup = ({
                 </motion.div>
             </motion.div>
 
-            <PaymentPopup
+            <PaymentModal
                 isOpen={isPaymentPopupOpen}
                 onClose={handlePaymentPopupClose}
             />
@@ -303,4 +303,4 @@ const RenewPolicyPopup = ({
     );
 };
 
-export default RenewPolicyPopup;
+export default RenewPolicyModal;
