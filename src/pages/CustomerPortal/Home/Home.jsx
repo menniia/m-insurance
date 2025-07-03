@@ -6,9 +6,14 @@ import EmptyHomeState from "./EmptyHomeState";
 import { useState } from "react";
 import { Link } from "react-router";
 import MotorInsuranceModal from "../../../modals/MotorInsuranceModal";
+import GeneralInsuranceFaqModal from "../../../modals/GeneralInsuranceFaqModal";
+import ViewPolicyModal from "../../../modals/ViewPolicyModal";
 
 const Home = () => {
     const [isMotorInsuranceOpen, setIsMotorInsuranceOpen] = useState(false);
+    const [isGeneralInsuranceFaqModalOpen, SetIsGeneralInsuranceFaqModalOpen] =
+        useState(false);
+    const [isViewPolicyOpen, setIsViewPolicyOpen] = useState(false);
     const currentDate = new Date();
 
     // Function to get ordinal suffix for the day
@@ -67,12 +72,16 @@ const Home = () => {
 
                                 {/* Right side: Extra text */}
                                 <div>
-                                    <a
-                                        href="#"
-                                        className="text-[#475569] text-[12px] sm:text-lg font-semibold leading-[100%] tracking-[1.5%] underline underline-offset-2 bg-[#F7F7F7] rounded-sm p-4"
+                                    <button
+                                        onClick={() =>
+                                            SetIsGeneralInsuranceFaqModalOpen(
+                                                true
+                                            )
+                                        }
+                                        className="text-[#475569] text-[12px] sm:text-lg font-semibold leading-[100%] tracking-[1.5%] underline underline-offset-2 bg-[#F7F7F7] rounded-sm p-4 cursor-pointer"
                                     >
                                         General Insurance FAQs
-                                    </a>
+                                    </button>
                                 </div>
                             </div>
 
@@ -177,10 +186,15 @@ const Home = () => {
                                     <EmptyHomeState />
                                 ) : (
                                     <div className="mt-8 bg-[#F7F7F7] border-t-2 border-t-[#212121] p-6 rounded-lg">
-                                        <h2 className="font-bold sm:text-2xl leading-[120%] -tracking-[1.5%] mb-6">
-                                            General Policies
-                                        </h2>
-                                        <div className="bg-[#FFFFFF] rounded-lg overflow-hidden">
+                                        <div className="flex items-center justify-between mb-6">
+                                            <h2 className="font-bold sm:text-lg leading-[120%] -tracking-[1.5%]">
+                                                General Policies
+                                            </h2>
+                                            <h3 className="bg-[#FFFFFF] p-2 font-medium text-xs text-[#475569] leading-[100%] tracking-[1.5%]">
+                                                MOTOR
+                                            </h3>
+                                        </div>
+                                        {/* <div className="bg-[#FFFFFF] rounded-lg overflow-hidden">
                                             <div className="overflow-x-auto">
                                                 <table className="min-w-full divide-y divide-[#F7F7F7]">
                                                     <thead className="bg-[#E4E7EC]">
@@ -276,6 +290,95 @@ const Home = () => {
                                                     </tbody>
                                                 </table>
                                             </div>
+                                        </div> */}
+
+                                        <div className="bg-[#FFFFFF] border-l-2 border-l-[#212121] flex items-center justify-between gap-4 rounded-xl p-6">
+                                            {/* insurance cover with image */}
+                                            <div className="space-y-2">
+                                                <p className="text-[#475569] text-[9px] leading-[100%] tracking-[1.5%]">
+                                                    THIRD PARTY
+                                                </p>
+                                                <div className="w-32 h-16 py-2.5 px-2 bg-[#FAFAFA] border border-[#E2E8F0] rounded-lg flex items-center justify-center">
+                                                    <img
+                                                        src="/images/hollard.png"
+                                                        alt="Policy Provider"
+                                                        className="max-h-full"
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            {/* vehicle number */}
+                                            <div className="py-4 px-2 space-y-3">
+                                                <p className="text-[#212121] font-extrabold leading-[140%] tracking-[1%]">
+                                                    GX-1923-24
+                                                </p>
+
+                                                <p className="text-[12px] text-[#475569] leading-[100%] tracking-[1.5%]">
+                                                    VEHICLE NUMBER
+                                                </p>
+                                            </div>
+
+                                            {/* name */}
+                                            <div className="py-4 px-2 space-y-3">
+                                                <p className="text-[#212121] font-extrabold leading-[140%] tracking-[1%]">
+                                                    Donatus Menniia
+                                                </p>
+                                                <p className="text-[12px] text-[#475569] leading-[100%] tracking-[1.5%]">
+                                                    NAME
+                                                </p>
+                                            </div>
+
+                                            {/* policy number */}
+                                            <div className="py-4 px-2 space-y-3">
+                                                <p className="text-[#212121] font-extrabold leading-[140%] tracking-[1%]">
+                                                    MM3AGHS1052938
+                                                </p>
+                                                <p className="text-[12px] text-[#475569] leading-[100%] tracking-[1.5%]">
+                                                    POLICY NUMBER
+                                                </p>
+                                            </div>
+
+                                            {/* renewal policy */}
+                                            <div className="py-4 px-2 space-y-3">
+                                                <div className="flex space-x-1">
+                                                    <span className="font-semibold leading-[140%] tracking-[1%] text-[#212121]">
+                                                        GHS
+                                                    </span>{" "}
+                                                    <p className="text-[#212121] font-extrabold leading-[140%] tracking-[1%]">
+                                                        483.00
+                                                    </p>
+                                                </div>
+                                                <p className="text-[12px] text-[#475569] leading-[100%] tracking-[1.5%]">
+                                                    RENEWAL PREMIUM
+                                                </p>
+                                            </div>
+
+                                            <div className="py-4 px-2 space-y-3">
+                                                <p className="text-[#212121] font-extrabold leading-[140%] tracking-[1%]">
+                                                    Kia Spectra
+                                                </p>
+                                                <p className="text-[12px] text-[#475569] leading-[100%] tracking-[1.5%]">
+                                                    VEHICLE MODEL
+                                                </p>
+                                            </div>
+
+                                            <div className="py-4 px-2 space-y-3">
+                                                <p className="text-[#E11D48] font-extrabold leading-[140%] tracking-[1%]">
+                                                    12/12/2023
+                                                </p>
+                                                <p className="text-[12px] text-[#475569] leading-[100%] tracking-[1.5%]">
+                                                    EXPIRY DATE
+                                                </p>
+                                            </div>
+
+                                            <button
+                                                onClick={() =>
+                                                    setIsViewPolicyOpen(true)
+                                                }
+                                                className="px-3 py-2 border-2 border-[#212121] rounded-3xl text-xs cursor-pointer font-semibold leading-[100%] tracking-[1%]"
+                                            >
+                                                VIEW
+                                            </button>
                                         </div>
                                     </div>
                                 )}
@@ -285,6 +388,16 @@ const Home = () => {
                 </main>
                 <CustomerPortalFooter />
             </div>
+
+            <ViewPolicyModal
+                isOpen={isViewPolicyOpen}
+                onClose={() => setIsViewPolicyOpen(false)}
+            />
+
+            <GeneralInsuranceFaqModal
+                isOpen={isGeneralInsuranceFaqModalOpen}
+                onClose={() => SetIsGeneralInsuranceFaqModalOpen(false)}
+            />
 
             <MotorInsuranceModal
                 isOpen={isMotorInsuranceOpen}
