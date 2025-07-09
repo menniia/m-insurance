@@ -5,25 +5,9 @@ import {
     Repeat,
     XCircle,
 } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import ClaimsModal from "./ClaimsModal";
 
-const QuickActionsModal = ({ isOpen, onClose }) => {
-    const [isClaimsModalOpen, setIsClaimsOpen] = useState(false);
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "auto";
-        }
-
-        // Cleanup to restore scroll when component unmounts or popup closes
-        return () => {
-            document.body.style.overflow = "auto";
-        };
-    }, [isOpen]);
-
+const QuickActionsModal = ({ isOpen, onClose, onMakeAClaim }) => {
     if (!isOpen) return null;
     return (
         <>
@@ -60,7 +44,7 @@ const QuickActionsModal = ({ isOpen, onClose }) => {
                             </Link>
 
                             <button
-                                onClick={() => setIsClaimsOpen(true)}
+                                onClick={onMakeAClaim}
                                 className="flex items-center justify-between py-3 px-4 bg-[#FFF7ED] border border-[#EFEDE9] rounded-xl cursor-pointer"
                             >
                                 <span className="font-bold text-sm leading-[100%] tracking-[0.5%] text-[#043752]">
@@ -138,11 +122,6 @@ const QuickActionsModal = ({ isOpen, onClose }) => {
                     </div>
                 </div>
             </div>
-
-            <ClaimsModal
-                isOpen={isClaimsModalOpen}
-                onClose={() => setIsClaimsOpen(false)}
-            />
         </>
     );
 };

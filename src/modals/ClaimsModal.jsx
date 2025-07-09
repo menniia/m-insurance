@@ -75,7 +75,7 @@ const ClaimsModal = ({ isOpen, onClose }) => {
     if (!isOpen) return null;
     return (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-            <div className="bg-[#FFFFFF] rounded-xl w-full max-w-[420px] max-h-[662px] overflow-y-auto">
+            <div className="bg-[#FFFFFF] rounded-xl w-full max-w-[420px] max-h-[738px] overflow-y-auto">
                 <div className="mb-[18px]">
                     <div className="flex items-center justify-between py-[30px] px-[18px] bg-[#F8FAFC]">
                         <h2 className="text-[#212121] text-lg leading-[100%] tracking-[1%] font-medium">

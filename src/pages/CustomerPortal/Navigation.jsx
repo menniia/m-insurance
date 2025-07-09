@@ -6,7 +6,7 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
-import QuickActionsModal from "../../modals/QuickActionsModal";
+import ModalsManager from "../../modals/ModalsManager";
 
 const Navigation = ({ activeTab }) => {
     const location = useLocation();
@@ -114,9 +114,9 @@ const Navigation = ({ activeTab }) => {
                 </div>
             </div>
 
-            <QuickActionsModal
-                isOpen={isQuickActionsOpen}
-                onClose={() => setIsQuickActionsOpen(false)}
+            <ModalsManager
+                isQuickActionsOpen={isQuickActionsOpen}
+                setIsQuickActionsOpen={setIsQuickActionsOpen}
             />
         </>
     );
